@@ -1,0 +1,472 @@
+[
+  {
+    "path": "build/app/outputs/flutter-apk/app-arm64-v8a-release.apk",
+    "bytes": 18012524,
+    "MiB": 17.178,
+    "compressed_groups": {
+      "other": 246295,
+      "dex": 404828,
+      "native": 16949568,
+      "flutter_assets": 313991
+    },
+    "compressed_abis": {
+      "arm64-v8a": 16949568
+    },
+    "uncompressed_audio_bytes": 204441,
+    "largest_entries": [
+      {
+        "name": "lib/arm64-v8a/libflutter.so",
+        "bytes": 11763360,
+        "compressed_bytes": 11763360
+      },
+      {
+        "name": "lib/arm64-v8a/libapp.so",
+        "bytes": 5047176,
+        "compressed_bytes": 5047176
+      },
+      {
+        "name": "classes.dex",
+        "bytes": 874676,
+        "compressed_bytes": 404828
+      },
+      {
+        "name": "lib/arm64-v8a/libdartjni.so",
+        "bytes": 131248,
+        "compressed_bytes": 131248
+      },
+      {
+        "name": "assets/flutter_assets/NOTICES.Z",
+        "bytes": 99689,
+        "compressed_bytes": 97824
+      },
+      {
+        "name": "resources.arsc",
+        "bytes": 92336,
+        "compressed_bytes": 92336
+      },
+      {
+        "name": "assets/flutter_assets/assets/audio/music/home.ogg",
+        "bytes": 32328,
+        "compressed_bytes": 32328
+      },
+      {
+        "name": "assets/flutter_assets/assets/audio/music/prehistoric.ogg",
+        "bytes": 31225,
+        "compressed_bytes": 31225
+      },
+      {
+        "name": "assets/flutter_assets/assets/audio/music/modern.ogg",
+        "bytes": 29413,
+        "compressed_bytes": 29413
+      },
+      {
+        "name": "assets/flutter_assets/assets/audio/music/cyber.ogg",
+        "bytes": 28322,
+        "compressed_bytes": 28322
+      },
+      {
+        "name": "assets/flutter_assets/assets/audio/music/broken.ogg",
+        "bytes": 24626,
+        "compressed_bytes": 24626
+      },
+      {
+        "name": "lib/arm64-v8a/libdatastore_shared_counter.so",
+        "bytes": 7784,
+        "compressed_bytes": 7784
+      }
+    ]
+  },
+  {
+    "path": "build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk",
+    "bytes": 15399112,
+    "MiB": 14.686,
+    "compressed_groups": {
+      "other": 246293,
+      "dex": 404828,
+      "native": 14349692,
+      "flutter_assets": 313991
+    },
+    "compressed_abis": {
+      "armeabi-v7a": 14349692
+    },
+    "uncompressed_audio_bytes": 204441,
+    "largest_entries": [
+      {
+        "name": "lib/armeabi-v7a/libflutter.so",
+        "bytes": 8625652,
+        "compressed_bytes": 8625652
+      },
+      {
+        "name": "lib/armeabi-v7a/libapp.so",
+        "bytes": 5636680,
+        "compressed_bytes": 5636680
+      },
+      {
+        "name": "classes.dex",
+        "bytes": 874676,
+        "compressed_bytes": 404828
+      },
+      {
+        "name": "assets/flutter_assets/NOTICES.Z",
+        "bytes": 99689,
+        "compressed_bytes": 97824
+      },
+      {
+        "name": "resources.arsc",
+        "bytes": 92336,
+        "compressed_bytes": 92336
+      },
+      {
+        "name": "lib/armeabi-v7a/libdartjni.so",
+        "bytes": 81444,
+        "compressed_bytes": 81444
+      },
+      {
+        "name": "assets/flutter_assets/assets/audio/music/home.ogg",
+        "bytes": 32328,
+        "compressed_bytes": 32328
+      },
+      {
+        "name": "assets/flutter_assets/assets/audio/music/prehistoric.ogg",
+        "bytes": 31225,
+        "compressed_bytes": 31225
+      },
+      {
+        "name": "assets/flutter_assets/assets/audio/music/modern.ogg",
+        "bytes": 29413,
+        "compressed_bytes": 29413
+      },
+      {
+        "name": "assets/flutter_assets/assets/audio/music/cyber.ogg",
+        "bytes": 28322,
+        "compressed_bytes": 28322
+      },
+      {
+        "name": "assets/flutter_assets/assets/audio/music/broken.ogg",
+        "bytes": 24626,
+        "compressed_bytes": 24626
+      },
+      {
+        "name": "lib/armeabi-v7a/libdatastore_shared_counter.so",
+        "bytes": 5916,
+        "compressed_bytes": 5916
+      }
+    ]
+  },
+  {
+    "path": "build/app/outputs/flutter-apk/app-debug.apk",
+    "bytes": 158158241,
+    "MiB": 150.831,
+    "compressed_groups": {
+      "other": 546717,
+      "dex": 4688865,
+      "native": 127629456,
+      "flutter_assets": 5311927,
+      "debug_kernel": 19775330
+    },
+    "compressed_abis": {
+      "arm64-v8a": 54192056,
+      "armeabi-v7a": 33223112,
+      "x86_64": 40214288
+    },
+    "uncompressed_audio_bytes": 204441,
+    "largest_entries": [
+      {
+        "name": "lib/x86_64/libflutter.so",
+        "bytes": 40107168,
+        "compressed_bytes": 40107168
+      },
+      {
+        "name": "lib/arm64-v8a/libflutter.so",
+        "bytes": 38846424,
+        "compressed_bytes": 38846424
+      },
+      {
+        "name": "lib/armeabi-v7a/libflutter.so",
+        "bytes": 33159780,
+        "compressed_bytes": 33159780
+      },
+      {
+        "name": "assets/flutter_assets/kernel_blob.bin",
+        "bytes": 58851120,
+        "compressed_bytes": 19775330
+      },
+      {
+        "name": "lib/arm64-v8a/libVkLayer_khronos_validation.so",
+        "bytes": 15240080,
+        "compressed_bytes": 15240080
+      },
+      {
+        "name": "classes.dex",
+        "bytes": 11311212,
+        "compressed_bytes": 4525551
+      },
+      {
+        "name": "assets/flutter_assets/isolate_snapshot_data",
+        "bytes": 11647016,
+        "compressed_bytes": 4405748
+      },
+      {
+        "name": "assets/flutter_assets/fonts/MaterialIcons-Regular.otf",
+        "bytes": 1645184,
+        "compressed_bytes": 593046
+      },
+      {
+        "name": "resources.arsc",
+        "bytes": 319388,
+        "compressed_bytes": 319388
+      },
+      {
+        "name": "lib/x86_64/libdartjni.so",
+        "bytes": 99784,
+        "compressed_bytes": 99784
+      },
+      {
+        "name": "assets/flutter_assets/NOTICES.Z",
+        "bytes": 99689,
+        "compressed_bytes": 97861
+      },
+      {
+        "name": "lib/arm64-v8a/libdartjni.so",
+        "bytes": 97768,
+        "compressed_bytes": 97768
+      }
+    ]
+  },
+  {
+    "path": "build/app/outputs/flutter-apk/app-release.apk",
+    "bytes": 50879958,
+    "MiB": 48.523,
+    "compressed_groups": {
+      "other": 246290,
+      "dex": 404828,
+      "native": 49741628,
+      "flutter_assets": 313991
+    },
+    "compressed_abis": {
+      "arm64-v8a": 16949568,
+      "armeabi-v7a": 14349692,
+      "x86_64": 18442368
+    },
+    "uncompressed_audio_bytes": 204441,
+    "largest_entries": [
+      {
+        "name": "lib/x86_64/libflutter.so",
+        "bytes": 13074608,
+        "compressed_bytes": 13074608
+      },
+      {
+        "name": "lib/arm64-v8a/libflutter.so",
+        "bytes": 11763360,
+        "compressed_bytes": 11763360
+      },
+      {
+        "name": "lib/armeabi-v7a/libflutter.so",
+        "bytes": 8625652,
+        "compressed_bytes": 8625652
+      },
+      {
+        "name": "lib/armeabi-v7a/libapp.so",
+        "bytes": 5636680,
+        "compressed_bytes": 5636680
+      },
+      {
+        "name": "lib/x86_64/libapp.so",
+        "bytes": 5243784,
+        "compressed_bytes": 5243784
+      },
+      {
+        "name": "lib/arm64-v8a/libapp.so",
+        "bytes": 5047176,
+        "compressed_bytes": 5047176
+      },
+      {
+        "name": "classes.dex",
+        "bytes": 874676,
+        "compressed_bytes": 404828
+      },
+      {
+        "name": "lib/arm64-v8a/libdartjni.so",
+        "bytes": 131248,
+        "compressed_bytes": 131248
+      },
+      {
+        "name": "lib/x86_64/libdartjni.so",
+        "bytes": 116640,
+        "compressed_bytes": 116640
+      },
+      {
+        "name": "assets/flutter_assets/NOTICES.Z",
+        "bytes": 99689,
+        "compressed_bytes": 97824
+      },
+      {
+        "name": "resources.arsc",
+        "bytes": 92336,
+        "compressed_bytes": 92336
+      },
+      {
+        "name": "lib/armeabi-v7a/libdartjni.so",
+        "bytes": 81444,
+        "compressed_bytes": 81444
+      }
+    ]
+  },
+  {
+    "path": "build/app/outputs/flutter-apk/app-x86_64-release.apk",
+    "bytes": 19503984,
+    "MiB": 18.6,
+    "compressed_groups": {
+      "other": 246296,
+      "dex": 404828,
+      "native": 18442368,
+      "flutter_assets": 313991
+    },
+    "compressed_abis": {
+      "x86_64": 18442368
+    },
+    "uncompressed_audio_bytes": 204441,
+    "largest_entries": [
+      {
+        "name": "lib/x86_64/libflutter.so",
+        "bytes": 13074608,
+        "compressed_bytes": 13074608
+      },
+      {
+        "name": "lib/x86_64/libapp.so",
+        "bytes": 5243784,
+        "compressed_bytes": 5243784
+      },
+      {
+        "name": "classes.dex",
+        "bytes": 874676,
+        "compressed_bytes": 404828
+      },
+      {
+        "name": "lib/x86_64/libdartjni.so",
+        "bytes": 116640,
+        "compressed_bytes": 116640
+      },
+      {
+        "name": "assets/flutter_assets/NOTICES.Z",
+        "bytes": 99689,
+        "compressed_bytes": 97824
+      },
+      {
+        "name": "resources.arsc",
+        "bytes": 92336,
+        "compressed_bytes": 92336
+      },
+      {
+        "name": "assets/flutter_assets/assets/audio/music/home.ogg",
+        "bytes": 32328,
+        "compressed_bytes": 32328
+      },
+      {
+        "name": "assets/flutter_assets/assets/audio/music/prehistoric.ogg",
+        "bytes": 31225,
+        "compressed_bytes": 31225
+      },
+      {
+        "name": "assets/flutter_assets/assets/audio/music/modern.ogg",
+        "bytes": 29413,
+        "compressed_bytes": 29413
+      },
+      {
+        "name": "assets/flutter_assets/assets/audio/music/cyber.ogg",
+        "bytes": 28322,
+        "compressed_bytes": 28322
+      },
+      {
+        "name": "assets/flutter_assets/assets/audio/music/broken.ogg",
+        "bytes": 24626,
+        "compressed_bytes": 24626
+      },
+      {
+        "name": "lib/x86_64/libdatastore_shared_counter.so",
+        "bytes": 7336,
+        "compressed_bytes": 7336
+      }
+    ]
+  },
+  {
+    "path": "build/app/outputs/bundle/release/app-release.aab",
+    "bytes": 50135218,
+    "MiB": 47.813,
+    "compressed_groups": {
+      "bundle_metadata": 26854718,
+      "other": 225063,
+      "flutter_assets": 283127,
+      "dex": 404828,
+      "native": 22287852
+    },
+    "compressed_abis": {
+      "arm64-v8a": 7538334,
+      "armeabi-v7a": 7018270,
+      "x86_64": 7731248
+    },
+    "uncompressed_audio_bytes": 204441,
+    "largest_entries": [
+      {
+        "name": "BUNDLE-METADATA/com.android.tools.build.debugsymbols/arm64-v8a/libflutter.so.sym",
+        "bytes": 18800368,
+        "compressed_bytes": 6813463
+      },
+      {
+        "name": "BUNDLE-METADATA/com.android.tools.build.debugsymbols/x86_64/libflutter.so.sym",
+        "bytes": 17883600,
+        "compressed_bytes": 6630551
+      },
+      {
+        "name": "BUNDLE-METADATA/com.android.tools.build.debugsymbols/armeabi-v7a/libflutter.so.sym",
+        "bytes": 13874808,
+        "compressed_bytes": 5873557
+      },
+      {
+        "name": "base/lib/x86_64/libflutter.so",
+        "bytes": 13074608,
+        "compressed_bytes": 5638986
+      },
+      {
+        "name": "base/lib/arm64-v8a/libflutter.so",
+        "bytes": 11763360,
+        "compressed_bytes": 5485460
+      },
+      {
+        "name": "base/lib/armeabi-v7a/libflutter.so",
+        "bytes": 8625652,
+        "compressed_bytes": 4748151
+      },
+      {
+        "name": "BUNDLE-METADATA/com.android.tools.build.debugsymbols/armeabi-v7a/libapp.so.sym",
+        "bytes": 6182312,
+        "compressed_bytes": 2412534
+      },
+      {
+        "name": "base/lib/armeabi-v7a/libapp.so",
+        "bytes": 5636680,
+        "compressed_bytes": 2242951
+      },
+      {
+        "name": "BUNDLE-METADATA/com.android.tools.build.debugsymbols/x86_64/libapp.so.sym",
+        "bytes": 5893112,
+        "compressed_bytes": 2235320
+      },
+      {
+        "name": "BUNDLE-METADATA/com.android.tools.build.debugsymbols/arm64-v8a/libapp.so.sym",
+        "bytes": 5696600,
+        "compressed_bytes": 2195585
+      },
+      {
+        "name": "base/lib/x86_64/libapp.so",
+        "bytes": 5243784,
+        "compressed_bytes": 2061120
+      },
+      {
+        "name": "base/lib/arm64-v8a/libapp.so",
+        "bytes": 5047176,
+        "compressed_bytes": 2023970
+      }
+    ]
+  }
+]
