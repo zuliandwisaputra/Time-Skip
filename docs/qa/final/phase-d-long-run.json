@@ -1,0 +1,104 @@
+[
+  {
+    "fps": 30,
+    "distance": 19539.15000003529,
+    "shards": 435,
+    "portals": 11,
+    "shifts": 4,
+    "rewinds": 1,
+    "peakRoots": 28,
+    "peakModels": 19,
+    "peakLedger": 10,
+    "peakSnapshots": 51,
+    "patterns": 10,
+    "events": 3,
+    "metrics": {
+      "gameOvers": 0,
+      "meanDistanceBeforeGameOver": 0,
+      "completedOrRewoundCollisions": 1,
+      "meanDistanceAtCollision": 6910.0499999985805,
+      "causes": {
+        "lane": 1
+      },
+      "failedPatterns": {
+        "legacy": 1
+      },
+      "nearMisses": 0,
+      "powers": {
+        "magnet": 7,
+        "boost": 7,
+        "rewind": 1
+      },
+      "shifts": 4,
+      "shardsPerMinute": 44.710282508486195
+    }
+  },
+  {
+    "fps": 60,
+    "distance": 19539.15000003529,
+    "shards": 435,
+    "portals": 11,
+    "shifts": 4,
+    "rewinds": 1,
+    "peakRoots": 28,
+    "peakModels": 19,
+    "peakLedger": 10,
+    "peakSnapshots": 51,
+    "patterns": 10,
+    "events": 3,
+    "metrics": {
+      "gameOvers": 0,
+      "meanDistanceBeforeGameOver": 0,
+      "completedOrRewoundCollisions": 1,
+      "meanDistanceAtCollision": 6910.0499999985805,
+      "causes": {
+        "lane": 1
+      },
+      "failedPatterns": {
+        "legacy": 1
+      },
+      "nearMisses": 0,
+      "powers": {
+        "magnet": 7,
+        "boost": 7,
+        "rewind": 1
+      },
+      "shifts": 4,
+      "shardsPerMinute": 44.710282508486195
+    }
+  },
+  {
+    "fps": 120,
+    "distance": 19539.15000003529,
+    "shards": 435,
+    "portals": 11,
+    "shifts": 4,
+    "rewinds": 1,
+    "peakRoots": 28,
+    "peakModels": 19,
+    "peakLedger": 10,
+    "peakSnapshots": 51,
+    "patterns": 10,
+    "events": 3,
+    "metrics": {
+      "gameOvers": 0,
+      "meanDistanceBeforeGameOver": 0,
+      "completedOrRewoundCollisions": 1,
+      "meanDistanceAtCollision": 6910.0499999985805,
+      "causes": {
+        "lane": 1
+      },
+      "failedPatterns": {
+        "legacy": 1
+      },
+      "nearMisses": 0,
+      "powers": {
+        "magnet": 7,
+        "boost": 7,
+        "rewind": 1
+      },
+      "shifts": 4,
+      "shardsPerMinute": 44.710282508486195
+    }
+  }
+]

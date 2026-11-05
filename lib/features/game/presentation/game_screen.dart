@@ -65,7 +65,7 @@ class _GameScreenState extends State<GameScreen> {
                 ),
               ),
               Positioned(
-                top: 154,
+                top: 85,
                 left: 20,
                 right: 16,
                 child: ValueListenableBuilder<PowerUpState>(
@@ -80,7 +80,7 @@ class _GameScreenState extends State<GameScreen> {
               Positioned(
                 bottom: 26,
                 left: 16,
-                right: 180,
+                right: 110,
                 child: IgnorePointer(
                   child: ValueListenableBuilder<EraType>(
                     valueListenable: _game.eraState,
@@ -128,7 +128,7 @@ class _GameScreenState extends State<GameScreen> {
                 ),
               ),
               Positioned(
-                top: 193,
+                top: 120,
                 left: 16,
                 right: 16,
                 child: ValueListenableBuilder<BrokenTimelineState>(

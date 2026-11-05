@@ -102,6 +102,10 @@ class EraConfig {
     final candidates = obstaclePool
         .where((o) => o.behavior == behavior)
         .toList();
+    if (source?.cyberKind case final kind?) {
+      final matches = candidates.where((c) => c.cyberKind == kind.counterpart);
+      if (matches.isNotEmpty) return matches.first;
+    }
     final index = source == null ? -1 : candidates.indexOf(source);
     return candidates[(index + 1) % candidates.length];
   }

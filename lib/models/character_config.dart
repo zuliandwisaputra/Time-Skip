@@ -22,14 +22,25 @@ class CharacterCatalog {
   final List<CharacterConfig> characters;
   static const kai = CharacterConfig(
     id: 'kai',
-    name: 'KAI',
-    description: 'The first step through time.',
+    name: 'JULIAN',
+    description: 'Run through history. Keep the timeline on track.',
     unlockCost: 0,
     accent: Color(0xFF67A8FF),
     trail: CharacterTrail.dash,
   );
+  // Keep the legacy ID so existing Kai selections and unlocks stay valid.
+  static const julian = kai;
+  static const salsa = CharacterConfig(
+    id: 'salsa',
+    name: 'SALSA',
+    description: 'Explore every era. Leave a brighter timeline.',
+    unlockCost: 0,
+    accent: Color(0xFFF45AC5),
+    trail: CharacterTrail.orbit,
+  );
   static const defaults = [
     kai,
+    salsa,
     CharacterConfig(
       id: 'nova',
       name: 'NOVA',

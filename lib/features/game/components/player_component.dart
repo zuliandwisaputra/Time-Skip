@@ -1,3 +1,4 @@
+import '../rendering/phase_a_art.dart';
 import '../../../presentation/runner_avatar.dart';
 import '../systems/runner_session.dart';
 import '../../../models/character_config.dart';
@@ -40,7 +41,7 @@ class PlayerComponent extends PositionComponent with HasGameReference {
   double _stride = 0;
   double _screenElevation = 0;
 
-  /// Local bounds for a future collider. Collision gameplay is not registered.
+  /// Projected body bounds; gameplay uses PlayerCollisionPose in world units.
   Rect get localHitbox => Rect.fromLTWH(
     size.x * (1 - movement.config.hitboxWidthFactor) / 2,
     0,
@@ -68,11 +69,14 @@ class PlayerComponent extends PositionComponent with HasGameReference {
       movement.lanePosition,
       RunnerProjection.playerDepth,
     );
-    _screenElevation = movement.elevation * projection.playerUnit;
+    _screenElevation =
+        movement.elevation *
+        projection.verticalAtDepth(RunnerProjection.playerDepth);
     position.setValues(ground.dx, ground.dy - _screenElevation);
     size.setValues(
       movement.config.playerWidth * projection.playerUnit,
-      movement.bodyHeight * projection.playerUnit,
+      movement.bodyHeight *
+          projection.verticalAtDepth(RunnerProjection.playerDepth),
     );
   }
 
@@ -88,14 +92,57 @@ class PlayerComponent extends PositionComponent with HasGameReference {
     final w = size.x;
     final h = size.y;
     final sliding = movement.state == MovementState.sliding;
+    // Keep the shadow on the road; elevation changes its size/opacity only.
+    final airborne = (movement.elevation / movement.config.jumpHeight).clamp(
+      0.0,
+      1.0,
+    );
+    final shadowScale = 1 - airborne * .28;
     canvas.drawOval(
       Rect.fromCenter(
         center: Offset(w / 2, h + _screenElevation + 2),
-        width: w * 1.5,
-        height: w * 0.3,
+        width: w * 1.5 * shadowScale,
+        height: w * 0.3 * shadowScale,
       ),
-      Paint()..color = const Color(0x66000000),
+      Paint()
+        ..color = const Color(
+          0xFF000000,
+        ).withValues(alpha: .4 - airborne * .16),
     );
+    if (PhaseAArt.ready && (character.id == 'kai' || character.id == 'salsa')) {
+      final standing = movement.config.standingHeight / movement.bodyHeight * h;
+      // Power effects must not replace a simultaneous jump/slide body pose.
+      var frame = movement.state == MovementState.sliding
+          ? 6
+          : movement.state == MovementState.jumping
+          ? 5
+          : ((_stride / (2 * math.pi) * 4).floor() % 4);
+      if (visualState == AvatarPose.hit) frame = 6;
+      if (visualState == AvatarPose.rewind && frame < 4) frame = 3 - frame;
+      final lean = (movement.targetLane - movement.lanePosition) * .12;
+      canvas.save();
+      canvas.translate(w / 2, h);
+      canvas.rotate(lean);
+      final rect = Rect.fromLTWH(-standing / 2, -h, standing, h);
+      if (visualState == AvatarPose.boost ||
+          visualState == AvatarPose.rewind ||
+          visualState == AvatarPose.timeShift) {
+        final direction = visualState == AvatarPose.rewind ? -1.0 : 1.0;
+        for (var i = 2; i >= 1; i--) {
+          PhaseAArt.character(
+            canvas,
+            rect.shift(Offset(direction * i * 4, i * 7)),
+            character.id,
+            frame,
+            opacity: .12 / i,
+          );
+        }
+      }
+      // Atlas alpha bounds keep feet grounded and the slide head below clearance.
+      PhaseAArt.character(canvas, rect, character.id, frame);
+      canvas.restore();
+      return;
+    }
     final trailPaint = Paint()
       ..color = character.accent.withValues(alpha: .5)
       ..strokeWidth = 2;

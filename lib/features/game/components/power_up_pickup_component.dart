@@ -35,7 +35,10 @@ class PowerUpPickupComponent extends PositionComponent with HasGameReference {
     final depth = p.obstacleDepth(data.distanceAhead, config.spawnDistance);
     final point = p.project(data.lane.toDouble(), depth);
     final unit = p.unitsAtDepth(depth);
-    position.setValues(point.dx, point.dy - data.elevation * unit);
+    position.setValues(
+      point.dx,
+      point.dy - data.elevation * p.verticalAtDepth(depth),
+    );
     size.setAll(data.halfExtent * unit * 2);
     priority = data.distanceAhead >= 0 ? 2 + (depth * 8).floor() : 12;
   }

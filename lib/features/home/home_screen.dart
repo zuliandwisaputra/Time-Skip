@@ -49,12 +49,21 @@ class HomeScreen extends StatelessWidget {
               size: 20,
             ),
             const SizedBox(width: 8),
-            Text(
-              formatRunNumber(progress.chronoShardWallet),
-              key: const ValueKey('wallet'),
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+            Expanded(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  formatRunNumber(progress.chronoShardWallet),
+                  key: const ValueKey('wallet'),
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
             ),
-            const Spacer(),
+            const SizedBox(width: 12),
             const Text(
               'CHRONO SHARDS',
               style: TextStyle(fontSize: 10, color: Color(0xFF92A3BD)),
@@ -124,9 +133,13 @@ class HomeScreen extends StatelessWidget {
         style: const TextStyle(fontSize: 10, color: Color(0xFF92A3BD)),
       ),
       const SizedBox(height: 5),
-      Text(
-        value,
-        style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 20),
+      FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: Text(
+          value,
+          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 20),
+        ),
       ),
     ],
   );

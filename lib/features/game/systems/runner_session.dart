@@ -1,3 +1,6 @@
+import '../challenges/challenge_config.dart';
+import '../challenges/challenge_director.dart';
+import '../challenges/playtest_metrics.dart';
 import '../models/game_event.dart';
 import '../models/broken_timeline_config.dart';
 import 'broken_timeline_manager.dart';
@@ -42,6 +45,7 @@ import 'timeline_manager.dart';
 /// Owns the run simulation; Flame components only present its current state.
 class RunnerSession {
   RunnerSession({
+    ChallengeConfig challengeConfig = const ChallengeConfig(),
     MovementConfig movementConfig = const MovementConfig(),
     this.config = const RunnerConfig(),
     CollectibleConfig collectibleConfig = const CollectibleConfig(),
@@ -51,7 +55,8 @@ class RunnerSession {
     PortalConfig portalConfig = const PortalConfig(),
     PowerUpConfig powerUpConfig = const PowerUpConfig(),
     BrokenTimelineConfig brokenConfig = const BrokenTimelineConfig(),
-  }) : broken = BrokenTimelineManager(brokenConfig),
+  }) : challenge = ChallengeDirector(challengeConfig, config),
+       broken = BrokenTimelineManager(brokenConfig),
        powerUps = PowerUpManager(powerUpConfig),
        rewind = RewindManager(powerUpConfig),
        movement = RunnerMovement(movementConfig),
@@ -71,6 +76,7 @@ class RunnerSession {
     spawner = SpawnManager(config, movementConfig, era: era, broken: broken);
     _visitedEras.add(era.current.name);
     powerUps.onActivated = (type) {
+      playtest.power(type.name);
       if (type != PowerUpType.rewind) _usedPowers.add(type.name);
     };
     timeShift = TimeShiftManager(shiftConfig, energy, timeline);
@@ -110,6 +116,8 @@ class RunnerSession {
     }
   }
 
+  final ChallengeDirector challenge;
+  final PlaytestMetrics playtest = PlaytestMetrics();
   final BrokenTimelineManager broken;
   final GameplayEvents events = GameplayEvents();
   final Set<String> _visitedEras = {}, _usedPowers = {};
@@ -238,6 +246,7 @@ class RunnerSession {
       final after = PlayerCollisionPose.fromMovement(movement);
       final travel = movement.runSpeed * step;
       var hit = false;
+      ObstacleData? hitObstacle;
       // Iterate variants directly: avoid a collider Set and flattened Lists
       // on every 1/120s collision step, preserving identical active/suppressed rules.
       final protected =
@@ -251,13 +260,48 @@ class RunnerSession {
         ]) {
           for (final obstacle in group.variant(variant)) {
             final previous = obstacle.distanceAhead;
+            final previousLane = obstacle.visualLane,
+                previousLift = obstacle.lift;
+            final previousCyberElapsed = obstacle.cyberMotion?.elapsed;
+            obstacle.prehistoricMotion?.step(step);
+            obstacle.motion?.step(step);
+            obstacle.cyberMotion?.step(step);
             obstacle.distanceAhead -= travel;
             if (!protected &&
                 variant == timeline.state &&
                 obstacle.active &&
                 !group.isSuppressed(obstacle) &&
-                collisions.collides(obstacle, before, after, previous)) {
+                collisions.collides(
+                  obstacle,
+                  before,
+                  after,
+                  previous,
+                  previousLane: previousLane,
+                  previousLift: previousLift,
+                  previousCyberElapsed: previousCyberElapsed,
+                )) {
               hit = true;
+              hitObstacle ??= obstacle;
+            }
+            if (challenge.config.enabled &&
+                variant == timeline.state &&
+                !protected &&
+                obstacle.active &&
+                !group.isSuppressed(obstacle) &&
+                previous > 0 &&
+                obstacle.distanceAhead <= 0) {
+              final separation =
+                  ((movement.lanePosition - obstacle.visualLane) *
+                          movement.config.laneWidth)
+                      .abs();
+              final edge =
+                  (obstacle.hitbox.width +
+                      movement.config.playerWidth *
+                          movement.config.hitboxWidthFactor) /
+                  2;
+              if (separation > edge && separation < edge + .4) {
+                playtest.nearMisses++;
+              }
             }
             if (obstacle.distanceAhead < -config.despawnDistance) {
               obstacle.active = false;
@@ -292,6 +336,9 @@ class RunnerSession {
       consumed += step;
       remaining -= step;
       if (hit) {
+        if (challenge.config.enabled && hitObstacle != null) {
+          playtest.hit(hitObstacle, distance);
+        }
         _fatalEver = true;
         if (_tryRewind()) {
           lastTravel = 0;
@@ -301,6 +348,7 @@ class RunnerSession {
         rewind.buffer.clear();
         rewards.clear();
         _state = RunState.gameOver;
+        if (challenge.config.enabled) playtest.finish(distance);
         result = RunResult(
           distance: distance,
           score:
@@ -339,49 +387,92 @@ class RunnerSession {
         timeSinceShift: timeShift.timeSinceActivation,
         approachSpeed: movement.runSpeed,
       );
-      if (!portals.canSpawnObstacles(distance)) continue;
+      if (!portals.canSpawnObstacles(distance)) {
+        challenge.boundary(timeAlive);
+        continue;
+      }
       powerUpPickups.trySpawn(distance, movement, timeline.allObstacles, [
         ...collectibles.shards,
         ...energyPickups.pickups,
       ], allowed: !powerUps.boostActive);
       // Avoid spawning short reaction windows at boosted velocity. Existing
       // waves still travel and are safely passed; normal spawning resumes later.
-      if (powerUps.boostActive) continue;
+      if (powerUps.boostActive) {
+        challenge.boundary(timeAlive);
+        continue;
+      }
       TimelineObstacleSet? approvedPair;
-      final plan = spawner.update(
-        step,
-        movement,
-        timeline.allObstacles,
-        level.spawnInterval *
-            (broken.active ? broken.config.spawnIntervalMultiplier : 1),
-        isAllowed: (candidate) {
-          final pair = timeline.pair(candidate);
-          final both = SpawnPlan(
-            pair.all.toList(),
-            candidate.safeLane,
-            candidate.minimumLeadTime,
-            candidate.requiredLeadTime,
-          );
-          if (!collectibles.allowsObstaclePlan(both) ||
-              !energyPickups.allowsObstaclePlan(both) ||
-              !powerUpPickups.allowsObstaclePlan(both)) {
-            return false;
-          }
-          approvedPair = pair;
-          return true;
-        },
-      );
+      bool admit(SpawnPlan candidate) {
+        final pair = timeline.pair(candidate);
+        final both = SpawnPlan(
+          pair.all.toList(),
+          candidate.safeLane,
+          candidate.minimumLeadTime,
+          candidate.requiredLeadTime,
+        );
+        if (!collectibles.allowsObstaclePlan(both) ||
+            !energyPickups.allowsObstaclePlan(both) ||
+            !powerUpPickups.allowsObstaclePlan(both)) {
+          return false;
+        }
+        approvedPair = pair;
+        return true;
+      }
+
+      final plan = challenge.config.enabled
+          ? challenge.update(
+              time: timeAlive,
+              distance: distance,
+              era: era.current,
+              player: movement,
+              primary: timeline.groups
+                  .expand((g) => g.enabled(TimelineState.primary))
+                  .toList(),
+              alternate: timeline.groups
+                  .expand((g) => g.enabled(TimelineState.alternate))
+                  .toList(),
+              shiftReady: energy.canShift && timeShift.cooldownRemaining <= 0,
+              broken: broken.active,
+              portalDistance: portals.config.enabled
+                  ? portals.nextPortalDistance
+                  : double.infinity,
+              blocked: false,
+              admit: admit,
+            )
+          : spawner.update(
+              step,
+              movement,
+              timeline.allObstacles,
+              level.spawnInterval *
+                  (broken.active ? broken.config.spawnIntervalMultiplier : 1),
+              isAllowed: admit,
+            );
       if (plan != null) {
         timeline.add(approvedPair!);
-        final trail = collectibles.spawnForPlan(
-          plan,
-          movement,
-          timeline.allObstacles,
-          otherCollectibles: [
-            ...energyPickups.pickups,
-            ...powerUpPickups.pickups,
-          ],
-        );
+        if (challenge.config.enabled) spawner.lastPlan = plan;
+        final trail = challenge.config.enabled
+            ? collectibles.spawnChallengeTrail(
+                plan,
+                movement,
+                timeline.allObstacles,
+                budget: challenge.rewardBudget(timeAlive),
+                density: challenge.config.at(distance).density,
+                riskMultiplier: challenge.config.rewardRiskMultiplier,
+                reactionTime: challenge.config.reactionTime,
+                recoveryTime: challenge.config.recoveryTime,
+                other: [...energyPickups.pickups, ...powerUpPickups.pickups],
+              )
+            : collectibles.spawnForPlan(
+                plan,
+                movement,
+                timeline.allObstacles,
+                richEra: true,
+                otherCollectibles: [
+                  ...energyPickups.pickups,
+                  ...powerUpPickups.pickups,
+                ],
+              );
+        if (challenge.config.enabled) challenge.spendRewards(trail.length);
         energyPickups.spawnForTrail(trail, movement, timeline.allObstacles, [
           ...collectibles.shards,
           ...powerUpPickups.pickups,
@@ -402,6 +493,7 @@ class RunnerSession {
       return;
     }
     _state = RunState.transitioning;
+    challenge.boundary(timeAlive);
     rewind.boundary(timeAlive);
     rewards.clear();
     powerUpPickups.clearWorld();
@@ -420,6 +512,7 @@ class RunnerSession {
       (o) => collisions.collides(o, pose, pose, o.distanceAhead),
     );
     return GameSnapshot(
+      challenge: challenge.capture(),
       simulationTime: timeAlive,
       distance: distance,
       baseScore: score,
@@ -466,6 +559,7 @@ class RunnerSession {
     final saved = rewind.buffer.select(timeAlive, era.current);
     if (saved == null || !powerUps.consumeRewind()) return false;
     // Restore detached copies, then publish exactly once after the substep.
+    if (saved.challenge != null) challenge.restore(saved.challenge!);
     broken.restore(saved.broken);
     _usedPowers.add(PowerUpType.rewind.name);
     movement.restore(saved.movement);
@@ -495,6 +589,7 @@ class RunnerSession {
   }
 
   void reset({bool menu = false}) {
+    challenge.reset();
     broken.reset();
     events.reset();
     _usedPowers.clear();

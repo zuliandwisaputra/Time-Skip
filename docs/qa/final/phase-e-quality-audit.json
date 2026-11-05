@@ -1,0 +1,26 @@
+[
+  {
+    "quality": "low",
+    "distance": 2384.2971299570813,
+    "shards": 67,
+    "rows": 26,
+    "portals": 2,
+    "peakRoots": 27
+  },
+  {
+    "quality": "medium",
+    "distance": 2384.2971299570813,
+    "shards": 67,
+    "rows": 26,
+    "portals": 2,
+    "peakRoots": 27
+  },
+  {
+    "quality": "high",
+    "distance": 2384.2971299570813,
+    "shards": 67,
+    "rows": 26,
+    "portals": 2,
+    "peakRoots": 27
+  }
+]

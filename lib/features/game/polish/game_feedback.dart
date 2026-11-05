@@ -15,6 +15,7 @@ class GameFeedback {
       _rewind = 0,
       _power = 0;
   bool _dead = false;
+  final Map<int, (bool, bool)> _hazards = {};
   void sync() {
     final s = session;
     output.suspend(s.state == RunState.paused || s.state == RunState.menu);
@@ -48,6 +49,25 @@ class GameFeedback {
         if (type == PowerUpType.magnet) output.cue(AudioCue.magnet);
       }
     }
+    if (s.state == RunState.playing) {
+      final next = <int, (bool, bool)>{};
+      for (final obstacle in s.obstacles) {
+        final motion = obstacle.cyberMotion;
+        if (!obstacle.active || motion == null || obstacle.distanceAhead < -1) {
+          continue;
+        }
+        final state = (motion.warning, motion.dangerous);
+        final old = _hazards[obstacle.id];
+        if (state.$1 && old?.$1 != true) output.cue(AudioCue.laserCharge);
+        if (state.$2 && old != null && !old.$2) {
+          output.cue(AudioCue.gateActivate);
+        }
+        next[obstacle.id] = state;
+      }
+      _hazards
+        ..clear()
+        ..addAll(next);
+    }
     _shards = s.collectedShards;
     _energy = s.energyPickups.totalCollected;
     _shifts = s.totalTimeShifts;
@@ -64,5 +84,6 @@ class GameFeedback {
     _rewind = 0;
     _power = 0;
     _dead = false;
+    _hazards.clear();
   }
 }

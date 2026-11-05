@@ -1,3 +1,4 @@
+import 'package:time_skip/features/game/challenges/challenge_config.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -41,6 +42,9 @@ void main() {
       final results = <Outcome>[];
       for (final fps in [30, 60, 120]) {
         final game = TimeSkipGame(
+          // Preserve the legacy common-empty-lane regression. Phase D has its
+          // own reactive multi-action 600-second scene stress test.
+          challengeConfig: const ChallengeConfig(),
           portalConfig: const PortalConfig(
             firstPortalDistance: 400,
             minDistanceBetweenPortals: 400,

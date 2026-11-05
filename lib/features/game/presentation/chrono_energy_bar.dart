@@ -7,13 +7,13 @@ class ChronoEnergyBar extends StatelessWidget {
   final ChronoHud value;
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 12),
+    padding: const EdgeInsets.only(top: 0),
     child: LayoutBuilder(
       builder: (context, constraints) => Row(
         children: [
-          const Icon(Icons.bolt_rounded, size: 19, color: Color(0xFFFFCA64)),
+          const Icon(Icons.bolt_rounded, size: 15, color: Color(0xFFFFCA64)),
           const SizedBox(width: 3),
-          if (constraints.maxWidth >= 330)
+          if (constraints.maxWidth >= 600)
             const Text(
               'CHRONO',
               style: TextStyle(fontSize: 10, letterSpacing: 1),
@@ -29,7 +29,7 @@ class ChronoEnergyBar extends StatelessWidget {
                 builder: (context, animated, _) => LinearProgressIndicator(
                   key: const ValueKey('energy-bar'),
                   value: animated,
-                  minHeight: 6,
+                  minHeight: 4,
                   borderRadius: BorderRadius.circular(3),
                   color: const Color(0xFFFFCA64),
                   backgroundColor: const Color(0xFF35465D),
@@ -41,7 +41,7 @@ class ChronoEnergyBar extends StatelessWidget {
           Text(
             '${value.energy.round()}',
             key: const ValueKey('hud-energy'),
-            style: const TextStyle(fontSize: 13, color: Color(0xFFFFCA64)),
+            style: const TextStyle(fontSize: 10, color: Color(0xFFFFCA64)),
           ),
           const SizedBox(width: 12),
           Text(

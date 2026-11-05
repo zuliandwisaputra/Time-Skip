@@ -1,6 +1,6 @@
 import '../models/runner_config.dart';
 
-enum DifficultyBand { easy, normal, hard }
+enum DifficultyBand { easy, normal, hard, extreme, broken }
 
 class DifficultyLevel {
   const DifficultyLevel(this.speed, this.spawnInterval, this.band);
@@ -24,7 +24,11 @@ class DifficultyManager {
           ? DifficultyBand.easy
           : distance < config.hardDistance
           ? DifficultyBand.normal
-          : DifficultyBand.hard,
+          : distance < 3000
+          ? DifficultyBand.hard
+          : distance < 5000
+          ? DifficultyBand.extreme
+          : DifficultyBand.broken,
     );
   }
 }

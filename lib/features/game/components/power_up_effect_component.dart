@@ -25,7 +25,7 @@ class PowerUpEffectComponent extends Component with HasGameReference {
   void _paintEnergy(Canvas canvas, Offset start) {
     if (energyPulse <= 0) return;
     final t = 1 - energyPulse / .45,
-        end = Offset(game.size.x * .45, game.size.y * .17),
+        end = Offset(game.size.x * .45, 62),
         point = Offset.lerp(start, end, t * t)!;
     canvas.drawCircle(
       point,
@@ -52,7 +52,12 @@ class PowerUpEffectComponent extends Component with HasGameReference {
       RunnerProjection.playerDepth,
     );
     final center =
-        ground - Offset(0, (session.movement.elevation + .7) * p.playerUnit);
+        ground -
+        Offset(
+          0,
+          (session.movement.elevation + .7) *
+              p.verticalAtDepth(RunnerProjection.playerDepth),
+        );
     final t = session.timeAlive;
     _paintEnergy(canvas, center);
     if (session.powerUps.magnetActive) {
@@ -71,7 +76,7 @@ class PowerUpEffectComponent extends Component with HasGameReference {
             point.dx,
             center.dy - p.playerUnit,
             point.dx,
-            point.dy - shard.elevation * p.unitsAtDepth(depth),
+            point.dy - shard.elevation * p.verticalAtDepth(depth),
           );
         canvas.drawPath(
           curve,
@@ -111,9 +116,7 @@ class PowerUpEffectComponent extends Component with HasGameReference {
               o.distanceAhead,
               session.config.spawnDistance,
             ),
-            at =
-                p.project(o.lane.toDouble(), depth) -
-                Offset(0, p.playerUnit * .5);
+            at = p.project(o.visualLane, depth) - Offset(0, p.playerUnit * .5);
         final fade = 1 - o.distanceAhead.abs() / 3;
         for (var ray = 0; ray < 3; ray++) {
           final a = (ray - 1) * .8;

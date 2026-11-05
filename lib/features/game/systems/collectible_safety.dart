@@ -28,10 +28,11 @@ class CollectibleSafety {
       movement.playerWidth * movement.hitboxWidthFactor / 2,
       config.halfExtent,
     );
-    final x = obstacle.lane * movement.laneWidth;
-    return x + obstacle.hitbox.width / 2 >=
+    final minX = obstacle.reservedMinLane * movement.laneWidth;
+    final maxX = obstacle.reservedMaxLane * movement.laneWidth;
+    return maxX + obstacle.hitbox.width / 2 >=
             segment.minLane * movement.laneWidth - xPadding &&
-        x - obstacle.hitbox.width / 2 <=
+        minX - obstacle.hitbox.width / 2 <=
             segment.maxLane * movement.laneWidth + xPadding;
   }
 

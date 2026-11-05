@@ -25,3 +25,16 @@ flutter:
   assets:
     - assets/audio/music/
     - assets/audio/sfx/
+    - assets/art/phase_a/dirt.png
+    - assets/art/phase_a/prehistoric_distance.png
+    - assets/art/phase_a/prehistoric_props.png
+    - assets/art/phase_a/runners.png
+    - assets/art/phase_b/asphalt.png
+    - assets/art/phase_b/city_hazards.png
+    - assets/art/phase_b/city_props.png
+    - assets/art/phase_b/city_skyline.png
+    - assets/art/phase_c/cyber_hazards.png
+    - assets/art/phase_c/cyber_props.png
+    - assets/art/phase_c/cyber_skyline.png
+    - assets/art/phase_c/cyber_surface.png
+    - assets/art/phase_d/prehistoric_hazards.png

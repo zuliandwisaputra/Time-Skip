@@ -28,9 +28,21 @@ void main() {
       expect(session.timeline.era, same(session.era));
       final config = session.era.config;
       expect(config.displayName, isNotEmpty);
-      expect(config.obstaclePool, hasLength(5));
+      expect(
+        config.obstaclePool,
+        hasLength(
+          type == EraType.modern
+              ? 13
+              : type == EraType.cyber
+              ? 15
+              : 5,
+        ),
+      );
       expect(config.obstaclePool.every((o) => o.era == type), isTrue);
-      expect(config.obstaclePool.map((o) => o.id).toSet(), hasLength(5));
+      expect(
+        config.obstaclePool.map((o) => o.id).toSet(),
+        hasLength(config.obstaclePool.length),
+      );
       expect(
         config.obstaclePool.map((o) => o.behavior).toSet(),
         ObstacleType.values.toSet(),
@@ -100,6 +112,9 @@ void main() {
         s.movement.reset();
         align(s.movement, newLane);
         active.distanceAhead = 0.3;
+        if (active.cyberMotion case final motion?) {
+          motion.elapsed = motion.warningDuration + .1;
+        }
         s.update(1 / 120);
         expect(s.state, RunState.gameOver);
       },

@@ -1,0 +1,99 @@
+{
+  "artifacts": [
+    {
+      "file": "Time-Skip-Final-Candidate-debug.apk",
+      "bytes": 188983665,
+      "MiB": 180.22886753082275,
+      "sha256": "9314a1377165b2e054f4aba0f20c80eea3a7863d3ccd22bb6515bc7eedecc417",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "signature_v2": "PASS",
+      "zip_crc": "PASS",
+      "all_34_media_exact": "PASS",
+      "metadata": [
+        "package: name='com.example.time_skip' versionCode='1' versionName='1.0.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+        "sdkVersion:'24'",
+        "targetSdkVersion:'36'",
+        "uses-permission: name='android.permission.INTERNET'",
+        "uses-permission: name='com.example.time_skip.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'",
+        "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'"
+      ]
+    },
+    {
+      "file": "Time-Skip-Final-Candidate-v1.0.0-arm64.apk",
+      "bytes": 47187394,
+      "MiB": 45.00140571594238,
+      "sha256": "f37e5dc3f088638ed502526f927eb8689c3b90757a1193af7e11965d8ef33c8e",
+      "abis": [
+        "arm64-v8a"
+      ],
+      "signature_v2": "PASS",
+      "zip_crc": "PASS",
+      "all_34_media_exact": "PASS",
+      "metadata": [
+        "package: name='com.example.time_skip' versionCode='1' versionName='1.0.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+        "sdkVersion:'24'",
+        "targetSdkVersion:'36'",
+        "uses-permission: name='com.example.time_skip.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'",
+        "native-code: 'arm64-v8a'"
+      ]
+    },
+    {
+      "file": "Time-Skip-Final-Candidate-v1.0.0.apk",
+      "bytes": 80464432,
+      "MiB": 76.73686218261719,
+      "sha256": "8abcdd0d21d507525ff5e12d4f2944dd8e6df2aa94fdecd497a7159d36010221",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "signature_v2": "PASS",
+      "zip_crc": "PASS",
+      "all_34_media_exact": "PASS",
+      "metadata": [
+        "package: name='com.example.time_skip' versionCode='1' versionName='1.0.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+        "sdkVersion:'24'",
+        "targetSdkVersion:'36'",
+        "uses-permission: name='com.example.time_skip.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'",
+        "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'"
+      ]
+    },
+    {
+      "file": "Time-Skip-Final-Candidate-v1.0.0.aab",
+      "bytes": 78768986,
+      "MiB": 75.11995887756348,
+      "sha256": "ed3b97c020e283233e43393e84f405fc5cd1f43b80dccec878488f5f15902de8",
+      "zip_crc": "PASS"
+    }
+  ],
+  "phase_d_bytes": 80470812,
+  "phase_d_media_preserved": 34,
+  "excluded_source_readmes": [
+    {
+      "file": "assets/flutter_assets/assets/art/phase_a/README.md",
+      "compressed_bytes": 1798
+    },
+    {
+      "file": "assets/flutter_assets/assets/art/phase_b/README.md",
+      "compressed_bytes": 1435
+    },
+    {
+      "file": "assets/flutter_assets/assets/art/phase_c/README.md",
+      "compressed_bytes": 1456
+    },
+    {
+      "file": "assets/flutter_assets/assets/art/phase_d/README.md",
+      "compressed_bytes": 943
+    }
+  ],
+  "certificate_sha256": "faf5899513ff52ed1475bafe663cb756d2edd2050896850a58f8176dde94bf06",
+  "aab_validation": {
+    "bundletool": "PASS, exit 0",
+    "jarsigner": "jar verified; self-signed/no timestamp and JarInputStream manifest-order warnings recorded",
+    "certificate_same_as_apk": true
+  }
+}

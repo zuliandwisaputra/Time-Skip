@@ -41,7 +41,10 @@ class ChronoEnergyPickupComponent extends PositionComponent
     final depth = p.obstacleDepth(data.distanceAhead, runner.spawnDistance);
     final ground = p.project(data.lane.toDouble(), depth);
     final unit = p.unitsAtDepth(depth);
-    position.setValues(ground.dx, ground.dy - data.elevation * unit);
+    position.setValues(
+      ground.dx,
+      ground.dy - data.elevation * p.verticalAtDepth(depth),
+    );
     size.setAll(data.halfExtent * 2 * unit);
     _visible = data.distanceAhead <= runner.spawnDistance;
     priority = data.distanceAhead >= 0 ? 2 + (depth * 8).floor() : 12;

@@ -13,13 +13,13 @@ class PowerUpHud extends StatelessWidget {
       children: [
         if (state.magnetActive)
           _badge(
-            'MAGNET ${state.magnetRemaining.toStringAsFixed(1)}s',
+            '${state.magnetRemaining.toStringAsFixed(1)}s',
             const Color(0xFF64EBF7),
             'magnet-timer',
           ),
         if (state.boostActive)
           _badge(
-            'BOOST ${state.boostRemaining.toStringAsFixed(1)}s',
+            '${state.boostRemaining.toStringAsFixed(1)}s',
             const Color(0xFFFFF2A0),
             'boost-timer',
           ),
@@ -44,14 +44,29 @@ class PowerUpHud extends StatelessWidget {
     ),
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-      child: Text(
-        text,
-        key: ValueKey(key),
-        style: TextStyle(
-          color: color,
-          fontSize: 10,
-          fontWeight: FontWeight.w700,
-        ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            key == 'magnet-timer'
+                ? Icons.attractions_rounded
+                : key == 'boost-timer'
+                ? Icons.bolt_rounded
+                : Icons.history_rounded,
+            color: color,
+            size: 15,
+          ),
+          const SizedBox(width: 3),
+          Text(
+            text,
+            key: ValueKey(key),
+            style: TextStyle(
+              color: color,
+              fontSize: 10,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
       ),
     ),
   );

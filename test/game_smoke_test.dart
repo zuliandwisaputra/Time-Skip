@@ -59,7 +59,7 @@ void main() {
     expect(game.movement.targetLane, 1);
     expect(game.player.position.x, closeTo(game.size.x / 2, 0.01));
     expect(game.player.size.x, greaterThan(0));
-    expect(find.text('TIME SKIP'), findsOneWidget);
+    expect(find.text('TIME SKIP'), findsNothing);
     expect(find.byTooltip('Pause'), findsOneWidget);
     final phase = game.track.scrollPhase;
     await advance(tester, 96);

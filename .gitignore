@@ -16,3 +16,17 @@ android/app/profile/
 android/app/release/
 *.jks
 *.keystore
+
+# Compiled distribution artifacts stay in the cloud workspace, not source Git.
+*.apk
+*.aab
+*.apks
+
+# Local secrets and signing material.
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.pem
+*.key

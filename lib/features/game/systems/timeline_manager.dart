@@ -1,3 +1,6 @@
+import '../models/cyber_hazard_motion.dart';
+import '../models/city_hazard_motion.dart';
+import '../models/era_type.dart';
 import '../world/era/era_catalog.dart';
 import '../models/simulation_snapshots.dart';
 import 'dart:math' as math;
@@ -29,12 +32,21 @@ class TimelineManager {
   /// Preserve a common escape lane while genuinely changing occupied lanes.
   /// A two-barrier row becomes one barrier in B, opening an additional route.
   TimelineObstacleSet pair(SpawnPlan plan) {
+    if (plan.alternate != null) {
+      return TimelineObstacleSet(
+        primary: plan.obstacles,
+        alternate: plan.alternate!,
+      );
+    }
     final first = plan.obstacles.first;
     final alternateLane = [
       0,
       1,
       2,
     ].firstWhere((lane) => lane != plan.safeLane && lane != first.lane);
+    final alternateDefinition = EraCatalog.configFor(
+      first.definition?.era ?? era.current,
+    ).alternateFor(first.definition, first.type);
     return TimelineObstacleSet(
       primary: plan.obstacles,
       alternate: [
@@ -44,9 +56,21 @@ class TimelineManager {
           distanceAhead: first.distanceAhead,
           type: first.type,
           config: runner,
-          definition: EraCatalog.configFor(
-            first.definition?.era ?? era.current,
-          ).alternateFor(first.definition, first.type),
+          definition: alternateDefinition,
+          cyberMotion: CyberHazardMotion.forSpawn(
+            alternateDefinition.cyberKind,
+            alternateLane,
+            plan.safeLane,
+            warningDuration: first.cyberMotion?.warningDuration ?? 1.2,
+          ),
+          motion: era.current == EraType.modern
+              ? CityHazardMotion.forSpawn(
+                  alternateDefinition.cityKind,
+                  alternateLane,
+                  plan.safeLane,
+                  warningDuration: first.motion?.warningDuration ?? 1.2,
+                )
+              : null,
         ),
       ],
     );

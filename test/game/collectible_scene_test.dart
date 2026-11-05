@@ -55,7 +55,11 @@ void main() {
       '0',
     );
     await advance(tester, 1200);
-    expect(game.collectibleLayer.children, hasLength(5));
+    expect(game.collectibleLayer.children.length, greaterThanOrEqualTo(6));
+    expect(
+      game.collectibleLayer.children,
+      hasLength(game.session.collectibles.shards.length),
+    );
     final component = game.collectibleLayer.children.first;
     final startPosition = component.position.clone();
     final startSize = component.size.x;
@@ -74,11 +78,12 @@ void main() {
     (tester) async {
       final game = await mount(tester);
       await advance(tester, 1200);
+      final beforeCount = game.collectibleLayer.children.length;
       final collected = await collectOne(tester, game);
       expect(game.session.state, RunState.playing);
       expect(game.session.collectedShards, 1);
       expect(collected.data.active, isFalse);
-      expect(game.collectibleLayer.children, hasLength(4));
+      expect(game.collectibleLayer.children, hasLength(beforeCount - 1));
       expect(game.collectibleLayer.effects, hasLength(1));
       final effect = game.collectibleLayer.effects.single;
       expect(

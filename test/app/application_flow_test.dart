@@ -347,6 +347,7 @@ void main() {
       await tester.pump();
       final button = find.byKey(const ValueKey('unlock-nova'));
       await tester.ensureVisible(button);
+      await tester.pumpAndSettle();
       await tester.tap(button);
       await tester.pump();
       await tester.pump();
@@ -356,6 +357,7 @@ void main() {
         isTrue,
       );
       await tester.ensureVisible(find.byKey(const ValueKey('select-nova')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('select-nova')));
       await tester.pump();
       await tester.pump();
@@ -426,7 +428,7 @@ void main() {
     expect(h.controller.progress.chronoShardWallet, 0);
     expect(h.controller.progress.totalRuns, 0);
     expect(h.controller.progress.settings.toJson(), settings);
-    expect(h.controller.progress.unlockedCharacterIds, {'kai'});
+    expect(h.controller.progress.unlockedCharacterIds, {'kai', 'salsa'});
     expect((await SaveService(h.store).load()).settings.toJson(), settings);
     expect(tester.takeException(), isNull);
   });

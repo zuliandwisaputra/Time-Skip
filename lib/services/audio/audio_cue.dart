@@ -15,6 +15,8 @@ enum AudioCue {
   button,
   mission,
   achievement,
+  laserCharge,
+  gateActivate,
 }
 
 enum HapticCue { subtle, medium, heavy, rewind }

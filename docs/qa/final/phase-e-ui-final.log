@@ -1,0 +1,5 @@
+00:00 +0: loading /workspace/Time-Skip/test/phase_e/final_ui_test.dart
+00:00 +0: all final screens 390px preserve progress and fit portrait
+00:03 +1: all final screens 320px / 1.5x text preserve progress and fit portrait
+00:04 +2: late settings and lifecycle callbacks cannot touch disposed audio
+00:04 +3: All tests passed!

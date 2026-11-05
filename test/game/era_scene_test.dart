@@ -172,6 +172,11 @@ void main() {
         final hazard = game.session.obstacles.first;
         await alignGame(tester, game, hazard.lane);
         hazard.distanceAhead = 0.3;
+        // This fixture forces a fatal contact, so an on/off Cyber platform must
+        // be in its active phase. Inactive timing is tested separately in C.
+        if (hazard.cyberMotion case final motion?) {
+          motion.elapsed = motion.warningDuration + .1;
+        }
         await advance(tester, 16);
         expect(game.session.state, RunState.gameOver);
         await tester.tap(find.text('RUN AGAIN'));
@@ -244,7 +249,9 @@ void main() {
         expect(find.text(game.session.era.config.displayName), findsOneWidget);
         expect(tester.takeException(), isNull);
       }
-      expect(peak, lessThanOrEqualTo(20));
+      // Phase D has a bounded 18-shard burst instead of six; allow the
+      // additional live presenters while still detecting cleanup accumulation.
+      expect(peak, lessThanOrEqualTo(32));
       game.goHome();
       await tester.pump();
       expect(game.session.era.current, EraType.cyber);

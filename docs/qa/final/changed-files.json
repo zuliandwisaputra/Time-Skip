@@ -1,0 +1,21 @@
+[
+  "lib/features/game/components/player_component.dart",
+  "lib/features/game/presentation/time_shift_button.dart",
+  "lib/features/game/rendering/challenge_banner_renderer.dart",
+  "lib/features/game/rendering/cyber_track_renderer.dart",
+  "lib/features/game/rendering/modern_track_renderer.dart",
+  "lib/features/game/rendering/repeating_texture_paint.dart",
+  "lib/features/game/rendering/track_surface_renderer.dart",
+  "lib/features/home/home_screen.dart",
+  "lib/features/home/menu_scaffold.dart",
+  "lib/services/audio/feedback_director.dart",
+  "test/phase_e/final_gameplay_test.dart",
+  "test/phase_e/final_ui_test.dart",
+  "test/phase_e/texture_cache_test.dart",
+  "pubspec.yaml",
+  "docs/phase-e.md",
+  "docs/final-playtest-checklist.md",
+  "docs/previews/final/",
+  "README.md",
+  "docs/visual-overhaul-plan.md"
+]

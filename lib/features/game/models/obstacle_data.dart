@@ -1,3 +1,6 @@
+import 'prehistoric_hazard_motion.dart';
+import 'cyber_hazard_motion.dart';
+import 'city_hazard_motion.dart';
 import 'era_obstacle.dart';
 import 'obstacle_type.dart';
 import 'runner_config.dart';
@@ -22,6 +25,10 @@ class ObstacleData {
     required this.hitbox,
     this.active = true,
     this.definition,
+    this.motion,
+    this.prehistoricMotion,
+    this.challengePattern,
+    this.cyberMotion,
   }) : assert(lane >= 0 && lane <= 2),
        assert(definition == null || definition.behavior == type);
 
@@ -33,6 +40,10 @@ class ObstacleData {
     hitbox: hitbox,
     active: active,
     definition: definition,
+    motion: motion?.copy(),
+    prehistoricMotion: prehistoricMotion?.copy(),
+    challengePattern: challengePattern,
+    cyberMotion: cyberMotion?.copy(),
   );
 
   factory ObstacleData.fromConfig({
@@ -42,24 +53,65 @@ class ObstacleData {
     required ObstacleType type,
     RunnerConfig config = const RunnerConfig(),
     EraObstacle? definition,
+    CityHazardMotion? motion,
+    PrehistoricHazardMotion? prehistoricMotion,
+    String? challengePattern,
+    CyberHazardMotion? cyberMotion,
   }) => ObstacleData(
     id: id,
     lane: lane,
     distanceAhead: distanceAhead,
     type: type,
     definition: definition,
+    motion: motion,
+    prehistoricMotion: prehistoricMotion,
+    challengePattern: challengePattern,
+    cyberMotion: cyberMotion,
     hitbox: ObstacleHitbox(
       width: config.obstacleWidth,
       depth: config.obstacleDepth,
       bottom: type == ObstacleType.slide ? config.slideClearance : 0,
       top: switch (type) {
-        ObstacleType.lane => config.barrierHeight,
+        ObstacleType.lane =>
+          definition?.prehistoricKind == PrehistoricHazardKind.dinosaur
+              ? .75
+              : definition?.cyberKind != null ||
+                    definition?.prehistoricKind != null
+              ? 1.6
+              : definition?.cityKind?.blockingHeight ?? config.barrierHeight,
         ObstacleType.jump => config.jumpObstacleHeight,
-        ObstacleType.slide => config.slideTop,
+        ObstacleType.slide =>
+          definition?.cityKind == null &&
+                  definition?.cyberKind == null &&
+                  definition?.prehistoricKind == null
+              ? config.slideTop
+              : 1.9,
       },
     ),
   );
 
+  final String? challengePattern;
+  final PrehistoricHazardMotion? prehistoricMotion;
+  final CityHazardMotion? motion;
+  final CyberHazardMotion? cyberMotion;
+  bool get dangerous => cyberMotion?.dangerous ?? true;
+  double get visualLane =>
+      prehistoricMotion?.lane ??
+      cyberMotion?.lane ??
+      motion?.lane ??
+      lane.toDouble();
+  double get lift =>
+      prehistoricMotion?.lift ?? cyberMotion?.lift ?? motion?.lift ?? 0;
+  double get reservedMinLane =>
+      prehistoricMotion?.minimumLane ??
+      cyberMotion?.minimumLane ??
+      motion?.minimumLane ??
+      lane.toDouble();
+  double get reservedMaxLane =>
+      prehistoricMotion?.maximumLane ??
+      cyberMotion?.maximumLane ??
+      motion?.maximumLane ??
+      lane.toDouble();
   final int id, lane;
   final ObstacleType type;
   final EraObstacle? definition;

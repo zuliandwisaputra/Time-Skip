@@ -1,3 +1,11 @@
+import '../rendering/prehistoric_hazard_art.dart';
+import '../rendering/prehistoric_obstacle_renderer.dart';
+import '../rendering/cyber_city_art.dart';
+import '../rendering/cyber_obstacle_renderer.dart';
+import '../rendering/modern_city_art.dart';
+import '../rendering/modern_obstacle_renderer.dart';
+import '../rendering/phase_a_art.dart';
+import '../models/era_type.dart';
 import 'dart:ui';
 
 import 'package:flame/components.dart';
@@ -44,10 +52,13 @@ class ObstacleComponent extends PositionComponent with HasGameReference {
       laneWidth: movementConfig.laneWidth,
     );
     final depth = p.obstacleDepth(data.distanceAhead, config.spawnDistance);
-    final point = p.project(data.lane.toDouble(), depth);
-    _unit = p.unitsAtDepth(depth);
-    position.setValues(point.dx, point.dy);
-    size.setValues(data.hitbox.width * _unit, data.hitbox.top * _unit);
+    final point = p.project(data.visualLane, depth);
+    _unit = p.verticalAtDepth(depth);
+    position.setValues(point.dx, point.dy - data.lift * _unit);
+    size.setValues(
+      data.hitbox.width * p.unitsAtDepth(depth),
+      data.hitbox.top * _unit,
+    );
     // All far obstacles are behind the player; passed obstacles are in front.
     priority = data.distanceAhead >= 0 ? 1 + (depth * 8).floor() : 11;
   }
@@ -55,6 +66,28 @@ class ObstacleComponent extends PositionComponent with HasGameReference {
   @override
   void render(Canvas canvas) {
     if (!data.active || !presented) return;
+    if (data.definition?.prehistoricKind != null &&
+        PrehistoricHazardArt.atlas != null) {
+      PrehistoricObstacleRenderer.paint(
+        canvas,
+        data,
+        Size(size.x, size.y),
+        _unit,
+      );
+      return;
+    }
+    if (data.definition?.cyberKind != null && CyberCityArt.ready) {
+      CyberObstacleRenderer.paint(canvas, data, Size(size.x, size.y), _unit);
+      return;
+    }
+    if (data.definition?.era == EraType.modern && ModernCityArt.ready) {
+      ModernObstacleRenderer.paint(canvas, data, Size(size.x, size.y), _unit);
+      return;
+    }
+    if (data.definition?.era == EraType.prehistoric && PhaseAArt.ready) {
+      _paintPrehistoric(canvas);
+      return;
+    }
     final rect = localHitbox;
     final color =
         data.definition?.color ??
@@ -123,6 +156,56 @@ class ObstacleComponent extends PositionComponent with HasGameReference {
         Offset(size.x, size.y),
         post,
       );
+    }
+  }
+
+  /// Artwork stays proportional; collision remains the world-space model.
+  void _paintPrehistoric(Canvas canvas) {
+    final foot = Offset(size.x / 2, size.y);
+    canvas.drawOval(
+      Rect.fromCenter(center: foot, width: size.x * 1.15, height: _unit * .16),
+      Paint()..color = const Color(0x66352C1B),
+    );
+    if (data.type == ObstacleType.lane) {
+      // Tall, layered rock barricade: visibly too high for the 1.35-unit jump.
+      final height = data.hitbox.top * _unit;
+      PhaseAArt.prop(canvas, 2, foot, size.x * 1.08, height: height * .60);
+      PhaseAArt.prop(
+        canvas,
+        2,
+        foot - Offset(0, height * .38),
+        size.x * .94,
+        height: height * .42,
+      );
+      PhaseAArt.prop(
+        canvas,
+        2,
+        foot - Offset(0, height * .68),
+        size.x * .75,
+        height: height * .32,
+      );
+    } else if (data.type == ObstacleType.jump) {
+      PhaseAArt.prop(
+        canvas,
+        3,
+        foot,
+        size.x * 1.05,
+        height: data.hitbox.top * _unit,
+      );
+    } else {
+      final clearance = data.hitbox.bottom * _unit;
+      final beam = foot - Offset(0, clearance);
+      // Hanging trunk: lower edge exactly matches the tested slide clearance.
+      for (final x in [size.x * .04, size.x * .96]) {
+        canvas.drawLine(
+          Offset(x, size.y),
+          Offset(x, beam.dy - _unit * .6),
+          Paint()
+            ..color = const Color(0xFF6B5136)
+            ..strokeWidth = _unit * .07,
+        );
+      }
+      PhaseAArt.prop(canvas, 3, beam, size.x * 1.16, height: _unit * .55);
     }
   }
 }

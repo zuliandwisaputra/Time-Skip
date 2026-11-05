@@ -1,3 +1,10 @@
+import '../../rendering/cyber_city_art.dart';
+import '../../rendering/cyber_city_scenery.dart';
+import '../../rendering/modern_city_art.dart';
+import '../../rendering/modern_city_scenery.dart';
+import '../../rendering/phase_a_art.dart';
+import '../../rendering/prehistoric_scenery.dart';
+import '../../models/era_type.dart';
 import '../../polish/scenery_details.dart';
 import 'dart:ui';
 
@@ -10,6 +17,30 @@ class MidgroundComponent extends EnvironmentComponent {
   @override
   void render(Canvas canvas) {
     if (!enabled || viewport.isEmpty) return;
+    if (era.current == EraType.cyber && CyberCityArt.ready) {
+      CyberCityScenery.mid(
+        canvas,
+        viewport,
+        phase,
+        palette.alternateDecor,
+        visuals,
+      );
+      return;
+    }
+    if (era.current == EraType.modern && ModernCityArt.ready) {
+      ModernCityScenery.mid(
+        canvas,
+        viewport,
+        phase,
+        palette.alternateDecor,
+        visuals,
+      );
+      return;
+    }
+    if (era.current == EraType.prehistoric && PhaseAArt.ready) {
+      PrehistoricScenery.mid(canvas, viewport, phase, visuals);
+      return;
+    }
     final s = viewport;
     final p = palette;
     final h = projection.horizon;

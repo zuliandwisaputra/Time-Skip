@@ -1,3 +1,4 @@
+import '../rendering/phase_a_art.dart';
 import '../polish/visual_quality.dart';
 import 'dart:math' as math;
 import 'dart:ui';
@@ -43,7 +44,10 @@ class ChronoShardComponent extends PositionComponent with HasGameReference {
     final depth = p.obstacleDepth(data.distanceAhead, runner.spawnDistance);
     final ground = p.project(data.visualLane, depth);
     final unit = p.unitsAtDepth(depth);
-    position.setValues(ground.dx, ground.dy - data.elevation * unit);
+    position.setValues(
+      ground.dx,
+      ground.dy - data.elevation * p.verticalAtDepth(depth),
+    );
     size.setAll(data.halfExtent * 2 * unit);
     _visible = data.distanceAhead <= runner.spawnDistance;
     priority = data.distanceAhead >= 0 ? 2 + (depth * 8).floor() : 12;
@@ -52,6 +56,21 @@ class ChronoShardComponent extends PositionComponent with HasGameReference {
   @override
   void render(Canvas canvas) {
     if (!data.active || !_visible) return;
+    if (PhaseAArt.ready) {
+      final width = size.x * (1.25 + .12 * math.sin(_pulse));
+      canvas.save();
+      canvas.translate(size.x / 2, size.y / 2);
+      canvas.scale(.85 + .15 * math.cos(_pulse), 1);
+      PhaseAArt.prop(
+        canvas,
+        7,
+        Offset(0, width * .8),
+        width,
+        height: width * 1.6,
+      );
+      canvas.restore();
+      return;
+    }
     final radius = size.x / 2;
     final center = Offset(radius, radius);
     canvas.drawCircle(
@@ -174,7 +193,10 @@ class CollectibleLayer {
       final ground = p.project(data.visualLane, depth);
       final unit = p.unitsAtDepth(depth);
       final effect = ShardPickupEffect(
-        at: Vector2(ground.dx, ground.dy - data.elevation * unit),
+        at: Vector2(
+          ground.dx,
+          ground.dy - data.elevation * p.verticalAtDepth(depth),
+        ),
         radius: data.halfExtent * unit,
         duration: manager.config.pickupDuration,
         particleCount: visuals.particles,

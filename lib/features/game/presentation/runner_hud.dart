@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
-
 import '../models/chrono_hud.dart';
 import '../models/run_result.dart';
 import 'chrono_energy_bar.dart';
 import 'format_run_number.dart';
-import 'shard_counter.dart';
-
 export 'format_run_number.dart';
 
 class RunnerHud extends StatelessWidget {
@@ -18,108 +15,100 @@ class RunnerHud extends StatelessWidget {
   final ValueNotifier<RunHud> values;
   final ValueNotifier<ChronoHud>? chronoValues;
   final VoidCallback? onPause;
-
   @override
-  Widget build(BuildContext context) => DecoratedBox(
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.fromLTRB(12, 6, 8, 8),
     decoration: const BoxDecoration(
       gradient: LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
-        colors: [Color(0xE0122035), Color(0xC0122035), Color(0x00122035)],
+        colors: [Color(0xF014263A), Color(0xD014263A), Color(0x0014263A)],
       ),
     ),
-    child: Padding(
-      padding: const EdgeInsets.fromLTRB(20, 14, 12, 0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ValueListenableBuilder<RunHud>(
+          valueListenable: values,
+          builder: (context, v, _) => Row(
             children: [
-              const Expanded(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    'TIME SKIP',
-                    style: TextStyle(
-                      fontSize: 21,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 3,
-                    ),
-                  ),
+              Expanded(
+                flex: 3,
+                child: _metric(
+                  Icons.route_rounded,
+                  '${formatRunNumber(v.distance)} m',
+                  'hud-distance',
+                  'Distance',
                 ),
               ),
-              IconButton.filledTonal(
+              Expanded(
+                flex: 3,
+                child: _metric(
+                  Icons.stars_rounded,
+                  formatRunNumber(v.score),
+                  'hud-score',
+                  'Score',
+                ),
+              ),
+              Expanded(
+                flex: 2,
+                child: _metric(
+                  Icons.diamond_outlined,
+                  formatRunNumber(v.collectedShards),
+                  'hud-shards',
+                  'Chrono Shards',
+                  color: const Color(0xFF8AEFFF),
+                ),
+              ),
+              IconButton(
                 tooltip: 'Pause',
                 onPressed: onPause,
-                icon: const Icon(Icons.pause_rounded),
+                icon: const Icon(Icons.pause_rounded, size: 23),
+                style: IconButton.styleFrom(
+                  backgroundColor: const Color(0x883C5266),
+                ),
               ),
             ],
           ),
-          ValueListenableBuilder<RunHud>(
-            valueListenable: values,
-            builder: (context, value, _) => Row(
-              children: [
-                Expanded(
-                  child: _Metric(
-                    label: 'DISTANCE',
-                    value: '${formatRunNumber(value.distance)} m',
-                    metricKey: 'hud-distance',
-                  ),
+        ),
+        if (chronoValues != null)
+          ValueListenableBuilder<ChronoHud>(
+            valueListenable: chronoValues!,
+            builder: (context, v, _) => ChronoEnergyBar(value: v),
+          ),
+      ],
+    ),
+  );
+  Widget _metric(
+    IconData icon,
+    String text,
+    String key,
+    String label, {
+    Color color = Colors.white,
+  }) => Semantics(
+    label: label,
+    child: Padding(
+      padding: const EdgeInsets.only(right: 6),
+      child: Row(
+        children: [
+          Icon(icon, size: 16, color: color),
+          const SizedBox(width: 4),
+          Flexible(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                text,
+                key: ValueKey(key),
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: color,
                 ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: _Metric(
-                    label: 'SCORE',
-                    value: formatRunNumber(value.score),
-                    metricKey: 'hud-score',
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(child: ShardCounter(count: value.collectedShards)),
-              ],
+              ),
             ),
           ),
-          if (chronoValues != null)
-            ValueListenableBuilder<ChronoHud>(
-              valueListenable: chronoValues!,
-              builder: (context, value, _) => ChronoEnergyBar(value: value),
-            ),
         ],
       ),
     ),
-  );
-}
-
-class _Metric extends StatelessWidget {
-  const _Metric({
-    required this.label,
-    required this.value,
-    required this.metricKey,
-  });
-  final String label, value, metricKey;
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(
-        label,
-        style: const TextStyle(
-          fontSize: 10,
-          letterSpacing: 2,
-          color: Color(0xFF8DA7BC),
-        ),
-      ),
-      const SizedBox(height: 3),
-      FittedBox(
-        fit: BoxFit.scaleDown,
-        alignment: Alignment.centerLeft,
-        child: Text(
-          value,
-          key: ValueKey(metricKey),
-          style: const TextStyle(fontSize: 23, fontWeight: FontWeight.w700),
-        ),
-      ),
-    ],
   );
 }

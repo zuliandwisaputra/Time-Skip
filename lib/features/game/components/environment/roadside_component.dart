@@ -1,3 +1,10 @@
+import '../../rendering/cyber_city_art.dart';
+import '../../rendering/cyber_city_scenery.dart';
+import '../../rendering/modern_city_art.dart';
+import '../../rendering/modern_city_scenery.dart';
+import '../../rendering/phase_a_art.dart';
+import '../../rendering/prehistoric_scenery.dart';
+import '../../models/era_type.dart';
 import 'dart:math' as math;
 import 'dart:ui';
 
@@ -10,6 +17,38 @@ class RoadsideComponent extends EnvironmentComponent {
   @override
   void render(Canvas canvas) {
     if (!enabled || viewport.isEmpty) return;
+    if (era.current == EraType.cyber && CyberCityArt.ready) {
+      CyberCityScenery.near(
+        canvas,
+        viewport,
+        phase,
+        era.config.background.roadsideSpacing,
+        palette.alternateDecor,
+        visuals,
+      );
+      return;
+    }
+    if (era.current == EraType.modern && ModernCityArt.ready) {
+      ModernCityScenery.near(
+        canvas,
+        viewport,
+        phase,
+        era.config.background.roadsideSpacing,
+        palette.alternateDecor,
+        visuals,
+      );
+      return;
+    }
+    if (era.current == EraType.prehistoric && PhaseAArt.ready) {
+      PrehistoricScenery.near(
+        canvas,
+        viewport,
+        phase,
+        era.config.background.roadsideSpacing,
+        visuals,
+      );
+      return;
+    }
     final config = era.config.background;
     final p = palette;
     final projection = this.projection;

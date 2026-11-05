@@ -26,7 +26,11 @@ class PlayerProgress {
     this.activeRunId,
     this.lastCommittedRunId = 0,
   }) : objectives = objectives ?? ObjectiveState(),
-       unlockedCharacterIds = Set.unmodifiable(unlockedCharacterIds);
+       unlockedCharacterIds = Set.unmodifiable({
+         ...unlockedCharacterIds,
+         'kai',
+         'salsa',
+       });
   static const saveVersion = 2;
   final ObjectiveState objectives;
   final int totalBrokenTimelineEntries;
@@ -98,7 +102,7 @@ class PlayerProgress {
     'bestScore': bestScore,
     'bestDistance': bestDistance,
     'selectedCharacterId': selectedCharacterId,
-    'unlockedCharacterIds': unlockedCharacterIds.toList(),
+    'unlockedCharacterIds': (unlockedCharacterIds.toList()..sort()),
     'tutorialCompleted': tutorialCompleted,
     'totalRuns': totalRuns,
     'totalDistance': totalDistance,
@@ -131,7 +135,7 @@ class PlayerProgress {
           : 0;
     }
 
-    final owned = <String>{'kai'};
+    final owned = <String>{'kai', 'salsa'};
     final saved = data['unlockedCharacterIds'];
     if (saved is List) {
       owned.addAll(

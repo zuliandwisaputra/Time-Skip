@@ -19,9 +19,14 @@ class MenuScaffold extends StatelessWidget {
     backgroundColor: menuBackground,
     appBar: AppBar(
       backgroundColor: Colors.transparent,
-      title: Text(
-        title,
-        style: const TextStyle(letterSpacing: 2, fontWeight: FontWeight.w800),
+      title: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: Text(
+          title,
+          maxLines: 1,
+          style: const TextStyle(letterSpacing: 2, fontWeight: FontWeight.w800),
+        ),
       ),
       leading: onBack == null
           ? null

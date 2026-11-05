@@ -1,0 +1,83 @@
+[
+  {
+    "strategy": "safe",
+    "seed": 17,
+    "seconds": 180.00000000000063,
+    "distance": 4319.999999996694,
+    "shards": 105,
+    "perMinute": 34.99999999999988,
+    "rows": 53
+  },
+  {
+    "strategy": "safe",
+    "seed": 73,
+    "seconds": 180.00000000000063,
+    "distance": 4319.999999996694,
+    "shards": 154,
+    "perMinute": 51.33333333333316,
+    "rows": 54
+  },
+  {
+    "strategy": "safe",
+    "seed": 211,
+    "seconds": 180.00000000000063,
+    "distance": 4319.999999996694,
+    "shards": 151,
+    "perMinute": 50.33333333333316,
+    "rows": 53
+  },
+  {
+    "strategy": "greedy",
+    "seed": 17,
+    "seconds": 180.00000000000063,
+    "distance": 4319.999999996694,
+    "shards": 117,
+    "perMinute": 38.999999999999865,
+    "rows": 53
+  },
+  {
+    "strategy": "greedy",
+    "seed": 73,
+    "seconds": 180.00000000000063,
+    "distance": 4319.999999996694,
+    "shards": 161,
+    "perMinute": 53.66666666666648,
+    "rows": 54
+  },
+  {
+    "strategy": "greedy",
+    "seed": 211,
+    "seconds": 180.00000000000063,
+    "distance": 4319.999999996694,
+    "shards": 159,
+    "perMinute": 52.999999999999815,
+    "rows": 53
+  },
+  {
+    "strategy": "magnet",
+    "seed": 17,
+    "seconds": 180.00000000000063,
+    "distance": 4319.999999996694,
+    "shards": 367,
+    "perMinute": 122.3333333333329,
+    "rows": 53
+  },
+  {
+    "strategy": "magnet",
+    "seed": 73,
+    "seconds": 180.00000000000063,
+    "distance": 4319.999999996694,
+    "shards": 369,
+    "perMinute": 122.99999999999957,
+    "rows": 54
+  },
+  {
+    "strategy": "magnet",
+    "seed": 211,
+    "seconds": 180.00000000000063,
+    "distance": 4319.999999996694,
+    "shards": 367,
+    "perMinute": 122.3333333333329,
+    "rows": 53
+  }
+]

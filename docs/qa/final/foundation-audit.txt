@@ -1,0 +1,4 @@
+PASS: Android files and pubspec.lock have no Git diff.
+PASS: character preview, projection, swipe input and visual quality identical to Phase D.
+HEAD f09c690
+No commit or push performed.

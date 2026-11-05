@@ -1,6 +1,10 @@
-# Time Skip v1.0.0 — Android playtest
+# Arsip Time Skip Tahap 10 — bukan Final Candidate A–E
 
-Unduh [Time-Skip-v1.0.0-test.apk](https://github.com/zuliandwisaputra17-stack/Time-Skip/raw/refs/heads/main/distribution/Time-Skip-v1.0.0-test.apk)
+APK lama tidak lagi dilacak pada tree terbaru. Tautan berikut menunjuk arsip
+commit Tahap 10 yang tetap dipertahankan. Untuk kandidat terbaru, lihat
+[Final Candidate Fase A–E](../docs/final-candidate.md).
+
+Unduh [Time-Skip-v1.0.0-test.apk](https://github.com/zuliandwisaputra17-stack/Time-Skip/raw/f09c690c8cb2eaab6eaf83b9e761525c7a9e7cc6/distribution/Time-Skip-v1.0.0-test.apk)
 langsung dari browser HP Android. Jika GitHub menampilkan halaman file, pilih
 **Download raw file**.
 

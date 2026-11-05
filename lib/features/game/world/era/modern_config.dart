@@ -1,3 +1,4 @@
+import '../../models/city_hazard_motion.dart';
 import 'dart:ui';
 
 import '../../models/era_config.dart';
@@ -47,37 +48,103 @@ const modernEra = EraConfig(
       EraType.modern,
       ObstacleAppearance.trafficBarrier,
       ObstacleType.jump,
-      Color(0xFFFFB56A),
+      Color(0xFFFFBD60),
+      cityKind: CityObstacleKind.barrier,
     ),
     EraObstacle(
       EraType.modern,
       ObstacleAppearance.parkedVehicle,
       ObstacleType.lane,
-      Color(0xFF82AED1),
+      Color(0xFFFFBD60),
+      cityKind: CityObstacleKind.parkedCar,
     ),
     EraObstacle(
       EraType.modern,
       ObstacleAppearance.constructionCone,
       ObstacleType.jump,
-      Color(0xFFF39257),
-    ),
-    EraObstacle(
-      EraType.modern,
-      ObstacleAppearance.roadSign,
-      ObstacleType.slide,
-      Color(0xFF8DB6A4),
+      Color(0xFFFFBD60),
+      cityKind: CityObstacleKind.cone,
     ),
     EraObstacle(
       EraType.modern,
       ObstacleAppearance.constructionEquipment,
       ObstacleType.lane,
-      Color(0xFFEAC06F),
+      Color(0xFFFFBD60),
+      cityKind: CityObstacleKind.crates,
+    ),
+    EraObstacle(
+      EraType.modern,
+      ObstacleAppearance.roadSign,
+      ObstacleType.lane,
+      Color(0xFFFFBD60),
+      cityKind: CityObstacleKind.roadSign,
+    ),
+    EraObstacle(
+      EraType.modern,
+      ObstacleAppearance.roadSign,
+      ObstacleType.slide,
+      Color(0xFFFFBD60),
+      cityKind: CityObstacleKind.gate,
+    ),
+    EraObstacle(
+      EraType.modern,
+      ObstacleAppearance.constructionEquipment,
+      ObstacleType.jump,
+      Color(0xFFFFBD60),
+      cityKind: CityObstacleKind.materials,
+    ),
+    EraObstacle(
+      EraType.modern,
+      ObstacleAppearance.trafficBarrier,
+      ObstacleType.jump,
+      Color(0xFFFFBD60),
+      cityKind: CityObstacleKind.tyres,
+    ),
+    EraObstacle(
+      EraType.modern,
+      ObstacleAppearance.parkedVehicle,
+      ObstacleType.lane,
+      Color(0xFFFFBD60),
+      cityKind: CityObstacleKind.crossingCar,
+    ),
+    EraObstacle(
+      EraType.modern,
+      ObstacleAppearance.parkedVehicle,
+      ObstacleType.lane,
+      Color(0xFFFFBD60),
+      cityKind: CityObstacleKind.mergingBus,
+    ),
+    EraObstacle(
+      EraType.modern,
+      ObstacleAppearance.constructionEquipment,
+      ObstacleType.lane,
+      Color(0xFFFFBD60),
+      cityKind: CityObstacleKind.craneDrop,
+    ),
+    EraObstacle(
+      EraType.modern,
+      ObstacleAppearance.roadSign,
+      ObstacleType.slide,
+      Color(0xFFFFBD60),
+      cityKind: CityObstacleKind.movingGate,
+    ),
+    EraObstacle(
+      EraType.modern,
+      ObstacleAppearance.constructionEquipment,
+      ObstacleType.lane,
+      Color(0xFFFFBD60),
+      cityKind: CityObstacleKind.constructionVehicle,
     ),
   ],
+  // Safe row cadence and global distance curve are unchanged. Repeated action
+  // sequences add city variety without a speed spike at the portal.
   patterns: [
     EraSpawnPattern(ObstacleType.lane),
     EraSpawnPattern(ObstacleType.slide),
     EraSpawnPattern(ObstacleType.jump),
     EraSpawnPattern(ObstacleType.lane, blockedLanes: 2),
+    EraSpawnPattern(ObstacleType.jump, blockedLanes: 2),
+    EraSpawnPattern(ObstacleType.slide),
+    EraSpawnPattern(ObstacleType.jump),
   ],
 );

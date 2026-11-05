@@ -1,3 +1,9 @@
+import 'rendering/prehistoric_hazard_art.dart';
+import 'rendering/challenge_banner_renderer.dart';
+import 'challenges/challenge_config.dart';
+import 'rendering/cyber_city_art.dart';
+import 'rendering/modern_city_art.dart';
+import 'rendering/phase_a_art.dart';
 import '../../config/game_balance.dart';
 import 'polish/visual_quality.dart';
 import '../../services/audio/feedback_director.dart';
@@ -42,6 +48,7 @@ import 'world/era/era_catalog.dart';
 
 class TimeSkipGame extends FlameGame {
   TimeSkipGame({
+    ChallengeConfig challengeConfig = GameBalance.challenges,
     FeedbackDirector? feedback,
     this.character = CharacterCatalog.kai,
     this.settings = const GameSettings(),
@@ -57,6 +64,7 @@ class TimeSkipGame extends FlameGame {
   }) : visuals = VisualQuality.from(settings),
        feedback = feedback ?? FeedbackDirector.silent(),
        session = RunnerSession(
+         challengeConfig: challengeConfig,
          movementConfig: config,
          config: runnerConfig,
          collectibleConfig: collectibleConfig,
@@ -92,6 +100,9 @@ class TimeSkipGame extends FlameGame {
   final CharacterConfig character;
   final GameSettings settings;
   final RunnerSession session;
+  late final ChallengeBannerRenderer challengeBanner = ChallengeBannerRenderer(
+    session,
+  );
   RunnerMovement get movement => session.movement;
   final runState = ValueNotifier(RunState.playing);
   final hud = ValueNotifier(const RunHud(0, 0));
@@ -113,6 +124,11 @@ class TimeSkipGame extends FlameGame {
   @override
   Future<void> onLoad() async {
     await super.onLoad();
+    if (!PhaseAArt.ready) await PhaseAArt.load();
+    if (!ModernCityArt.ready) await ModernCityArt.load();
+    if (!CyberCityArt.ready) await CyberCityArt.load();
+    if (PrehistoricHazardArt.atlas == null) await PrehistoricHazardArt.load();
+
     track = TrackComponent(movement, era: session.era);
     environment = EraEnvironmentLayer(
       this,
@@ -355,10 +371,12 @@ class TimeSkipGame extends FlameGame {
     canvas.translate(-size.x / 2, -size.y / 2);
     super.renderTree(canvas);
     canvas.restore();
+    challengeBanner.render(canvas, Size(size.x, size.y));
   }
 
   @override
   void onDispose() {
+    challengeBanner.dispose();
     session.rewind.reset();
     session.rewards.clear();
     session.events.listener = null;

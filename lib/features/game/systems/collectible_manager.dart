@@ -1,3 +1,4 @@
+import '../collectibles/patterns/shard_pattern_planner.dart';
 import 'dart:math' as math;
 import 'reward_ledger.dart';
 import '../models/simulation_snapshots.dart';
@@ -48,16 +49,29 @@ class CollectibleManager {
     RunnerMovement player,
     List<ObstacleData> obstacles, {
     List<CollectibleData> otherCollectibles = const [],
+    bool richEra = true,
   }) {
-    final desired =
-        ShardPattern.values[_nextPattern++ % ShardPattern.values.length];
+    if (config.richPatterns && richEra) {
+      return _spawnRich(plan, player, obstacles, otherCollectibles);
+    }
+    const legacy = [
+      ShardPattern.line,
+      ShardPattern.laneChange,
+      ShardPattern.afterObstacle,
+    ];
+    final desired = legacy[_nextPattern++ % legacy.length];
     final candidates = [
       desired,
       if (desired != ShardPattern.line) ShardPattern.line,
     ];
     for (final pattern in candidates) {
       final List<(int, double)> points = switch (pattern) {
-        ShardPattern.line => [
+        ShardPattern.line ||
+        ShardPattern.zigzag ||
+        ShardPattern.doubleLane ||
+        ShardPattern.threeLaneWave ||
+        ShardPattern.jumpArc ||
+        ShardPattern.snake => [
           for (var i = 0; i < config.lineCount; i++)
             (
               plan.safeLane,
@@ -104,6 +118,163 @@ class CollectibleManager {
       return visible;
     }
     return const [];
+  }
+
+  List<CollectibleData> _spawnRich(
+    SpawnPlan plan,
+    RunnerMovement player,
+    List<ObstacleData> obstacles,
+    List<CollectibleData> other,
+  ) {
+    final pattern = ShardPatternPlanner
+        .sequence[_nextPattern++ % ShardPatternPlanner.sequence.length];
+    final planner = ShardPatternPlanner(config, runner, safety);
+    final accepted = <CollectibleData>[];
+    for (final candidate in [
+      pattern,
+      if (pattern != ShardPattern.line) ShardPattern.line,
+    ]) {
+      final branches = planner.candidates(
+        candidate,
+        plan.safeLane,
+        player,
+        _nextId,
+      );
+      // Reserve serials for every candidate, including rejected siblings: stable identity.
+      _nextId += branches.fold<int>(0, (n, b) => n + b.length);
+      for (final branch in branches) {
+        if (_shards.length + branch.length > config.maxActiveShards) continue;
+        final route = planner.validate(branch, player, obstacles);
+        if (route == null) continue;
+        final visible = branch
+            .where(
+              (p) =>
+                  !(ledger?.contains(p) ?? false) &&
+                  ![..._shards, ...other].any(
+                    (q) =>
+                        q.active &&
+                        q.lane == p.lane &&
+                        (q.distanceAhead - p.distanceAhead).abs() <
+                            config.halfExtent * 3,
+                  ),
+            )
+            .toList();
+        if (visible.isEmpty) continue;
+        _shards.addAll(visible);
+        accepted.addAll(visible);
+        _reservations.addAll(route);
+      }
+      if (accepted.isNotEmpty) break;
+    }
+    // Energy orb planner sees the furthest waypoint, not the last branch's first point.
+    accepted.sort((a, b) => a.distanceAhead.compareTo(b.distanceAhead));
+    return accepted;
+  }
+
+  /// Bounded production reward branches: one shard still equals one wallet unit.
+  /// A risk lane gets more candidates, never a collision exemption.
+  List<CollectibleData> spawnChallengeTrail(
+    SpawnPlan plan,
+    RunnerMovement player,
+    List<ObstacleData> obstacles, {
+    required int budget,
+    required double density,
+    required double riskMultiplier,
+    double reactionTime = .55,
+    double recoveryTime = .25,
+    List<CollectibleData> other = const [],
+  }) {
+    if (budget <= 0) return const [];
+    final pattern = ShardPatternPlanner
+        .sequence[_nextPattern++ % ShardPatternPlanner.sequence.length];
+    final planner = ShardPatternPlanner(config, runner, safety);
+    final branches = planner.candidates(
+      pattern,
+      plan.safeLane,
+      player,
+      _nextId,
+    );
+    _nextId += branches.fold<int>(0, (n, b) => n + b.length);
+    // Extra short branches stop before the row, leaving time to jump, slide or
+    // move away. They remain optional and must pass the same corridor validator.
+    final lead = math.max(
+      30.0,
+      math.max(runner.maxSpeed, player.runSpeed) *
+              (runner.reactionTime +
+                  runner.safetyMargin +
+                  player.actionRemaining +
+                  2 * player.config.laneChangeDuration) +
+          2,
+    );
+    for (var lane = 0; lane < 3; lane++) {
+      final count = ((lane == plan.riskLane ? 3 * riskMultiplier : 3) * density)
+          .round()
+          .clamp(2, 6);
+      branches.add([
+        for (var i = 0; i < count; i++)
+          CollectibleData(
+            id: _nextId++,
+            lane: lane,
+            distanceAhead: lead + i * 2.6,
+            elevation: config.elevation,
+            halfExtent: config.halfExtent,
+            pattern: pattern,
+          ),
+      ]);
+    }
+    final accepted = <CollectibleData>[];
+    // Prioritize safe and risk choice in alternating order, avoiding starvation
+    // of optional branches under the shared rate budget.
+    if (plan.riskLane != null && _nextPattern.isEven) {
+      branches.sort(
+        (a, b) => (a.first.lane == plan.riskLane ? 0 : 1).compareTo(
+          b.first.lane == plan.riskLane ? 0 : 1,
+        ),
+      );
+    }
+    for (final branch in branches) {
+      final first = branch.first;
+      final requiredLead =
+          math.max(runner.maxSpeed, player.runSpeed) *
+              (reactionTime +
+                  recoveryTime +
+                  player.actionRemaining +
+                  ((first.lane - player.lanePosition).abs().ceil() +
+                          (player.isChangingLane ? 1 : 0)) *
+                      player.config.laneChangeDuration) +
+          1;
+      final shift = math.max(0.0, requiredLead - first.distanceAhead);
+      for (final shard in branch) {
+        shard.distanceAhead += shift;
+      }
+      final capacity = math.min(
+        budget - accepted.length,
+        config.maxActiveShards - _shards.length,
+      );
+      if (capacity < 2) break;
+      final bounded = branch.take(capacity).toList();
+      final route = planner.validate(bounded, player, obstacles);
+      if (route == null) continue;
+      final visible = bounded
+          .where(
+            (p) =>
+                !(ledger?.contains(p) ?? false) &&
+                ![..._shards, ...other].any(
+                  (q) =>
+                      q.active &&
+                      q.lane == p.lane &&
+                      (q.distanceAhead - p.distanceAhead).abs() <
+                          config.halfExtent * 3,
+                ),
+          )
+          .toList();
+      if (visible.isEmpty) continue;
+      _shards.addAll(visible);
+      accepted.addAll(visible);
+      _reservations.addAll(route);
+    }
+    accepted.sort((a, b) => a.distanceAhead.compareTo(b.distanceAhead));
+    return accepted;
   }
 
   /// Pickup uses a swept box around the crystal, separate from fatal collisions.

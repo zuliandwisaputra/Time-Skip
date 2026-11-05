@@ -1,6 +1,15 @@
 enum CollectibleType { chronoShard, chronoEnergy, powerUp }
 
-enum ShardPattern { line, laneChange, afterObstacle }
+enum ShardPattern {
+  line,
+  laneChange,
+  afterObstacle,
+  zigzag,
+  doubleLane,
+  threeLaneWave,
+  jumpArc,
+  snake,
+}
 
 /// Pure data; collection state is independent of the Flame presenter.
 class CollectibleData {

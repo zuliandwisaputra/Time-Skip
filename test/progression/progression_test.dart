@@ -42,7 +42,7 @@ void main() {
       expect(p.chronoShardWallet, 0);
       expect(p.bestScore, 0);
       expect(p.bestDistance, 0);
-      expect(p.unlockedCharacterIds, {'kai'});
+      expect(p.unlockedCharacterIds, {'kai', 'salsa'});
       expect(p.selectedCharacterId, 'kai');
       expect(p.tutorialCompleted, isFalse);
       expect(p.totalRuns, 0);
@@ -112,7 +112,7 @@ void main() {
       expect(b.progress.toJson(), a.progress.toJson());
       expect(b.progress.chronoShardWallet, 5000);
       expect(b.selectedCharacter.id, 'astra');
-      expect(b.progress.unlockedCharacterIds, {'kai', 'astra'});
+      expect(b.progress.unlockedCharacterIds, {'kai', 'salsa', 'astra'});
       expect((await b.completeRun(id, earned)).committed, isFalse);
     },
   );
@@ -146,7 +146,7 @@ void main() {
       expect(p.bestDistance, 125.5);
       expect(p.totalDistance, 0);
       expect(p.totalRuns, 0);
-      expect(p.unlockedCharacterIds, {'kai', 'nova'});
+      expect(p.unlockedCharacterIds, {'kai', 'salsa', 'nova'});
       expect(p.selectedCharacterId, 'kai');
       expect(p.settings.graphics, GraphicsQuality.medium);
       expect(p.settings.music, isFalse);
@@ -276,6 +276,7 @@ void main() {
       final c = await loaded(MemoryStorage());
       expect(c.catalog.characters.map((c) => c.unlockCost), [
         0,
+        0,
         2500,
         4000,
         6000,
@@ -310,7 +311,7 @@ void main() {
       ]);
       expect(unlocks, [true, false, true]);
       expect(c.progress.chronoShardWallet, 0);
-      expect(c.progress.unlockedCharacterIds, {'kai', 'nova', 'zero'});
+      expect(c.progress.unlockedCharacterIds, {'kai', 'salsa', 'nova', 'zero'});
       expect(await c.select('zero'), isTrue);
       final b = await loaded(store);
       expect(b.selectedCharacter.id, 'zero');
@@ -325,7 +326,7 @@ void main() {
     store.failWrite = true;
     await expectLater(c.unlock('nova'), throwsA(isA<FileSystemException>()));
     expect(c.progress.chronoShardWallet, 2500);
-    expect(c.progress.unlockedCharacterIds, {'kai'});
+    expect(c.progress.unlockedCharacterIds, {'kai', 'salsa'});
     store.failWrite = false;
     expect(await c.unlock('nova'), isTrue);
     expect(c.progress.chronoShardWallet, 0);
@@ -388,7 +389,7 @@ void main() {
       expect(p.bestDistance, 0);
       expect(p.totalRuns, 0);
       expect(p.totalDistance, 0);
-      expect(p.unlockedCharacterIds, {'kai'});
+      expect(p.unlockedCharacterIds, {'kai', 'salsa'});
       expect(p.selectedCharacterId, 'kai');
       expect(p.tutorialCompleted, isFalse);
       expect(p.settings.toJson(), settings.toJson());

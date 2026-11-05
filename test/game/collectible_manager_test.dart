@@ -73,7 +73,11 @@ void main() {
       final m = manager();
       final player = RunnerMovement(movement);
       final plan = safePlan();
-      for (final pattern in ShardPattern.values) {
+      for (final pattern in [
+        ShardPattern.line,
+        ShardPattern.laneChange,
+        ShardPattern.afterObstacle,
+      ]) {
         final crystals = m.spawnForPlan(plan, player, plan.obstacles);
         expect(crystals, isNotEmpty, reason: pattern.name);
         expect(crystals.every((s) => s.pattern == pattern), isTrue);
@@ -385,7 +389,11 @@ void main() {
         expect(session.state, RunState.playing, reason: 'wave $rows');
       }
       expect(rows, 100);
-      expect(patterns, ShardPattern.values.toSet());
+      expect(patterns, {
+        ShardPattern.line,
+        ShardPattern.laneChange,
+        ShardPattern.afterObstacle,
+      });
       expect(session.movement.runSpeed, rules.maxSpeed);
       expect(session.collectedShards, greaterThan(0));
       expect(peakShards, lessThanOrEqualTo(15));

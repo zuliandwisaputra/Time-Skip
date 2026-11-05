@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../models/chrono_hud.dart';
 import '../systems/time_shift_manager.dart';
 
@@ -18,64 +17,85 @@ class TimeShiftButton extends StatelessWidget {
       TimeShiftStatus.cooldown => 'COOLDOWN',
       TimeShiftStatus.insufficientEnergy => 'NOT ENOUGH ENERGY',
     };
-    // All animation is driven by simulation state; pausing freezes the pulse.
-    return Transform.scale(
-      scale: 1 + value.effectStrength * 0.04,
+    final active = value.canShift;
+    return Semantics(
+      label: 'Time Shift',
+      value: label,
+      button: true,
+      enabled: active,
       child: SizedBox(
-        width: 152,
-        height: 84,
-        child: FilledButton(
-          key: const ValueKey('time-shift-button'),
-          onPressed: value.canShift ? onPressed : null,
-          style: FilledButton.styleFrom(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-            backgroundColor: const Color(0xFF8272CD),
-            foregroundColor: Colors.white,
-            disabledBackgroundColor: const Color(0xFF34334E),
-            disabledForegroundColor: const Color(0xFFB6BDD2),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20),
-            ),
+        width: 72,
+        height: 72,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            boxShadow: active
+                ? [
+                    BoxShadow(
+                      color: const Color(0x8871E6FF),
+                      blurRadius: 14 + value.effectStrength * 8,
+                    ),
+                  ]
+                : const [],
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+          child: Stack(
+            fit: StackFit.expand,
             children: [
-              const FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
+              FilledButton(
+                key: const ValueKey('time-shift-button'),
+                onPressed: active ? onPressed : null,
+                style: FilledButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  shape: const CircleBorder(),
+                  backgroundColor: const Color(0xE9284577),
+                  disabledBackgroundColor: const Color(0xD5323D4D),
+                  foregroundColor: const Color(0xFFB4F5FF),
+                  disabledForegroundColor: const Color(0xFF8B99A9),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.swap_horiz_rounded, size: 20),
-                    SizedBox(width: 5),
-                    Text(
-                      'TIME SHIFT',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
+                    const Icon(Icons.update_rounded, size: 32),
+                    SizedBox(
+                      width: 58,
+                      height: 20,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: SizedBox(
+                          width: 58,
+                          child: Text(
+                            label,
+                            key: const ValueKey('time-shift-status'),
+                            maxLines: 2,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: 8,
+                              height: 1.05,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 4),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  label,
-                  key: const ValueKey('time-shift-status'),
-                  style: const TextStyle(fontSize: 9),
+              IgnorePointer(
+                child: Padding(
+                  padding: const EdgeInsets.all(3),
+                  child: CircularProgressIndicator(
+                    key: const ValueKey('shift-cooldown'),
+                    value: value.status == TimeShiftStatus.cooldown
+                        ? value.cooldownProgress
+                        : 1,
+                    strokeWidth: 2.5,
+                    color: active
+                        ? const Color(0xFF9CF4FF)
+                        : const Color(0xFF657899),
+                    backgroundColor: const Color(0x7742556D),
+                  ),
                 ),
               ),
-              if (value.status == TimeShiftStatus.cooldown) ...[
-                const SizedBox(height: 6),
-                LinearProgressIndicator(
-                  key: const ValueKey('shift-cooldown'),
-                  value: value.cooldownProgress,
-                  minHeight: 3,
-                  color: const Color(0xFFB8A7FF),
-                  backgroundColor: const Color(0xFF242C41),
-                ),
-              ],
             ],
           ),
         ),

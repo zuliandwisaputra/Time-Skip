@@ -58,6 +58,9 @@ Future<void> mount(WidgetTester tester, TimeSkipGame game) async {
           ),
         );
       await loader.load();
+      await (FontLoader(
+        'MaterialIcons',
+      )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
     });
   }
   await tester.pumpWidget(

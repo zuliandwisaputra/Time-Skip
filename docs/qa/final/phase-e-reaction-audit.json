@@ -1,0 +1,242 @@
+[
+  {
+    "reaction": 0.55,
+    "seed": 17,
+    "start": 0.0,
+    "rows": 21,
+    "shards": 62,
+    "rowGap": 49.15
+  },
+  {
+    "reaction": 0.55,
+    "seed": 17,
+    "start": 500.0,
+    "rows": 24,
+    "shards": 59,
+    "rowGap": 49.15
+  },
+  {
+    "reaction": 0.55,
+    "seed": 17,
+    "start": 1500.0,
+    "rows": 25,
+    "shards": 54,
+    "rowGap": 49.15
+  },
+  {
+    "reaction": 0.55,
+    "seed": 17,
+    "start": 3000.0,
+    "rows": 27,
+    "shards": 59,
+    "rowGap": 49.15
+  },
+  {
+    "reaction": 0.55,
+    "seed": 17,
+    "start": 5000.0,
+    "rows": 28,
+    "shards": 75,
+    "rowGap": 49.15
+  },
+  {
+    "reaction": 0.55,
+    "seed": 73,
+    "start": 0.0,
+    "rows": 21,
+    "shards": 81,
+    "rowGap": 49.15
+  },
+  {
+    "reaction": 0.55,
+    "seed": 73,
+    "start": 500.0,
+    "rows": 24,
+    "shards": 63,
+    "rowGap": 49.15
+  },
+  {
+    "reaction": 0.55,
+    "seed": 73,
+    "start": 1500.0,
+    "rows": 26,
+    "shards": 78,
+    "rowGap": 49.15
+  },
+  {
+    "reaction": 0.55,
+    "seed": 73,
+    "start": 3000.0,
+    "rows": 27,
+    "shards": 63,
+    "rowGap": 49.15
+  },
+  {
+    "reaction": 0.55,
+    "seed": 73,
+    "start": 5000.0,
+    "rows": 28,
+    "shards": 75,
+    "rowGap": 49.15
+  },
+  {
+    "reaction": 0.55,
+    "seed": 211,
+    "start": 0.0,
+    "rows": 21,
+    "shards": 61,
+    "rowGap": 49.15
+  },
+  {
+    "reaction": 0.55,
+    "seed": 211,
+    "start": 500.0,
+    "rows": 23,
+    "shards": 76,
+    "rowGap": 49.15
+  },
+  {
+    "reaction": 0.55,
+    "seed": 211,
+    "start": 1500.0,
+    "rows": 25,
+    "shards": 74,
+    "rowGap": 49.15
+  },
+  {
+    "reaction": 0.55,
+    "seed": 211,
+    "start": 3000.0,
+    "rows": 27,
+    "shards": 79,
+    "rowGap": 49.15
+  },
+  {
+    "reaction": 0.55,
+    "seed": 211,
+    "start": 5000.0,
+    "rows": 28,
+    "shards": 67,
+    "rowGap": 49.15
+  },
+  {
+    "reaction": 0.7,
+    "seed": 17,
+    "start": 0.0,
+    "rows": 21,
+    "shards": 61,
+    "rowGap": 52.75000000000001
+  },
+  {
+    "reaction": 0.7,
+    "seed": 17,
+    "start": 500.0,
+    "rows": 24,
+    "shards": 62,
+    "rowGap": 52.75000000000001
+  },
+  {
+    "reaction": 0.7,
+    "seed": 17,
+    "start": 1500.0,
+    "rows": 25,
+    "shards": 60,
+    "rowGap": 52.75000000000001
+  },
+  {
+    "reaction": 0.7,
+    "seed": 17,
+    "start": 3000.0,
+    "rows": 27,
+    "shards": 59,
+    "rowGap": 52.75000000000001
+  },
+  {
+    "reaction": 0.7,
+    "seed": 17,
+    "start": 5000.0,
+    "rows": 28,
+    "shards": 72,
+    "rowGap": 52.75000000000001
+  },
+  {
+    "reaction": 0.7,
+    "seed": 73,
+    "start": 0.0,
+    "rows": 21,
+    "shards": 72,
+    "rowGap": 52.75000000000001
+  },
+  {
+    "reaction": 0.7,
+    "seed": 73,
+    "start": 500.0,
+    "rows": 24,
+    "shards": 65,
+    "rowGap": 52.75000000000001
+  },
+  {
+    "reaction": 0.7,
+    "seed": 73,
+    "start": 1500.0,
+    "rows": 26,
+    "shards": 79,
+    "rowGap": 52.75000000000001
+  },
+  {
+    "reaction": 0.7,
+    "seed": 73,
+    "start": 3000.0,
+    "rows": 27,
+    "shards": 76,
+    "rowGap": 52.75000000000001
+  },
+  {
+    "reaction": 0.7,
+    "seed": 73,
+    "start": 5000.0,
+    "rows": 28,
+    "shards": 74,
+    "rowGap": 52.75000000000001
+  },
+  {
+    "reaction": 0.7,
+    "seed": 211,
+    "start": 0.0,
+    "rows": 21,
+    "shards": 74,
+    "rowGap": 52.75000000000001
+  },
+  {
+    "reaction": 0.7,
+    "seed": 211,
+    "start": 500.0,
+    "rows": 23,
+    "shards": 70,
+    "rowGap": 52.75000000000001
+  },
+  {
+    "reaction": 0.7,
+    "seed": 211,
+    "start": 1500.0,
+    "rows": 25,
+    "shards": 73,
+    "rowGap": 52.75000000000001
+  },
+  {
+    "reaction": 0.7,
+    "seed": 211,
+    "start": 3000.0,
+    "rows": 27,
+    "shards": 78,
+    "rowGap": 52.75000000000001
+  },
+  {
+    "reaction": 0.7,
+    "seed": 211,
+    "start": 5000.0,
+    "rows": 28,
+    "shards": 67,
+    "rowGap": 52.75000000000001
+  }
+]

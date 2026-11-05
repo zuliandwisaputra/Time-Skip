@@ -1,12 +1,21 @@
 # Time Skip
 
+Fase aktif: **Fase E — Final Candidate untuk playtest Android**.
+Fase A–D dipertahankan. Lihat [laporan Fase E](docs/phase-e.md),
+[informasi APK final dan hasil validasi](docs/final-candidate.md),
+[preview aktual](docs/previews/final/index.html), serta
+[checklist Android fisik](docs/final-playtest-checklist.md).
+Kandidat ini belum rilis publik; menunggu hasil playtest/persetujuan pengguna.
+Source, aset, dokumentasi dan tes Fase A–E disiapkan sebagai satu commit final
+atas persetujuan pengguna pada 6 November 2026. APK/cache/build tidak disimpan di Git.
+
 Time Skip Android offline, portrait, menggunakan Flutter dan Flame.
 Tahap 10 menambahkan **visual/audio polish, graphics quality, branding, optimasi
 dan validasi release** di atas runner, karakter, progression, Missions,
 Achievements dan Broken Timeline Tahap 1–9.
 Home menyediakan RUN, MISSIONS, CHARACTERS, ACHIEVEMENTS, PLAYER STATS, SETTINGS.
 
-**Playtest Android:** [unduh Time-Skip-v1.0.0-test.apk](https://github.com/zuliandwisaputra17-stack/Time-Skip/raw/refs/heads/main/distribution/Time-Skip-v1.0.0-test.apk)
+**Arsip playtest Tahap 10 (bukan APK final candidate):** [unduh Time-Skip-v1.0.0-test.apk](https://github.com/zuliandwisaputra17-stack/Time-Skip/raw/f09c690c8cb2eaab6eaf83b9e761525c7a9e7cc6/distribution/Time-Skip-v1.0.0-test.apk)
 (universal, Android 7.0+, 48,523 MiB). [Panduan instalasi dan checksum](distribution/README.md).
 APK menggunakan debug signing existing untuk pengujian.
 
@@ -25,7 +34,7 @@ application ID masih placeholder, belum paket produksi Play Store.
 - Flutter stable **3.47.8**, Dart **3.13.7**.
 - Flame **1.38.2**, dikunci bersama dependensi lain dalam `pubspec.lock`.
 - Local save: **shared_preferences 2.5.6**, async API/backend Android DataStore.
-- Audio offline: **audioplayers 6.8.1**, lima tema dan 14 SFX Ogg/Vorbis original.
+- Audio offline: **audioplayers 6.8.1**, lima tema dan 16 SFX Ogg/Vorbis original.
 - Android SDK platform **36**, build-tools **36.0.0**, platform-tools **37.0.1**.
 - Android command-line tools **19.0**, NDK **28.2.13676358**.
 - JDK Temurin **21.0.13+9**.

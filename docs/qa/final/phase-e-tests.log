@@ -1,0 +1,435 @@
+00:00 +0: loading /workspace/Time-Skip/test/game_smoke_test.dart
+00:00 +0: /workspace/Time-Skip/test/game_smoke_test.dart: scene renders a runner, perspective track, and controls
+00:00 +1: /workspace/Time-Skip/test/game_smoke_test.dart: scene renders a runner, perspective track, and controls
+00:00 +2: /workspace/Time-Skip/test/phase_c/cyber_integration_test.dart: Cyber GraphicsQuality.low size changes preserve hazard clock and Run Again removes presenters
+00:01 +3: /workspace/Time-Skip/test/game_smoke_test.dart: real swipes animate one lane at a time and respect outer bounds
+00:01 +4: /workspace/Time-Skip/test/phase_c/cyber_integration_test.dart: Cyber GraphicsQuality.medium size changes preserve hazard clock and Run Again removes presenters
+00:02 +5: /workspace/Time-Skip/test/game_smoke_test.dart: up swipe jumps, repeated up cannot double jump, down slides
+00:02 +6: /workspace/Time-Skip/test/game_smoke_test.dart: up swipe jumps, repeated up cannot double jump, down slides
+00:02 +7: /workspace/Time-Skip/test/phase_c/cyber_integration_test.dart: Broken Timeline renders and rewinds new Cyber hazards in every era
+00:03 +8: /workspace/Time-Skip/test/phase_c/cyber_integration_test.dart: Broken Timeline renders and rewinds new Cyber hazards in every era
+00:03 +9: /workspace/Time-Skip/test/phase_c/cyber_integration_test.dart: Broken Timeline renders and rewinds new Cyber hazards in every era
+00:03 +10: /workspace/Time-Skip/test/phase_c/cyber_integration_test.dart: Broken Timeline renders and rewinds new Cyber hazards in every era
+00:05 +11: /workspace/Time-Skip/test/phase_c/cyber_integration_test.dart: Broken Timeline renders and rewinds new Cyber hazards in every era
+00:06 +12: /workspace/Time-Skip/test/phase_c/cyber_scene_test.dart: Cyber City JULIAN timeline A/B and three lane rewards render
+00:06 +13: /workspace/Time-Skip/test/phase_c/cyber_scene_test.dart: Cyber City SALSA timeline A/B and three lane rewards render
+00:07 +14: /workspace/Time-Skip/test/phase_c/cyber_scene_test.dart: warning and moving presenter follow the actual collider through pause and resize
+00:07 +15: /workspace/Time-Skip/test/phase_c/cyber_scene_test.dart: warning and moving presenter follow the actual collider through pause and resize
+00:07 +16: /workspace/Time-Skip/test/phase_c/cyber_scene_test.dart: warning and moving presenter follow the actual collider through pause and resize
+00:07 +17: /workspace/Time-Skip/test/phase_c/cyber_scene_test.dart: warning and moving presenter follow the actual collider through pause and resize
+00:07 +18: /workspace/Time-Skip/test/phase_c/cyber_scene_test.dart: warning and moving presenter follow the actual collider through pause and resize
+00:07 +19: /workspace/Time-Skip/test/phase_c/cyber_scene_test.dart: warning and moving presenter follow the actual collider through pause and resize
+00:07 +20: /workspace/Time-Skip/test/phase_c/cyber_scene_test.dart: warning and moving presenter follow the actual collider through pause and resize
+00:08 +21: /workspace/Time-Skip/test/phase_c/cyber_scene_test.dart: warning and moving presenter follow the actual collider through pause and resize
+00:09 +22: /workspace/Time-Skip/test/phase_c/cyber_scene_test.dart: eight portals retain rewards and difficulty, clean old city layers and reuse decoded atlases
+00:09 +23: /workspace/Time-Skip/test/phase_c/cyber_scene_test.dart: eight portals retain rewards and difficulty, clean old city layers and reuse decoded atlases
+00:09 +24: /workspace/Time-Skip/test/phase_c/cyber_scene_test.dart: eight portals retain rewards and difficulty, clean old city layers and reuse decoded atlases
+00:09 +25: /workspace/Time-Skip/test/phase_c/cyber_scene_test.dart: eight portals retain rewards and difficulty, clean old city layers and reuse decoded atlases
+00:09 +26: /workspace/Time-Skip/test/phase_c/cyber_scene_test.dart: eight portals retain rewards and difficulty, clean old city layers and reuse decoded atlases
+00:09 +27: /workspace/Time-Skip/test/phase_c/cyber_scene_test.dart: eight portals retain rewards and difficulty, clean old city layers and reuse decoded atlases
+00:09 +28: /workspace/Time-Skip/test/phase_c/cyber_scene_test.dart: eight portals retain rewards and difficulty, clean old city layers and reuse decoded atlases
+00:10 +29: /workspace/Time-Skip/test/phase_c/cyber_stress_test.dart: Cyber City keeps 100 safe moving obstacle rows and bounded models at 30 FPS
+Phase C 30 Hz: 7235 m; 100 rows; 600 spawned shards; peak 12; routes 15; patterns 7; city kinds 15; energy 31
+00:10 +30: /workspace/Time-Skip/test/phase_c/cyber_stress_test.dart: Cyber City keeps 100 safe moving obstacle rows and bounded models at 60 FPS
+Phase C 60 Hz: 7234 m; 100 rows; 600 spawned shards; peak 12; routes 15; patterns 7; city kinds 15; energy 31
+00:11 +31: /workspace/Time-Skip/test/phase_c/cyber_stress_test.dart: Cyber City keeps 100 safe moving obstacle rows and bounded models at 120 FPS
+Phase C 120 Hz: 7234 m; 100 rows; 600 spawned shards; peak 12; routes 15; patterns 7; city kinds 15; energy 31
+00:11 +32: /workspace/Time-Skip/test/phase_a/phase_a_system_test.dart: ground texture follows world travel and stays continuous at the phase wrap
+00:11 +33: /workspace/Time-Skip/test/phase_a/phase_a_system_test.dart: legacy selections, wallet, stats and objectives survive additive free character normalization
+00:11 +34: /workspace/Time-Skip/test/phase_a/phase_a_system_test.dart: seven named patterns are deterministic, branched and have validated safe exits
+00:11 +35: /workspace/Time-Skip/test/phase_a/phase_a_system_test.dart: a blocked branch is rejected while an independent safe reward branch survives
+00:11 +36: /workspace/Time-Skip/test/phase_a/phase_a_system_test.dart: jump arc fits the actual jump at 12/24/42 speed without infinite jump
+00:11 +37: /workspace/Time-Skip/test/phase_a/phase_a_system_test.dart: branch IDs and live models stay bounded; rewind cannot reclaim a banked shard
+00:11 +38: /workspace/Time-Skip/test/phase_a/phase_a_system_test.dart: Magnet collects all optional branches exactly once at 30/60/120 FPS
+00:12 +39: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: both lead characters are selectable for free and persist without spending
+00:13 +39: /workspace/Time-Skip/test/phase_a/phase_a_stress_test.dart: rich reward routes preserve 100 safe obstacle rows and bounded models at 30 FPS
+Phase A 30 Hz: 7235 m; 100 rows; 600 spawned shards; peak 12; routes 15; patterns 7
+00:13 +40: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: both lead characters are selectable for free and persist without spending
+00:13 +40: /workspace/Time-Skip/test/phase_a/phase_a_stress_test.dart: rich reward routes preserve 100 safe obstacle rows and bounded models at 120 FPS
+Phase A 120 Hz: 7234 m; 100 rows; 600 spawned shards; peak 12; routes 15; patterns 7
+00:13 +41: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: both lead characters are selectable for free and persist without spending
+00:13 +42: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: JULIAN real assets, lane projection and slide bounds survive resize
+00:14 +43: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: JULIAN real assets, lane projection and slide bounds survive resize
+00:14 +44: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: JULIAN real assets, lane projection and slide bounds survive resize
+00:14 +45: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: JULIAN real assets, lane projection and slide bounds survive resize
+00:14 +46: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: JULIAN real assets, lane projection and slide bounds survive resize
+00:14 +47: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: JULIAN real assets, lane projection and slide bounds survive resize
+00:14 +48: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: JULIAN real assets, lane projection and slide bounds survive resize
+00:14 +49: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: JULIAN real assets, lane projection and slide bounds survive resize
+00:14 +50: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: JULIAN real assets, lane projection and slide bounds survive resize
+00:14 +51: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: JULIAN real assets, lane projection and slide bounds survive resize
+00:14 +52: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: JULIAN real assets, lane projection and slide bounds survive resize
+00:14 +53: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: JULIAN real assets, lane projection and slide bounds survive resize
+00:14 +54: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: JULIAN real assets, lane projection and slide bounds survive resize
+00:14 +55: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: JULIAN real assets, lane projection and slide bounds survive resize
+00:14 +56: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: JULIAN real assets, lane projection and slide bounds survive resize
+00:14 +57: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: JULIAN real assets, lane projection and slide bounds survive resize
+00:14 +58: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: JULIAN real assets, lane projection and slide bounds survive resize
+00:14 +59: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: JULIAN real assets, lane projection and slide bounds survive resize
+00:14 +60: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: JULIAN real assets, lane projection and slide bounds survive resize
+00:14 +61: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: JULIAN real assets, lane projection and slide bounds survive resize
+00:14 +62: /workspace/Time-Skip/test/phase_a/phase_a_scene_test.dart: SALSA real assets, lane projection and slide bounds survive resize
+00:15 +63: /workspace/Time-Skip/test/game/runner_scene_test.dart: obstacle presenter spawns, moves toward player and scales with perspective
+00:18 +64: /workspace/Time-Skip/test/game/collectible_scene_test.dart: shards render in perspective and HUD shows a run-only counter
+00:19 +65: /workspace/Time-Skip/test/game/collectible_scene_test.dart: shards render in perspective and HUD shows a run-only counter
+00:19 +66: /workspace/Time-Skip/test/game/runner_scene_test.dart: Run Again works repeatedly in the same game and removes old components
+00:20 +67: /workspace/Time-Skip/test/game/runner_scene_test.dart: Run Again works repeatedly in the same game and removes old components
+00:21 +68: /workspace/Time-Skip/test/game/runner_scene_test.dart: Run Again works repeatedly in the same game and removes old components
+00:21 +69: /workspace/Time-Skip/test/game/collectible_scene_test.dart: results include shard bonus and repeated Run Again clears every old shard
+00:22 +70: /workspace/Time-Skip/test/game/collectible_scene_test.dart: results include shard bonus and repeated Run Again clears every old shard
+00:22 +71: /workspace/Time-Skip/test/game/collectible_scene_test.dart: results include shard bonus and repeated Run Again clears every old shard
+00:23 +72: /workspace/Time-Skip/test/game/collectible_scene_test.dart: results include shard bonus and repeated Run Again clears every old shard
+00:25 +73: /workspace/Time-Skip/test/game/power_up_scene_test.dart: PowerUpType.magnet renders a distinct badge and disappears immediately after pickup
+00:25 +74: /workspace/Time-Skip/test/game/power_up_scene_test.dart: PowerUpType.magnet renders a distinct badge and disappears immediately after pickup
+00:26 +75: /workspace/Time-Skip/test/game/collectible_scene_test.dart: missed shards detach from Flame after passing the player
+00:26 +76: /workspace/Time-Skip/test/game/power_up_scene_test.dart: PowerUpType.boost renders a distinct badge and disappears immediately after pickup
+00:26 +77: /workspace/Time-Skip/test/game/collectible_scene_test.dart: resize preserves world hitboxes and reprojects shards on a small phone
+00:26 +78: /workspace/Time-Skip/test/game/collectible_scene_test.dart: resize preserves world hitboxes and reprojects shards on a small phone
+00:27 +79: /workspace/Time-Skip/test/game/power_up_scene_test.dart: power timers, zoom and attraction freeze on background; compact HUD resizes safely
+00:27 +80: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +81: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +82: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +83: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +84: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +85: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +86: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +87: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +88: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +89: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +90: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +91: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +92: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +93: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +94: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +95: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +96: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +97: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +98: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +99: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +100: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +101: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +102: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:28 +103: /workspace/Time-Skip/test/game/power_up_scene_test.dart: Rewind restores presenters atomically without a Game Over overlay, then shows USED
+00:31 +104: /workspace/Time-Skip/test/game/portal_scene_test.dart: portal approaches, pauses and renders with responsive geometry
+00:31 +105: /workspace/Time-Skip/test/game/portal_scene_test.dart: portal approaches, pauses and renders with responsive geometry
+00:32 +105: /workspace/Time-Skip/test/game/power_up_scene_test.dart: 30 restore/restart scene cycles detach old components with bounded count
+Rewind scene: 30 restore/restart cycles, peakRootComponents=11
+00:32 +106: /workspace/Time-Skip/test/game/portal_scene_test.dart: portal approaches, pauses and renders with responsive geometry
+00:32 +107: /workspace/Time-Skip/test/game/portal_scene_test.dart: portal approaches, pauses and renders with responsive geometry
+00:33 +108: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.prehistoric transitions atomically, blocks input, shows title and restores Time Shift
+00:33 +109: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.prehistoric transitions atomically, blocks input, shows title and restores Time Shift
+00:33 +110: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.prehistoric transitions atomically, blocks input, shows title and restores Time Shift
+00:33 +111: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.prehistoric transitions atomically, blocks input, shows title and restores Time Shift
+00:33 +112: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.prehistoric transitions atomically, blocks input, shows title and restores Time Shift
+00:33 +113: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.prehistoric transitions atomically, blocks input, shows title and restores Time Shift
+00:33 +114: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.prehistoric transitions atomically, blocks input, shows title and restores Time Shift
+00:33 +115: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.prehistoric transitions atomically, blocks input, shows title and restores Time Shift
+00:33 +116: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.prehistoric transitions atomically, blocks input, shows title and restores Time Shift
+00:33 +117: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.prehistoric transitions atomically, blocks input, shows title and restores Time Shift
+00:33 +118: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.prehistoric transitions atomically, blocks input, shows title and restores Time Shift
+00:33 +119: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.prehistoric transitions atomically, blocks input, shows title and restores Time Shift
+00:33 +120: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.prehistoric transitions atomically, blocks input, shows title and restores Time Shift
+00:33 +121: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.prehistoric transitions atomically, blocks input, shows title and restores Time Shift
+00:33 +122: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.prehistoric transitions atomically, blocks input, shows title and restores Time Shift
+00:34 +123: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.prehistoric transitions atomically, blocks input, shows title and restores Time Shift
+00:34 +124: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.prehistoric transitions atomically, blocks input, shows title and restores Time Shift
+00:34 +125: /workspace/Time-Skip/test/game/collectible_manager_test.dart: 100 waves keep rewards bounded and expose all patterns at Hard speed
+00:34 +126: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.modern transitions atomically, blocks input, shows title and restores Time Shift
+00:35 +127: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.modern transitions atomically, blocks input, shows title and restores Time Shift
+00:35 +128: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.modern transitions atomically, blocks input, shows title and restores Time Shift
+00:35 +129: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.modern transitions atomically, blocks input, shows title and restores Time Shift
+00:35 +130: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.modern transitions atomically, blocks input, shows title and restores Time Shift
+00:35 +131: /workspace/Time-Skip/test/game/broken_timeline_test.dart: Magnet collects in Broken phase, Boost coexists and physical shards get one quarter bonus
+00:35 +132: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.cyber transitions atomically, blocks input, shows title and restores Time Shift
+00:35 +133: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.cyber transitions atomically, blocks input, shows title and restores Time Shift
+00:35 +134: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.cyber transitions atomically, blocks input, shows title and restores Time Shift
+00:35 +135: /workspace/Time-Skip/test/game/portal_scene_test.dart: EraType.cyber transitions atomically, blocks input, shows title and restores Time Shift
+00:36 +136: /workspace/Time-Skip/test/game/portal_scene_test.dart: background and manual pause freeze transition across viewport changes
+00:36 +137: /workspace/Time-Skip/test/game/portal_scene_test.dart: background and manual pause freeze transition across viewport changes
+00:36 +138: /workspace/Time-Skip/test/game/portal_scene_test.dart: background and manual pause freeze transition across viewport changes
+00:36 +139: /workspace/Time-Skip/test/game/portal_scene_test.dart: background and manual pause freeze transition across viewport changes
+00:36 +140: /workspace/Time-Skip/test/game/portal_scene_test.dart: background and manual pause freeze transition across viewport changes
+00:36 +141: /workspace/Time-Skip/test/game/portal_scene_test.dart: background and manual pause freeze transition across viewport changes
+00:36 +142: /workspace/Time-Skip/test/game/portal_scene_test.dart: background and manual pause freeze transition across viewport changes
+00:36 +143: /workspace/Time-Skip/test/game/portal_scene_test.dart: background and manual pause freeze transition across viewport changes
+00:36 +144: /workspace/Time-Skip/test/game/portal_scene_test.dart: background and manual pause freeze transition across viewport changes
+00:36 +145: /workspace/Time-Skip/test/game/portal_scene_test.dart: background and manual pause freeze transition across viewport changes
+00:36 +146: /workspace/Time-Skip/test/game/portal_scene_test.dart: background and manual pause freeze transition across viewport changes
+00:36 +147: /workspace/Time-Skip/test/game/portal_scene_test.dart: background and manual pause freeze transition across viewport changes
+00:36 +148: /workspace/Time-Skip/test/game/portal_scene_test.dart: background and manual pause freeze transition across viewport changes
+00:36 +149: /workspace/Time-Skip/test/game/portal_scene_test.dart: portal removes old world and pickup effects without losing rewards
+00:37 +150: /workspace/Time-Skip/test/game/portal_scene_test.dart: Game Over after portal uses RUN AGAIN to restore the initial era
+00:37 +151: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +152: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +153: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +154: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +155: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +156: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +157: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +158: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +159: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +160: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +161: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +162: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +163: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +164: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +165: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +166: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +167: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +168: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +169: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +170: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +171: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +172: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +173: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +174: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+00:38 +175: /workspace/Time-Skip/test/game/portal_scene_test.dart: repeated scene transitions keep components bounded and restart restores selected era
+Portal scene: 30 transitions, peak 12 root components
+00:40 +176: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: HUD exposes energy and a bottom-right READY tap button
+00:40 +177: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +178: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +179: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +180: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +181: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +182: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +183: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +184: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +185: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +186: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +187: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +188: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +189: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +190: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +191: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +192: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +193: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +194: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +195: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +196: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +197: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +198: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +199: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: visible obstacle set matches colliders on the frame of a shift
+00:41 +200: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: cooldown rejects taps and background freezes the flash and timers
+00:43 +201: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: cooldown rejects taps and background freezes the flash and timers
+00:43 +202: /workspace/Time-Skip/test/game/swipe_input_test.dart: four dominant directions produce their respective commands
+00:43 +203: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: amber orb restores energy and disappears without rewarding shards
+00:43 +204: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: amber orb restores energy and disappears without rewarding shards
+00:44 +205: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: amber orb restores energy and disappears without rewarding shards
+00:44 +206: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: amber orb restores energy and disappears without rewarding shards
+00:44 +207: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: amber orb restores energy and disappears without rewarding shards
+00:45 +208: /workspace/Time-Skip/test/game/time_shift_stress_test.dart: 900 shifts across 30/60/120 FPS preserve simulation and bounded objects
+00:46 +209: /workspace/Time-Skip/test/game/time_shift_stress_test.dart: 900 shifts across 30/60/120 FPS preserve simulation and bounded objects
+Stress 30 FPS: (distance: 10902.204726660526, energy: 20.0, peakEnergy: 2, peakGroups: 2, peakShards: 8, shards: 634, shifts: 300)
+Stress 60 FPS: (distance: 10902.204726660526, energy: 20.0, peakEnergy: 2, peakGroups: 2, peakShards: 8, shards: 634, shifts: 300)
+Stress 120 FPS: (distance: 10902.204726660526, energy: 20.0, peakEnergy: 2, peakGroups: 2, peakShards: 8, shards: 634, shifts: 300)
+00:46 +210: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: repeated Game Over and Run Again reset variants, orbs, cooldown and tint
+00:47 +211: /workspace/Time-Skip/test/game/time_shift_scene_test.dart: Home clears pending shift and active effect; RUN starts timeline A
+00:47 +212: /workspace/Time-Skip/test/game/portal_simulation_test.dart: hundreds of seamless era transitions are deterministic at 30/60/120 FPS
+00:49 +213: /workspace/Time-Skip/test/game/portal_simulation_test.dart: hundreds of seamless era transitions are deterministic at 30/60/120 FPS
+Portal 30 FPS: entries=175, commits=175, distance=24579.797192538015, score=245797, shards=366, energy=10.0, shifts=446, peak=1/5/1
+Portal 60 FPS: entries=175, commits=175, distance=24579.797192538015, score=245797, shards=366, energy=10.0, shifts=446, peak=1/5/1
+Portal 120 FPS: entries=175, commits=175, distance=24579.797192538015, score=245797, shards=366, energy=10.0, shifts=446, peak=1/5/1
+00:50 +214: /workspace/Time-Skip/test/game/era_scene_test.dart: EraType.prehistoric renders its environment, obstacles and both timeline visuals
+00:52 +214: /workspace/Time-Skip/test/game/rewind_stress_test.dart: 100 snapshot/restore scenarios per FPS stay deterministic with bounded state
+Rewind 30 FPS: scenarios=100, restores=100, peakSnapshots=51, peakLedger=8, peakModels=8, totalDistance=6277.010020367394, totalShards=500
+Rewind 60 FPS: scenarios=100, restores=100, peakSnapshots=51, peakLedger=8, peakModels=8, totalDistance=6277.010020367394, totalShards=500
+Rewind 120 FPS: scenarios=100, restores=100, peakSnapshots=51, peakLedger=8, peakModels=8, totalDistance=6277.010020367394, totalShards=500
+00:52 +215: /workspace/Time-Skip/test/game/era_scene_test.dart: EraType.prehistoric renders its environment, obstacles and both timeline visuals
+00:52 +215: /workspace/Time-Skip/test/game/rewind_stress_test.dart: reward tombstones stay bounded over a long real spawn run
+Long-run ledger: 300 seconds, shards=335, peakTombstones=17, snapshots=51, spawnedPowers=15
+00:52 +216: /workspace/Time-Skip/test/game/era_scene_test.dart: EraType.prehistoric renders its environment, obstacles and both timeline visuals
+00:52 +217: /workspace/Time-Skip/test/game/era_scene_test.dart: EraType.prehistoric pause freezes parallax, and resize preserves world state
+00:53 +218: /workspace/Time-Skip/test/game/era_scene_test.dart: EraType.prehistoric pickup and Game Over restart remove all previous components
+00:54 +219: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+00:55 +220: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+00:56 +221: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+00:56 +222: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+00:57 +223: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+00:58 +224: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+00:58 +225: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:01 +226: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+Broken 30 FPS / 600 s: (bonus: 98, broken: 8887.096816730778, distance: 13887.096816748832, events: 1479, peakLedger: 23, peakModels: 18, peakRoots: 28, portals: 25, rewinds: 1, shards: 600, shifts: 277); progressEvents=570
+01:02 +227: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:02 +228: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:02 +229: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:02 +230: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:02 +231: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:02 +232: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:02 +233: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:02 +234: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:02 +235: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:02 +236: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:02 +237: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:02 +238: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:02 +239: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:02 +240: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:03 +241: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:03 +242: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:03 +243: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:03 +244: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:05 +244: /workspace/Time-Skip/test/game/era_simulation_test.dart: EraType.prehistoric deterministic at 30/60/120 FPS with 900 shifts and bounded objects
+Era prehistoric 30 FPS: (distance: 10902.204726660526, energy: 20.0, peakEnergy: 2, peakGroups: 2, peakShards: 8, shards: 634, shifts: 300)
+Era prehistoric 60 FPS: (distance: 10902.204726660526, energy: 20.0, peakEnergy: 2, peakGroups: 2, peakShards: 8, shards: 634, shifts: 300)
+Era prehistoric 120 FPS: (distance: 10902.204726660526, energy: 20.0, peakEnergy: 2, peakGroups: 2, peakShards: 8, shards: 634, shifts: 300)
+01:05 +245: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:07 +245: /workspace/Time-Skip/test/game/era_simulation_test.dart: EraType.modern deterministic at 30/60/120 FPS with 900 shifts and bounded objects
+Era modern 30 FPS: (distance: 10902.204726660526, energy: 20.0, peakEnergy: 2, peakGroups: 2, peakShards: 8, shards: 634, shifts: 300)
+Era modern 60 FPS: (distance: 10902.204726660526, energy: 20.0, peakEnergy: 2, peakGroups: 2, peakShards: 8, shards: 634, shifts: 300)
+Era modern 120 FPS: (distance: 10902.204726660526, energy: 20.0, peakEnergy: 2, peakGroups: 2, peakShards: 8, shards: 634, shifts: 300)
+01:07 +246: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+Broken 60 FPS / 600 s: (bonus: 98, broken: 8887.096816730778, distance: 13887.096816748832, events: 1480, peakLedger: 23, peakModels: 18, peakRoots: 28, portals: 25, rewinds: 1, shards: 600, shifts: 277); progressEvents=570
+01:08 +246: /workspace/Time-Skip/test/game/era_simulation_test.dart: EraType.cyber deterministic at 30/60/120 FPS with 900 shifts and bounded objects
+Era cyber 30 FPS: (distance: 10902.204726660526, energy: 20.0, peakEnergy: 2, peakGroups: 2, peakShards: 8, shards: 634, shifts: 300)
+Era cyber 60 FPS: (distance: 10902.204726660526, energy: 20.0, peakEnergy: 2, peakGroups: 2, peakShards: 8, shards: 634, shifts: 300)
+Era cyber 120 FPS: (distance: 10902.204726660526, energy: 20.0, peakEnergy: 2, peakGroups: 2, peakShards: 8, shards: 634, shifts: 300)
+01:08 +247: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:09 +248: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:09 +249: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:09 +250: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:09 +251: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:09 +252: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:09 +253: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:09 +254: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:10 +254: /workspace/Time-Skip/test/phase_b/city_stress_test.dart: Modern City keeps 100 safe moving obstacle rows and bounded models at 30 FPS
+Phase B 30 Hz: 7235 m; 100 rows; 600 spawned shards; peak 12; routes 15; patterns 7; city kinds 13; energy 31
+01:10 +255: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+01:11 +255: /workspace/Time-Skip/test/phase_b/city_stress_test.dart: Modern City keeps 100 safe moving obstacle rows and bounded models at 120 FPS
+Phase B 120 Hz: 7234 m; 100 rows; 600 spawned shards; peak 12; routes 15; patterns 7; city kinds 13; energy 31
+01:11 +256: /workspace/Time-Skip/test/game/broken_timeline_stress_test.dart: 600 seconds at 30/60/120 FPS: mixed era, shifts, portals, powers, rewind and bounded Flame scene
+Broken 120 FPS / 600 s: (bonus: 98, broken: 8887.096816730778, distance: 13887.096816748832, events: 1480, peakLedger: 23, peakModels: 18, peakRoots: 28, portals: 25, rewinds: 1, shards: 600, shifts: 277); progressEvents=570
+01:12 +257: /workspace/Time-Skip/test/phase_b/city_scene_test.dart: Modern City JULIAN timeline A/B and three lane rewards render
+01:14 +258: /workspace/Time-Skip/test/phase_b/city_scene_test.dart: Modern City JULIAN timeline A/B and three lane rewards render
+01:14 +259: /workspace/Time-Skip/test/app/application_flow_test.dart: Home secondary screens and Android Back reuse a bounded navigation stack
+01:15 +260: /workspace/Time-Skip/test/app/application_flow_test.dart: Home secondary screens and Android Back reuse a bounded navigation stack
+01:15 +261: /workspace/Time-Skip/test/phase_b/city_scene_test.dart: warning and moving presenter follow the actual collider through pause and resize
+01:16 +262: /workspace/Time-Skip/test/phase_b/city_scene_test.dart: warning and moving presenter follow the actual collider through pause and resize
+01:16 +263: /workspace/Time-Skip/test/phase_b/city_scene_test.dart: warning and moving presenter follow the actual collider through pause and resize
+01:17 +264: /workspace/Time-Skip/test/app/application_flow_test.dart: Android Back from result goes Home without duplicating reward
+01:17 +265: /workspace/Time-Skip/test/phase_b/city_scene_test.dart: eight portals retain rewards and difficulty, clean old city layers and reuse decoded atlases
+01:17 +266: /workspace/Time-Skip/test/phase_b/city_scene_test.dart: eight portals retain rewards and difficulty, clean old city layers and reuse decoded atlases
+01:17 +267: /workspace/Time-Skip/test/phase_b/city_scene_test.dart: eight portals retain rewards and difficulty, clean old city layers and reuse decoded atlases
+01:18 +267: /workspace/Time-Skip/test/app/application_flow_test.dart: settings save, reset requires confirmation and keeps settings
+Time Skip: save normalized/migrated to schema 2.
+01:18 +268: /workspace/Time-Skip/test/phase_b/city_scene_test.dart: eight portals retain rewards and difficulty, clean old city layers and reuse decoded atlases
+01:18 +269: /workspace/Time-Skip/test/app/application_flow_test.dart: game receives settings and lifecycle pause does not autosave per frame
+01:19 +270: /workspace/Time-Skip/test/app/application_flow_test.dart: menus remain usable at compact portrait sizes and larger text
+01:19 +271: /workspace/Time-Skip/test/app/application_flow_test.dart: menus remain usable at compact portrait sizes and larger text
+01:20 +272: /workspace/Time-Skip/test/app/application_flow_test.dart: menus remain usable at compact portrait sizes and larger text
+01:20 +273: /workspace/Time-Skip/test/app/application_flow_test.dart: menus remain usable at compact portrait sizes and larger text
+01:20 +274: /workspace/Time-Skip/test/app/application_flow_test.dart: menus remain usable at compact portrait sizes and larger text
+01:20 +275: /workspace/Time-Skip/test/app/application_flow_test.dart: menus remain usable at compact portrait sizes and larger text
+01:20 +276: /workspace/Time-Skip/test/app/application_flow_test.dart: menus remain usable at compact portrait sizes and larger text
+01:20 +277: /workspace/Time-Skip/test/app/application_flow_test.dart: menus remain usable at compact portrait sizes and larger text
+01:20 +278: /workspace/Time-Skip/test/app/application_flow_test.dart: menus remain usable at compact portrait sizes and larger text
+01:20 +279: /workspace/Time-Skip/test/app/application_flow_test.dart: menus remain usable at compact portrait sizes and larger text
+01:20 +280: /workspace/Time-Skip/test/objectives/objective_system_test.dart: MissionType.highScore configurable objective caps progress and completes once
+01:20 +281: /workspace/Time-Skip/test/app/application_flow_test.dart: load errors show retry and recover without discarding storage
+01:20 +282: /workspace/Time-Skip/test/app/application_flow_test.dart: load errors show retry and recover without discarding storage
+01:20 +283: /workspace/Time-Skip/test/app/application_flow_test.dart: load errors show retry and recover without discarding storage
+01:20 +284: /workspace/Time-Skip/test/app/application_flow_test.dart: load errors show retry and recover without discarding storage
+01:20 +285: /workspace/Time-Skip/test/app/application_flow_test.dart: load errors show retry and recover without discarding storage
+01:20 +286: /workspace/Time-Skip/test/app/application_flow_test.dart: load errors show retry and recover without discarding storage
+01:20 +287: /workspace/Time-Skip/test/app/application_flow_test.dart: load errors show retry and recover without discarding storage
+01:20 +288: /workspace/Time-Skip/test/app/application_flow_test.dart: load errors show retry and recover without discarding storage
+01:20 +289: /workspace/Time-Skip/test/objectives/objective_system_test.dart: claim commit failure true remains retryable and never doubles reward
+01:20 +290: /workspace/Time-Skip/test/objectives/objective_system_test.dart: v1 migration preserves wallet characters records settings stats; seeds only known milestones
+01:20 +291: /workspace/Time-Skip/test/objectives/objective_system_test.dart: checkpoint persists progress; reset clears new state and rejects stale claims/checkpoints
+01:20 +292: /workspace/Time-Skip/test/objectives/objective_system_test.dart: broken reward and statistics settle once and reset correctly
+01:20 +293: /workspace/Time-Skip/test/objectives/objective_system_test.dart: malformed objective save normalizes bounded values and cannot claim incomplete rewards
+01:20 +294: /workspace/Time-Skip/test/objectives/objective_system_test.dart: event cadence is one progress per second plus discrete events, no writes
+01:21 +295: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:21 +296: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:21 +297: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:21 +298: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:21 +299: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:21 +300: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:21 +301: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:21 +302: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:21 +303: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:21 +304: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:21 +305: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:21 +306: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:21 +307: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:21 +308: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:21 +309: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:21 +310: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:21 +311: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:21 +312: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:21 +313: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:21 +314: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:21 +314: /workspace/Time-Skip/test/progression/progression_test.dart: character pricing can be tuned without changing transaction logic
+Time Skip: save normalized/migrated to schema 2.
+01:21 +315: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:21 +316: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:21 +317: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: Home opens missions and achievements, claims persist once through rebuild and navigation
+01:22 +318: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: completion notices queue, deduplicate, expire and pass through swipes
+01:22 +319: /workspace/Time-Skip/test/objectives/objective_ui_test.dart: production event integration checkpoints at bounded cadence and saves completions without blocking gameplay
+01:24 +320: /workspace/Time-Skip/test/phase_e/final_gameplay_test.dart: JULIAN animation frames remain grounded, resize and pause safely
+01:25 +321: /workspace/Time-Skip/test/phase_e/final_gameplay_test.dart: JULIAN animation frames remain grounded, resize and pause safely
+01:28 +322: /workspace/Time-Skip/test/phase_e/final_ui_test.dart: all final screens 390px preserve progress and fit portrait
+01:30 +323: /workspace/Time-Skip/test/phase_e/final_gameplay_test.dart: SALSA animation frames remain grounded, resize and pause safely
+01:31 +324: /workspace/Time-Skip/test/phase_e/final_gameplay_test.dart: SALSA animation frames remain grounded, resize and pause safely
+01:31 +325: /workspace/Time-Skip/test/phase_e/final_gameplay_test.dart: SALSA animation frames remain grounded, resize and pause safely
+01:32 +326: /workspace/Time-Skip/test/phase_e/final_gameplay_test.dart: 0.70s conservative alternative retains reachable routes at every band without changing production
+01:32 +327: /workspace/Time-Skip/test/phase_e/final_gameplay_test.dart: 0.70s conservative alternative retains reachable routes at every band without changing production
+01:32 +328: /workspace/Time-Skip/test/phase_e/final_gameplay_test.dart: 0.70s conservative alternative retains reachable routes at every band without changing production
+01:34 +329: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: dinosaurCrossing renders real warnings and hazards; pause, resize and restart clean the scene
+01:36 +330: /workspace/Time-Skip/test/phase_e/final_gameplay_test.dart: graphics quality changes presentation budgets but not live D simulation
+01:37 +331: /workspace/Time-Skip/test/phase_e/final_gameplay_test.dart: graphics quality changes presentation budgets but not live D simulation
+01:38 +332: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: trafficRush renders real warnings and hazards; pause, resize and restart clean the scene
+01:39 +333: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: constructionChaos renders real warnings and hazards; pause, resize and restart clean the scene
+01:39 +334: /workspace/Time-Skip/test/phase_d/challenge_stress_test.dart: delayed reactive players survive five bands, seeds, lanes, timelines and empty/cooldown energy at 30/60/120 Hz
+01:41 +335: /workspace/Time-Skip/test/phase_d/challenge_stress_test.dart: delayed reactive players survive five bands, seeds, lanes, timelines and empty/cooldown energy at 30/60/120 Hz
+01:42 +336: /workspace/Time-Skip/test/phase_d/challenge_stress_test.dart: delayed reactive players survive five bands, seeds, lanes, timelines and empty/cooldown energy at 30/60/120 Hz
+Phase D: 60 reactive runs, 10 patterns, 5 events.
+01:44 +337: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:45 +337: /workspace/Time-Skip/test/phase_d/challenge_stress_test.dart: safe, greedy and effective Magnet reward audit uses live observed choices and finite budget
+Phase D reward audit: [{strategy: safe, seed: 17, seconds: 180.00000000000063, distance: 4319.999999996694, shards: 105, perMinute: 34.99999999999988, rows: 53}, {strategy: safe, seed: 73, seconds: 180.00000000000063, distance: 4319.999999996694, shards: 154, perMinute: 51.33333333333316, rows: 54}, {strategy: safe, seed: 211, seconds: 180.00000000000063, distance: 4319.999999996694, shards: 151, perMinute: 50.33333333333316, rows: 53}, {strategy: greedy, seed: 17, seconds: 180.00000000000063, distance: 4319.999999996694, shards: 117, perMinute: 38.999999999999865, rows: 53}, {strategy: greedy, seed: 73, seconds: 180.00000000000063, distance: 4319.999999996694, shards: 161, perMinute: 53.66666666666648, rows: 54}, {strategy: greedy, seed: 211, seconds: 180.00000000000063, distance: 4319.999999996694, shards: 159, perMinute: 52.999999999999815, rows: 53}, {strategy: magnet, seed: 17, seconds: 180.00000000000063, distance: 4319.999999996694, shards: 367, perMinute: 122.3333333333329, rows: 53}, {strategy: magnet, seed: 73, seconds: 180.00000000000063, distance: 4319.999999996694, shards: 369, perMinute: 122.99999999999957, rows: 54}, {strategy: magnet, seed: 211, seconds: 180.00000000000063, distance: 4319.999999996694, shards: 367, perMinute: 122.3333333333329, rows: 53}]
+01:45 +338: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:46 +339: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:46 +340: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:46 +341: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:46 +342: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:46 +343: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:46 +344: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:46 +345: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:47 +346: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:47 +347: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:47 +348: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:47 +349: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:48 +350: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:48 +351: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:48 +352: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:48 +353: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:48 +354: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:48 +355: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:48 +356: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:48 +357: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:48 +358: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:48 +359: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:48 +360: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:48 +361: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:48 +362: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:48 +363: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:48 +364: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:50 +365: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:50 +366: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:50 +367: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:50 +368: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:50 +369: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:53 +370: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:54 +371: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+01:55 +372: /workspace/Time-Skip/test/phase_d/challenge_scene_test.dart: Phase D 600-second live Flame runs bound models, snapshots, ledger and event lifecycle at 30/60/120 Hz
+Phase D 600s: [{fps: 30, distance: 19539.15000003529, shards: 435, portals: 11, shifts: 4, rewinds: 1, peakRoots: 28, peakModels: 19, peakLedger: 10, peakSnapshots: 51, patterns: 10, events: 3, metrics: {gameOvers: 0, meanDistanceBeforeGameOver: 0, completedOrRewoundCollisions: 1, meanDistanceAtCollision: 6910.0499999985805, causes: {lane: 1}, failedPatterns: {legacy: 1}, nearMisses: 0, powers: {magnet: 7, boost: 7, rewind: 1}, shifts: 4, shardsPerMinute: 44.710282508486195}}, {fps: 60, distance: 19539.15000003529, shards: 435, portals: 11, shifts: 4, rewinds: 1, peakRoots: 28, peakModels: 19, peakLedger: 10, peakSnapshots: 51, patterns: 10, events: 3, metrics: {gameOvers: 0, meanDistanceBeforeGameOver: 0, completedOrRewoundCollisions: 1, meanDistanceAtCollision: 6910.0499999985805, causes: {lane: 1}, failedPatterns: {legacy: 1}, nearMisses: 0, powers: {magnet: 7, boost: 7, rewind: 1}, shifts: 4, shardsPerMinute: 44.710282508486195}}, {fps: 120, distance: 19539.15000003529, shards: 435, portals: 11, shifts: 4, rewinds: 1, peakRoots: 28, peakModels: 19, peakLedger: 10, peakSnapshots: 51, patterns: 10, events: 3, metrics: {gameOvers: 0, meanDistanceBeforeGameOver: 0, completedOrRewoundCollisions: 1, meanDistanceAtCollision: 6910.0499999985805, causes: {lane: 1}, failedPatterns: {legacy: 1}, nearMisses: 0, powers: {magnet: 7, boost: 7, rewind: 1}, shifts: 4, shardsPerMinute: 44.710282508486195}}]
+01:55 +373: /workspace/Time-Skip/test/polish/visual_polish_test.dart: HUD uses projected total score and equals result including shard and Broken bonus
+01:56 +374: /workspace/Time-Skip/test/polish/visual_polish_test.dart: avatar visual states follow movement and powers without changing hitbox
+01:57 +375: /workspace/Time-Skip/test/polish/visual_polish_test.dart: reduced motion disables boost zoom and quantized HUD stays bounded
+01:57 +376: /workspace/Time-Skip/test/polish/visual_polish_test.dart: EraType.prehistoric polished scene remains readable at small portrait and large text
+01:58 +377: /workspace/Time-Skip/test/polish/visual_polish_test.dart: EraType.modern polished scene remains readable at small portrait and large text
+01:58 +378: /workspace/Time-Skip/test/polish/visual_polish_test.dart: EraType.cyber polished scene remains readable at small portrait and large text
+01:58 +379: /workspace/Time-Skip/test/polish/visual_polish_test.dart: prehistoric composed scene keeps hazards and pickups visible
+01:59 +380: /workspace/Time-Skip/test/polish/visual_polish_test.dart: modern composed scene keeps hazards and pickups visible
+01:59 +381: /workspace/Time-Skip/test/polish/visual_polish_test.dart: cyber composed scene keeps hazards and pickups visible
+01:59 +382: /workspace/Time-Skip/test/polish/visual_polish_test.dart: broken composed scene keeps hazards and pickups visible
+01:59 +383: /workspace/Time-Skip/test/polish/visual_polish_test.dart: all five cosmetic silhouettes render every pose at bounded geometry
+01:59 +384: All tests passed!

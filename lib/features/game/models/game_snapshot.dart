@@ -1,3 +1,4 @@
+import '../challenges/challenge_director.dart';
 import 'broken_timeline_state.dart';
 import 'collectible_data.dart';
 import 'era_type.dart';
@@ -24,8 +25,10 @@ class GameSnapshot {
     required this.powerPickups,
     required this.collectedIds,
     required this.safe,
+    this.challenge,
     this.broken = const BrokenTimelineState(),
   });
+  final ChallengeSnapshot? challenge;
   final BrokenTimelineState broken;
   final double simulationTime, distance, energy;
   final int baseScore;

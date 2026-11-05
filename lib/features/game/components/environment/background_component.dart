@@ -1,3 +1,10 @@
+import '../../rendering/cyber_city_art.dart';
+import '../../rendering/cyber_city_scenery.dart';
+import '../../rendering/modern_city_art.dart';
+import '../../rendering/modern_city_scenery.dart';
+import '../../rendering/phase_a_art.dart';
+import '../../rendering/prehistoric_scenery.dart';
+import '../../models/era_type.dart';
 import 'dart:math' as math;
 import 'dart:ui';
 
@@ -10,6 +17,18 @@ class BackgroundComponent extends EnvironmentComponent {
   @override
   void render(Canvas canvas) {
     if (!enabled || viewport.isEmpty) return;
+    if (era.current == EraType.cyber && CyberCityArt.ready) {
+      CyberCityScenery.far(canvas, viewport, phase, palette.alternateDecor);
+      return;
+    }
+    if (era.current == EraType.modern && ModernCityArt.ready) {
+      ModernCityScenery.far(canvas, viewport, phase, palette.alternateDecor);
+      return;
+    }
+    if (era.current == EraType.prehistoric && PhaseAArt.ready) {
+      PrehistoricScenery.far(canvas, viewport, phase, palette.alternateDecor);
+      return;
+    }
     final s = viewport;
     final p = palette;
     final h = projection.horizon;

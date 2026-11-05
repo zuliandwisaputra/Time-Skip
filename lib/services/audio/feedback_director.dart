@@ -47,6 +47,7 @@ class FeedbackDirector {
   Map<MusicTrack, double> _gains = {};
   Future<void> initialize() => audio.initialize();
   void settings(GameSettings value) {
+    if (_disposed) return;
     final musicChanged = value.music != _settings.music;
     if (!value.sfx && _settings.sfx) audio.stopEffects();
     _settings = value;
@@ -54,6 +55,7 @@ class FeedbackDirector {
   }
 
   void music(MusicTrack track) {
+    if (_disposed) return;
     if (track == _track && _musicRequested) return;
     _musicRequested = true;
     _track = track;
@@ -61,6 +63,7 @@ class FeedbackDirector {
   }
 
   void suspend(bool suspended) {
+    if (_disposed) return;
     if (suspended == _suspended) return;
     _suspended = suspended;
     if (suspended) audio.stopEffects();

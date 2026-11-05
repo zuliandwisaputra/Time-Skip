@@ -26,11 +26,55 @@ class CollisionManager {
     ObstacleData obstacle,
     PlayerCollisionPose before,
     PlayerCollisionPose after,
-    double previousDistance,
-  ) {
+    double previousDistance, {
+    double? previousLane,
+    double? previousLift,
+    double? previousCyberElapsed,
+  }) {
     if (!obstacle.active) return false;
-    var enter = 0.0;
-    var exit = 1.0;
+    final cyber = obstacle.cyberMotion;
+    if (cyber != null) {
+      for (final window in cyber.dangerWindows(
+        previousCyberElapsed ?? cyber.elapsed,
+        cyber.elapsed,
+      )) {
+        if (_sweep(
+          obstacle,
+          before,
+          after,
+          previousDistance,
+          previousLane,
+          previousLift,
+          window.$1,
+          window.$2,
+        )) {
+          return true;
+        }
+      }
+      return false;
+    }
+    return _sweep(
+      obstacle,
+      before,
+      after,
+      previousDistance,
+      previousLane,
+      previousLift,
+      0,
+      1,
+    );
+  }
+
+  bool _sweep(
+    ObstacleData obstacle,
+    PlayerCollisionPose before,
+    PlayerCollisionPose after,
+    double previousDistance,
+    double? previousLane,
+    double? previousLift,
+    double enter,
+    double exit,
+  ) {
     bool intersect(double start, double end, double low, double high) {
       final delta = end - start;
       if (delta.abs() < 1e-12) return start > low && start < high;
@@ -52,24 +96,24 @@ class CollisionManager {
     }
     final xRadius = (obstacle.hitbox.width + before.width) / 2;
     if (!intersect(
-      before.x - obstacle.lane * laneWidth,
-      after.x - obstacle.lane * laneWidth,
+      before.x - (previousLane ?? obstacle.visualLane) * laneWidth,
+      after.x - obstacle.visualLane * laneWidth,
       -xRadius,
       xRadius,
     )) {
       return false;
     }
     if (!intersect(
-      before.top,
-      after.top,
+      before.top - (previousLift ?? obstacle.lift),
+      after.top - obstacle.lift,
       obstacle.hitbox.bottom,
       double.infinity,
     )) {
       return false;
     }
     if (!intersect(
-      before.bottom,
-      after.bottom,
+      before.bottom - (previousLift ?? obstacle.lift),
+      after.bottom - obstacle.lift,
       double.negativeInfinity,
       obstacle.hitbox.top,
     )) {

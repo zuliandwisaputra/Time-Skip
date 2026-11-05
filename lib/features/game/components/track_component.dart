@@ -1,3 +1,10 @@
+import '../rendering/cyber_city_art.dart';
+import '../rendering/cyber_track_renderer.dart';
+import '../rendering/modern_city_art.dart';
+import '../rendering/modern_track_renderer.dart';
+import '../rendering/phase_a_art.dart';
+import '../rendering/track_surface_renderer.dart';
+import '../models/era_type.dart';
 import 'dart:ui';
 
 import 'package:flame/components.dart';
@@ -27,6 +34,33 @@ class TrackComponent extends Component with HasGameReference {
   void render(Canvas canvas) {
     final size = Size(game.size.x, game.size.y);
     if (size.isEmpty) return;
+    if (era.current == EraType.prehistoric && PhaseAArt.ready) {
+      TrackSurfaceRenderer.paint(
+        canvas,
+        size,
+        scrollPhase,
+        timeline == TimelineState.alternate,
+      );
+      return;
+    }
+    if (era.current == EraType.cyber && CyberCityArt.ready) {
+      CyberTrackRenderer.paint(
+        canvas,
+        size,
+        scrollPhase,
+        timeline == TimelineState.alternate,
+      );
+      return;
+    }
+    if (era.current == EraType.modern && ModernCityArt.ready) {
+      ModernTrackRenderer.paint(
+        canvas,
+        size,
+        scrollPhase,
+        timeline == TimelineState.alternate,
+      );
+      return;
+    }
     final projection = RunnerProjection(size);
     final palette = era.visualFor(timeline);
     final track = era.config.track;

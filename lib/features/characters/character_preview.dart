@@ -1,3 +1,4 @@
+import '../game/rendering/phase_a_art.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../models/character_config.dart';
@@ -27,15 +28,19 @@ class CharacterPreview extends StatelessWidget {
               ? 1600
               : 0,
         ),
-        builder: (context, value, _) =>
-            CustomPaint(painter: _PreviewPainter(character, value)),
+        builder: (context, value, _) => FutureBuilder<void>(
+          future: PhaseAArt.load(),
+          builder: (context, snapshot) =>
+              CustomPaint(painter: _PreviewPainter(character, value)),
+        ),
       ),
     ),
   );
 }
 
 class _PreviewPainter extends CustomPainter {
-  _PreviewPainter(this.character, this.phase);
+  _PreviewPainter(this.character, this.phase) : artReady = PhaseAArt.ready;
+  final bool artReady;
   final CharacterConfig character;
   final double phase;
   @override
@@ -72,16 +77,28 @@ class _PreviewPainter extends CustomPainter {
     );
     canvas.save();
     canvas.translate(center.dx - size.height * .22, size.height * .08);
-    RunnerAvatar.paint(
-      canvas,
-      Size(size.height * .44, size.height * .82),
-      character,
-      phase: phase,
-    );
+    if (PhaseAArt.ready && (character.id == 'kai' || character.id == 'salsa')) {
+      canvas.translate(-size.height * .18, -size.height * .03);
+      PhaseAArt.character(
+        canvas,
+        Rect.fromLTWH(0, 0, size.height * .82, size.height * .82),
+        character.id,
+        7,
+      );
+    } else {
+      RunnerAvatar.paint(
+        canvas,
+        Size(size.height * .44, size.height * .82),
+        character,
+        phase: phase,
+      );
+    }
     canvas.restore();
   }
 
   @override
   bool shouldRepaint(covariant _PreviewPainter old) =>
-      old.character != character || old.phase != phase;
+      old.character != character ||
+      old.phase != phase ||
+      old.artReady != artReady;
 }

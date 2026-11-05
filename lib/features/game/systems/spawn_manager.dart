@@ -1,3 +1,6 @@
+import '../models/cyber_hazard_motion.dart';
+import '../models/city_hazard_motion.dart';
+import '../models/era_type.dart';
 import 'broken_timeline_manager.dart';
 import '../world/era/mixed_obstacle_pool.dart';
 import '../models/spawn_plan.dart';
@@ -86,19 +89,55 @@ class SpawnManager {
         ? player.targetLane
         : blocked.first;
     final lanes = pattern.blockedLanes == 2 ? blocked : [target];
-    final obstacles = [
-      for (final lane in lanes)
+    final obstacles = <ObstacleData>[];
+    for (final lane in lanes) {
+      final id = _nextId + lanes.indexOf(lane);
+      final definition = broken?.active == true
+          ? MixedObstaclePool.pick(type, id)
+          : era.config.obstacleFor(type, id);
+      final warning = math.max(
+        1.2,
+        config.reactionTime +
+            config.safetyMargin +
+            2 * movementConfig.laneChangeDuration,
+      );
+      final motion = era.current == EraType.modern
+          ? CityHazardMotion.forSpawn(
+              definition.cityKind,
+              lane,
+              safeLane,
+              warningDuration: warning,
+            )
+          : null;
+      final cyber = CyberHazardMotion.forSpawn(
+        definition.cyberKind,
+        lane,
+        safeLane,
+        warningDuration: warning,
+      );
+      if (cyber != null &&
+          lead < warning + cyber.moveDuration + config.safetyMargin) {
+        return null;
+      }
+      // A moving threat has to complete its advertised approach before reaching
+      // the collision plane even at max normal speed. Otherwise defer the row.
+      if (motion != null &&
+          lead < warning + motion.moveDuration + config.safetyMargin) {
+        return null;
+      }
+      obstacles.add(
         ObstacleData.fromConfig(
-          id: _nextId + lanes.indexOf(lane),
+          id: id,
           lane: lane,
           distanceAhead: config.spawnDistance,
           type: type,
           config: config,
-          definition: broken?.active == true
-              ? MixedObstaclePool.pick(type, _nextId + lanes.indexOf(lane))
-              : era.config.obstacleFor(type, _nextId + lanes.indexOf(lane)),
+          definition: definition,
+          motion: motion,
+          cyberMotion: cyber,
         ),
-    ];
+      );
+    }
     final candidate = SpawnPlan(
       obstacles,
       safeLane,

@@ -1,0 +1,176 @@
+{
+  "files": [
+    {
+      "path": "assets/art/phase_a/dirt.png",
+      "bytes": 2306679,
+      "sha256": "bd2d970da8af19a84da3167c1fca6da1d25367ca2fecc29bb95cec9a338717b2"
+    },
+    {
+      "path": "assets/art/phase_a/prehistoric_distance.png",
+      "bytes": 2055654,
+      "sha256": "09f8dc2784534d50fa6de8a9690d80cad22143e879d8e9b22d0e44f335dc61c9"
+    },
+    {
+      "path": "assets/art/phase_a/prehistoric_props.png",
+      "bytes": 2590149,
+      "sha256": "7f21db773a3826345589ccb5dca294f9ead5af1b150fcf5218161627d9a48668"
+    },
+    {
+      "path": "assets/art/phase_a/runners.png",
+      "bytes": 1307374,
+      "sha256": "ab6baa01b7bb0fb52fab20672532eb8aa67e70f19ebc94dc7cde169c5829651b"
+    },
+    {
+      "path": "assets/art/phase_b/asphalt.png",
+      "bytes": 3220463,
+      "sha256": "6aaa3e3203b661784f014546ecf33a74d301f16993ff0a2e535f600ca8e14d79"
+    },
+    {
+      "path": "assets/art/phase_b/city_hazards.png",
+      "bytes": 2013612,
+      "sha256": "1d7b47e9262532f104fc1edff81d2bc65b6b33fccc9cbddfa3b41f7c295888b4"
+    },
+    {
+      "path": "assets/art/phase_b/city_props.png",
+      "bytes": 2286661,
+      "sha256": "5208d7ce7ad819e2a7fc4f95164fe5f014d8a94d2869b7e6385a2d292e98c071"
+    },
+    {
+      "path": "assets/art/phase_b/city_skyline.png",
+      "bytes": 2273379,
+      "sha256": "40539b8b8eabf93e319b92d155b6305212b2e38ab0ec2dda6b2a83aa7c1b95dd"
+    },
+    {
+      "path": "assets/art/phase_c/cyber_hazards.png",
+      "bytes": 2126995,
+      "sha256": "e7dab25390e5139ed6356a0f818677512f3448015760931c1be3efbb98a0a37b"
+    },
+    {
+      "path": "assets/art/phase_c/cyber_props.png",
+      "bytes": 2261627,
+      "sha256": "2cf0dedcba23e5e4c8a50d3435799aa960cc0b8da55d08032b057c202ee1384d"
+    },
+    {
+      "path": "assets/art/phase_c/cyber_skyline.png",
+      "bytes": 2434362,
+      "sha256": "309cbaafedf073b3c89a59dca661afc57f6c2cdc0978189e1c03932717426939"
+    },
+    {
+      "path": "assets/art/phase_c/cyber_surface.png",
+      "bytes": 1915284,
+      "sha256": "00022e946d2c98556bec2692f1eb946fae90c20c98dcf0606f8662a0551650ca"
+    },
+    {
+      "path": "assets/art/phase_d/prehistoric_hazards.png",
+      "bytes": 2173641,
+      "sha256": "dc15b6235d2a4267658e67673834c277c83932ed7896d466688ccd63d89ab4bf"
+    },
+    {
+      "path": "assets/audio/music/broken.ogg",
+      "bytes": 24626,
+      "sha256": "6b8fa8d0246879e3ab04791b795d5bb305a02662c8f963cf5a19908ed2ad88e6"
+    },
+    {
+      "path": "assets/audio/music/cyber.ogg",
+      "bytes": 28322,
+      "sha256": "a565127055e616f8c18f069659b65081dc46043a21fb7e23239043888f5b03f4"
+    },
+    {
+      "path": "assets/audio/music/home.ogg",
+      "bytes": 32328,
+      "sha256": "07d211688795e597af371801bf0e6fbf57431ae8a65405607f902d598a31fb5c"
+    },
+    {
+      "path": "assets/audio/music/modern.ogg",
+      "bytes": 29413,
+      "sha256": "cb4b313415a520a4011e1d810f789b9c134ac4744a832f76671a49e66a799814"
+    },
+    {
+      "path": "assets/audio/music/prehistoric.ogg",
+      "bytes": 31225,
+      "sha256": "8d7af915ed1ccd118f311d72053c45c68b3fa69817dbe9174674beb8d02d6a59"
+    },
+    {
+      "path": "assets/audio/sfx/achievement.ogg",
+      "bytes": 4642,
+      "sha256": "d5fab126085a56a3d857612039e349aabceb2d302b7cc3de7d1b457ed6936a3e"
+    },
+    {
+      "path": "assets/audio/sfx/boost.ogg",
+      "bytes": 4154,
+      "sha256": "1c565beccfe0ff5ad301d9049a4075c582f21747f175b91bd2b71d0e81556ca4"
+    },
+    {
+      "path": "assets/audio/sfx/button.ogg",
+      "bytes": 3585,
+      "sha256": "8cccfd60804dde009c3989613957057c9a1fc8f4aa9f748f6b51fb50e456900d"
+    },
+    {
+      "path": "assets/audio/sfx/collision.ogg",
+      "bytes": 4638,
+      "sha256": "4c0d7521d320dd9149c32ec29606765ef83d816b2dd39fd6a53eb832f7cacbfe"
+    },
+    {
+      "path": "assets/audio/sfx/energy.ogg",
+      "bytes": 3942,
+      "sha256": "afe4b936689582cf4fdd35c8c7a50c671d0c81a9a8be00cba29e2468aa847995"
+    },
+    {
+      "path": "assets/audio/sfx/gateActivate.ogg",
+      "bytes": 3947,
+      "sha256": "3e67e942302495e6a4308d3d6628c65364020b5af0601da258775e2aeb228ca5"
+    },
+    {
+      "path": "assets/audio/sfx/jump.ogg",
+      "bytes": 3778,
+      "sha256": "c069af414c059f24a04fec63772de85ce45ffb20455b7cea6fced28d47dbf0c9"
+    },
+    {
+      "path": "assets/audio/sfx/laserCharge.ogg",
+      "bytes": 4550,
+      "sha256": "f82238dad1960544e1d5be60c3641790e477f1d65e3164a3dca700013ba04e15"
+    },
+    {
+      "path": "assets/audio/sfx/magnet.ogg",
+      "bytes": 4124,
+      "sha256": "6bb2e24e73b2d2d68a5fb0c01ec11f377a641ea41a2dcb8786ccfcc4a67ca036"
+    },
+    {
+      "path": "assets/audio/sfx/mission.ogg",
+      "bytes": 4327,
+      "sha256": "99d0b1c7604e0e22de640fe91628fb622e3e3bea68f623f91a2d5351b4c98b67"
+    },
+    {
+      "path": "assets/audio/sfx/portal.ogg",
+      "bytes": 4515,
+      "sha256": "fafc3a37a903ec987c4d1244ba1b2cdf9f300bb4083e81d2b76ce928c6f26158"
+    },
+    {
+      "path": "assets/audio/sfx/powerUp.ogg",
+      "bytes": 4038,
+      "sha256": "3c29ac4033101ea035aa5acad9c58304f18f61f9289f7925c363a7ffbc905fc9"
+    },
+    {
+      "path": "assets/audio/sfx/rewind.ogg",
+      "bytes": 4496,
+      "sha256": "ada3f9ba5b1c72f6551b6c1dc338c0f929ea2d32a02df1f3fcdcf105260aae5f"
+    },
+    {
+      "path": "assets/audio/sfx/shard.ogg",
+      "bytes": 3732,
+      "sha256": "fc3a07999013b8ebd2897a272d2d9c96dec5e2f1f4a61ce88ed1f5e9bf4ad193"
+    },
+    {
+      "path": "assets/audio/sfx/slide.ogg",
+      "bytes": 4458,
+      "sha256": "6c2e2bfdc58e84bb4443e56a9c2f058167e4ddd8a2fc72b0b04347a6e71984d2"
+    },
+    {
+      "path": "assets/audio/sfx/timeShift.ogg",
+      "bytes": 4098,
+      "sha256": "01c7ec3f4f7a8bfe21d68f8489fbf77dadba48a684fc75a50cb75d5bfbd91a3e"
+    }
+  ],
+  "png_count": 13,
+  "audio_count": 21
+}
