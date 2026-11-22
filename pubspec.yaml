@@ -38,3 +38,7 @@ flutter:
     - assets/art/phase_c/cyber_skyline.png
     - assets/art/phase_c/cyber_surface.png
     - assets/art/phase_d/prehistoric_hazards.png
+    - assets/art/world/ground_jungle.png
+    - assets/art/world/ground_city.png
+    - assets/art/world/ground_cyber.png
+    - assets/art/world/runner_motion.png

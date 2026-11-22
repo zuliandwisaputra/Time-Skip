@@ -1,10 +1,7 @@
 import '../../rendering/cyber_city_art.dart';
-import '../../rendering/cyber_city_scenery.dart';
 import '../../rendering/modern_city_art.dart';
-import '../../rendering/modern_city_scenery.dart';
 import '../../rendering/phase_a_art.dart';
-import '../../rendering/prehistoric_scenery.dart';
-import '../../models/era_type.dart';
+import '../../rendering/scenery_field.dart';
 import '../../polish/scenery_details.dart';
 import 'dart:ui';
 
@@ -12,33 +9,19 @@ import '../../models/era_config.dart';
 import 'environment_component.dart';
 
 class MidgroundComponent extends EnvironmentComponent {
-  MidgroundComponent(super.era, super.timeline, {super.visuals})
+  MidgroundComponent(super.era, super.timeline, {super.visuals, super.scenery})
     : super(priority: -20);
   @override
   void render(Canvas canvas) {
     if (!enabled || viewport.isEmpty) return;
-    if (era.current == EraType.cyber && CyberCityArt.ready) {
-      CyberCityScenery.mid(
+    if (PhaseAArt.ready && ModernCityArt.ready && CyberCityArt.ready) {
+      // Far scenery sits behind every road object.
+      scenery.paint(
         canvas,
         viewport,
-        phase,
-        palette.alternateDecor,
-        visuals,
+        SceneryField.splitDistance,
+        double.infinity,
       );
-      return;
-    }
-    if (era.current == EraType.modern && ModernCityArt.ready) {
-      ModernCityScenery.mid(
-        canvas,
-        viewport,
-        phase,
-        palette.alternateDecor,
-        visuals,
-      );
-      return;
-    }
-    if (era.current == EraType.prehistoric && PhaseAArt.ready) {
-      PrehistoricScenery.mid(canvas, viewport, phase, visuals);
       return;
     }
     final s = viewport;

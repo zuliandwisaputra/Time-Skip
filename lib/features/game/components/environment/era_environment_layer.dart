@@ -1,6 +1,8 @@
 import '../../polish/visual_quality.dart';
 import 'package:flame/components.dart';
 
+import '../../rendering/scenery_field.dart';
+
 import '../../systems/era_manager.dart';
 import '../../systems/timeline_manager.dart';
 import 'background_component.dart';
@@ -21,15 +23,19 @@ class EraEnvironmentLayer {
   final EraManager era;
   final TimelineManager timeline;
   final List<EnvironmentComponent> _children = [];
+  SceneryField? _scenery;
+  SceneryField? get scenery => _scenery;
   List<EnvironmentComponent> get children => List.unmodifiable(_children);
   void mount() {
     assert(_children.isEmpty);
+    final scenery = _scenery = SceneryField(era.current, quality: visuals);
     _children.addAll([
-      BackgroundComponent(era, timeline, visuals: visuals),
-      MidgroundComponent(era, timeline, visuals: visuals),
-      RoadsideComponent(era, timeline, visuals: visuals),
+      BackgroundComponent(era, timeline, visuals: visuals, scenery: scenery),
+      MidgroundComponent(era, timeline, visuals: visuals, scenery: scenery),
+      RoadsideComponent(era, timeline, visuals: visuals, scenery: scenery),
     ]);
     parent.addAll(_children);
+    scenery.collect();
   }
 
   void advance(double travel) {
@@ -39,6 +45,15 @@ class EraEnvironmentLayer {
     _children[0].advance(travel, config.farParallax / 100 * parallax, 1);
     _children[1].advance(travel, config.midParallax / 100 * parallax, 1);
     _children[2].advance(travel, 1, config.roadsideSpacing);
+    _scenery?.advance(travel);
+  }
+
+  /// Wall-clock animation (sway, clouds, fauna) while the run is live.
+  void tick(double dt) {
+    final scenery = _scenery;
+    if (scenery == null || !dt.isFinite || dt <= 0) return;
+    scenery.tick(dt);
+    scenery.collect();
   }
 
   void reset() {

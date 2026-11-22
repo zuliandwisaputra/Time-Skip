@@ -9,6 +9,19 @@ Kandidat ini belum rilis publik; menunggu hasil playtest/persetujuan pengguna.
 Source, aset, dokumentasi dan tes Fase A–E disiapkan sebagai satu commit final
 atas persetujuan pengguna pada 6 November 2026. APK/cache/build tidak disimpan di Git.
 
+## Overhaul realisme visual (November 2026)
+
+Rombakan presentasi atas masukan playtest: **jalan kini menyambung sampai titik
+hilang di cakrawala** dengan kabut atmosfer (tidak ada lagi "ujung jalan"),
+pemandangan pinggir jalan tertambat di posisi dunia dan bergerak tepat dengan
+kecepatan lari sampai ratusan meter, fauna/lalu lintas bergerak, kamera yang
+mengikuti lajur/bank/dip saat mendarat, partikel udara, serta animasi Julian &
+Salsa baru (siklus lari 12 frame, lompat dengan tolakan–tuck–mendarat, slide
+dengan transisi, debu kaki, skala pose konsisten). Simulasi, collision dan
+ekonomi tidak berubah. Detail, cara membangun ulang aset, dan batasannya:
+[docs/visual-realism-overhaul.md](docs/visual-realism-overhaul.md);
+perbandingan sebelum/sesudah di [docs/previews/realism/](docs/previews/realism/).
+
 Time Skip Android offline, portrait, menggunakan Flutter dan Flame.
 Tahap 10 menambahkan **visual/audio polish, graphics quality, branding, optimasi
 dan validasi release** di atas runner, karakter, progression, Missions,

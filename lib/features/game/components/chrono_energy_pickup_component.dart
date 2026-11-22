@@ -7,11 +7,12 @@ import '../models/collectible_data.dart';
 import '../models/movement_config.dart';
 import '../models/runner_config.dart';
 import '../systems/era_manager.dart';
+import '../world/depth_presented.dart';
 import '../world/runner_projection.dart';
 
 /// Amber orb and lightning bolt distinguish energy from cyan shard diamonds.
 class ChronoEnergyPickupComponent extends PositionComponent
-    with HasGameReference {
+    with HasGameReference, DepthPresented {
   ChronoEnergyPickupComponent(this.data, this.runner, this.movement, {this.era})
     : super(anchor: Anchor.center);
   final CollectibleData data;
@@ -20,6 +21,10 @@ class ChronoEnergyPickupComponent extends PositionComponent
   final MovementConfig movement;
   double pulse = 0;
   bool _visible = false;
+  @override
+  double get presentedDistance => data.distanceAhead;
+  @override
+  double get spawnDistance => runner.spawnDistance;
   @override
   void onGameResize(Vector2 size) {
     super.onGameResize(size);

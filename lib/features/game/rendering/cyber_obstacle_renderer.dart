@@ -1,3 +1,4 @@
+import 'soft_sprites.dart';
 import 'dart:math' as math;
 import 'dart:ui';
 import '../models/cyber_hazard_motion.dart';
@@ -20,13 +21,12 @@ abstract final class CyberObstacleRenderer {
         : motion!.warning
         ? .35 + motion.charge * .3
         : .25;
-    c.drawOval(
-      Rect.fromCenter(
-        center: ground,
-        width: size.width * 1.12,
-        height: unit * .18,
-      ),
-      Paint()..color = const Color(0x80202B45),
+    SoftSprites.contactShadow(
+      c,
+      ground,
+      size.width * 1.12,
+      unit * .18,
+      opacity: .62,
     );
     if (motion != null && motion.warning) {
       final target =

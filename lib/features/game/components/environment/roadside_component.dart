@@ -1,10 +1,7 @@
 import '../../rendering/cyber_city_art.dart';
-import '../../rendering/cyber_city_scenery.dart';
 import '../../rendering/modern_city_art.dart';
-import '../../rendering/modern_city_scenery.dart';
 import '../../rendering/phase_a_art.dart';
-import '../../rendering/prehistoric_scenery.dart';
-import '../../models/era_type.dart';
+import '../../rendering/scenery_field.dart';
 import 'dart:math' as math;
 import 'dart:ui';
 
@@ -12,40 +9,18 @@ import '../../models/era_config.dart';
 import 'environment_component.dart';
 
 class RoadsideComponent extends EnvironmentComponent {
-  RoadsideComponent(super.era, super.timeline, {super.visuals})
+  RoadsideComponent(super.era, super.timeline, {super.visuals, super.scenery})
     : super(priority: 16);
   @override
   void render(Canvas canvas) {
     if (!enabled || viewport.isEmpty) return;
-    if (era.current == EraType.cyber && CyberCityArt.ready) {
-      CyberCityScenery.near(
+    if (PhaseAArt.ready && ModernCityArt.ready && CyberCityArt.ready) {
+      // Near scenery passes in front of the road objects it overlaps.
+      scenery.paint(
         canvas,
         viewport,
-        phase,
-        era.config.background.roadsideSpacing,
-        palette.alternateDecor,
-        visuals,
-      );
-      return;
-    }
-    if (era.current == EraType.modern && ModernCityArt.ready) {
-      ModernCityScenery.near(
-        canvas,
-        viewport,
-        phase,
-        era.config.background.roadsideSpacing,
-        palette.alternateDecor,
-        visuals,
-      );
-      return;
-    }
-    if (era.current == EraType.prehistoric && PhaseAArt.ready) {
-      PrehistoricScenery.near(
-        canvas,
-        viewport,
-        phase,
-        era.config.background.roadsideSpacing,
-        visuals,
+        double.negativeInfinity,
+        SceneryField.splitDistance,
       );
       return;
     }

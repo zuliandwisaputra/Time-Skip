@@ -1,6 +1,7 @@
 import 'dart:ui' as ui;
 import 'package:flutter/services.dart';
 import 'package:flutter/painting.dart';
+import 'scenery_field.dart';
 
 /// Four bounded atlases shared by menu/game. Retained for the application lifetime.
 /// No images are decoded in update/render or on portal/rewind.
@@ -9,6 +10,11 @@ abstract final class PhaseAArt {
   static ui.Image? runners, props, dirt, distance;
   static final List<Rect> _propBounds = [];
   static final List<Rect> _runnerBounds = [];
+
+  /// Prop atlas for world scenery (same retained image, measured bounds).
+  static SpriteSheet? _propSheet;
+  static SpriteSheet? get propSheet =>
+      ready ? _propSheet ??= SpriteSheet(props!, _propBounds) : null;
   static bool get ready =>
       runners != null && _propBounds.length == 8 && _runnerBounds.length == 16;
   static Future<void> load() => _loading ??= _load();

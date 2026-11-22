@@ -1,10 +1,6 @@
-import '../rendering/cyber_city_art.dart';
-import '../rendering/cyber_track_renderer.dart';
-import '../rendering/modern_city_art.dart';
-import '../rendering/modern_track_renderer.dart';
-import '../rendering/phase_a_art.dart';
-import '../rendering/track_surface_renderer.dart';
-import '../models/era_type.dart';
+import '../polish/visual_quality.dart';
+import '../rendering/world_art.dart';
+import '../rendering/world_ground_renderer.dart';
 import 'dart:ui';
 
 import 'package:flame/components.dart';
@@ -16,48 +12,45 @@ import '../systems/runner_movement.dart';
 import '../world/runner_projection.dart';
 
 class TrackComponent extends Component with HasGameReference {
-  TrackComponent(this.movement, {EraManager? era})
-    : era = era ?? EraManager(),
-      super(priority: 0);
+  TrackComponent(
+    this.movement, {
+    EraManager? era,
+    this.visuals = const VisualQuality(),
+  }) : era = era ?? EraManager(),
+       super(priority: -25);
   final EraManager era;
+  final VisualQuality visuals;
 
   final RunnerMovement movement;
   TimelineState timeline = TimelineState.primary;
   // Cyclic visual phase only, not a distance or score counter.
   double scrollPhase = 0;
 
+  /// Ground material phase (metres, wraps every [WorldGroundRenderer.phasePeriod]).
+  double groundPhase = 0;
+
   void advance(double travel) {
     scrollPhase = (scrollPhase + travel) % movement.config.markerSpacing;
+    groundPhase = (groundPhase + travel) % WorldGroundRenderer.phasePeriod;
+  }
+
+  void resetPhase() {
+    scrollPhase = 0;
+    groundPhase = 0;
   }
 
   @override
   void render(Canvas canvas) {
     final size = Size(game.size.x, game.size.y);
     if (size.isEmpty) return;
-    if (era.current == EraType.prehistoric && PhaseAArt.ready) {
-      TrackSurfaceRenderer.paint(
+    if (WorldArt.ready) {
+      WorldGroundRenderer.paint(
         canvas,
         size,
-        scrollPhase,
-        timeline == TimelineState.alternate,
-      );
-      return;
-    }
-    if (era.current == EraType.cyber && CyberCityArt.ready) {
-      CyberTrackRenderer.paint(
-        canvas,
-        size,
-        scrollPhase,
-        timeline == TimelineState.alternate,
-      );
-      return;
-    }
-    if (era.current == EraType.modern && ModernCityArt.ready) {
-      ModernTrackRenderer.paint(
-        canvas,
-        size,
-        scrollPhase,
-        timeline == TimelineState.alternate,
+        era: era.current,
+        travel: groundPhase,
+        alternate: timeline == TimelineState.alternate,
+        quality: visuals,
       );
       return;
     }

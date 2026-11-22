@@ -4,6 +4,11 @@ import 'challenges/challenge_config.dart';
 import 'rendering/cyber_city_art.dart';
 import 'rendering/modern_city_art.dart';
 import 'rendering/phase_a_art.dart';
+import 'rendering/atmosphere_renderer.dart';
+import 'rendering/soft_sprites.dart';
+import 'rendering/world_art.dart';
+import 'world/camera_rig.dart';
+import 'world/render_view.dart';
 import '../../config/game_balance.dart';
 import 'polish/visual_quality.dart';
 import '../../services/audio/feedback_director.dart';
@@ -11,6 +16,7 @@ import '../../services/audio/audio_cue.dart';
 import 'polish/game_feedback.dart';
 import 'models/broken_timeline_config.dart';
 import 'models/broken_timeline_state.dart';
+import 'models/timeline_state.dart';
 import 'components/environment/broken_timeline_component.dart';
 import '../../models/character_config.dart';
 import '../../models/game_settings.dart';
@@ -62,6 +68,8 @@ class TimeSkipGame extends FlameGame {
     BrokenTimelineConfig brokenConfig = GameBalance.broken,
     PowerUpConfig powerUpConfig = GameBalance.powers,
   }) : visuals = VisualQuality.from(settings),
+       cameraRig = CameraRig(reducedMotion: settings.reducedCameraShake),
+       atmosphere = AtmosphereRenderer(VisualQuality.from(settings)),
        feedback = feedback ?? FeedbackDirector.silent(),
        session = RunnerSession(
          challengeConfig: challengeConfig,
@@ -90,6 +98,12 @@ class TimeSkipGame extends FlameGame {
   int _presentedRewindRevision = 0;
   double visualZoom = 1;
   final VisualQuality visuals;
+
+  /// Presentation camera (lane follow, bank, landing dip); render-only.
+  final CameraRig cameraRig;
+
+  /// Motes, sun shafts, vignette and speed lines; render-only.
+  final AtmosphereRenderer atmosphere;
   FeedbackDirector feedback;
   late GameFeedback gameFeedback;
   void attachFeedback(FeedbackDirector value) {
@@ -128,8 +142,10 @@ class TimeSkipGame extends FlameGame {
     if (!ModernCityArt.ready) await ModernCityArt.load();
     if (!CyberCityArt.ready) await CyberCityArt.load();
     if (PrehistoricHazardArt.atlas == null) await PrehistoricHazardArt.load();
+    if (!WorldArt.ready) await WorldArt.load();
+    SoftSprites.ensure();
 
-    track = TrackComponent(movement, era: session.era);
+    track = TrackComponent(movement, era: session.era, visuals: visuals);
     environment = EraEnvironmentLayer(
       this,
       session.era,
@@ -237,6 +253,8 @@ class TimeSkipGame extends FlameGame {
     gameFeedback.reset();
     gameFeedback.sync();
     visualZoom = 1;
+    cameraRig.reset();
+    atmosphere.reset();
     _presentedRewindRevision = 0;
     powerUpPickupLayer.clear();
     obstacleLayer.clear();
@@ -247,7 +265,7 @@ class TimeSkipGame extends FlameGame {
     track.timeline = session.timeline.state;
     environment.reset();
     _presentedEraRevision = session.era.revision;
-    track.scrollPhase = 0;
+    track.resetPhase();
     player.resetVisual();
     // Process queued removals even while the engine is paused at Game Over.
     super.update(0);
@@ -327,7 +345,7 @@ class TimeSkipGame extends FlameGame {
         powerUpPickupLayer.clear();
         portalLayer.clear();
         environment.reset();
-        track.scrollPhase = 0;
+        track.resetPhase();
         player.resetVisual();
         _presentedRewindRevision = session.rewind.revision;
       }
@@ -341,13 +359,16 @@ class TimeSkipGame extends FlameGame {
       }
       if (_presentedEraRevision != session.era.revision) {
         environment.reset();
-        track.scrollPhase = 0;
+        track.resetPhase();
         _presentedEraRevision = session.era.revision;
       }
       powerUpPickupLayer.sync(session.powerUpPickups.pickups);
       portalLayer.sync(session.portals.portal);
       environment.advance(session.lastTravel);
+      environment.tick(session.lastGameplayTime);
       track.advance(session.lastTravel);
+      cameraRig.update(session.lastGameplayTime, movement);
+      atmosphere.update(session.lastGameplayTime, session.lastTravel);
       track.timeline = session.timeline.state;
       obstacleLayer.sync(session.obstacles);
       collectibleLayer.sync(session.collectibles, size);
@@ -365,13 +386,42 @@ class TimeSkipGame extends FlameGame {
 
   @override
   void renderTree(Canvas canvas) {
+    final alternate = session.timeline.state == TimelineState.alternate;
+    final look = Atmosphere.of(session.era.current, alternate: alternate);
+    final viewport = Size(size.x, size.y);
+    // Anything uncovered by the rolled camera reads as horizon haze.
+    canvas.drawRect(Offset.zero & viewport, Paint()..color = look.fog);
     canvas.save();
-    canvas.translate(size.x / 2, size.y / 2);
-    canvas.scale(visualZoom);
-    canvas.translate(-size.x / 2, -size.y / 2);
-    super.renderTree(canvas);
+    final pivot = Offset(size.x / 2, size.y * .62);
+    canvas.translate(
+      pivot.dx,
+      pivot.dy + (cameraRig.dip + cameraRig.bob) * size.y,
+    );
+    canvas.rotate(cameraRig.roll);
+    canvas.scale(visualZoom * cameraRig.overscan);
+    canvas.translate(-pivot.dx, -pivot.dy);
+    RenderView.atmosphere = look;
+    RenderView.timelineHaze = alternate ? .14 : 0;
+    RenderView.cameraLane = isLoaded ? cameraRig.lane : 0;
+    try {
+      super.renderTree(canvas);
+      if (isLoaded) {
+        atmosphere.paintWorld(canvas, viewport, session.era.current);
+      }
+    } finally {
+      RenderView.reset();
+    }
     canvas.restore();
-    challengeBanner.render(canvas, Size(size.x, size.y));
+    if (isLoaded) {
+      atmosphere.paintScreen(
+        canvas,
+        viewport,
+        session.era.current,
+        speed: movement.runSpeed,
+        boosting: session.powerUps.boostActive,
+      );
+    }
+    challengeBanner.render(canvas, viewport);
   }
 
   @override
