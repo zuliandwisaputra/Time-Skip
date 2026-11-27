@@ -16,6 +16,10 @@ Dibuat dengan Flutter dan Flame, berjalan sepenuhnya offline.
 ![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)
 ![Offline](https://img.shields.io/badge/mode-offline-5BE9FF)
 
+**[Download APK untuk Android](https://github.com/zuliandwisaputra/Time-Skip/raw/refs/heads/downloads/Time-Skip-Realism-arm64.apk)**
+(48 MB, Android 7.0+, ARM64). Cara pasang dan checksum ada di
+[branch downloads](https://github.com/zuliandwisaputra/Time-Skip/tree/downloads).
+
 <p align="center">
   <img src="docs/showcase/gameplay.gif" alt="Rekaman gameplay tiga era berjalan berdampingan" width="640">
 </p>
@@ -117,8 +121,8 @@ flutter test
 flutter build apk --release
 ```
 
-APK tersimpan di `build/app/outputs/flutter-apk/app-release.apk`. File APK tidak
-disimpan di repositori ini.
+APK tersimpan di `build/app/outputs/flutter-apk/app-release.apk`. APK siap pasang
+dipublikasikan terpisah di branch `downloads`, bukan di source tree.
 
 ## Struktur singkat
 
