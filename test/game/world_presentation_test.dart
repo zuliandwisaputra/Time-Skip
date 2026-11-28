@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:time_skip/features/game/models/era_type.dart';
 import 'package:time_skip/features/game/models/movement_config.dart';
+import 'package:time_skip/features/game/rendering/mesh_builder.dart';
 import 'package:time_skip/features/game/rendering/runner_motion_art.dart';
 import 'package:time_skip/features/game/rendering/scenery_field.dart';
 import 'package:time_skip/features/game/systems/runner_movement.dart';
@@ -140,5 +141,20 @@ void main() {
         lessThan(RunnerMotionArt.baseline),
       );
     }
+  });
+
+  test('textured meshes never use the dst vertex blend (Impeller abort)', () {
+    // drawVertices(image shader, no vertex colours, BlendMode.dst) aborts the
+    // Android process under Impeller with bad_function_call.
+    for (final colors in [false, true]) {
+      expect(
+        MeshBuilder.blendFor(hasColors: colors, hasShader: true),
+        BlendMode.srcOver,
+      );
+    }
+    expect(
+      MeshBuilder.blendFor(hasColors: true, hasShader: false),
+      BlendMode.dst,
+    );
   });
 }

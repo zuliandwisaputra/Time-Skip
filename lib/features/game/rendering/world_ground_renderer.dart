@@ -143,9 +143,29 @@ abstract final class WorldGroundRenderer {
     0.06, 0.12, 0.66, 0, 2, //
     0, 0, 0, 1, 0,
   ]);
+  static Image? _earth, _earthSource;
+
+  /// Bakes the earth grade into a copy of the dirt texture once.
+  ///
+  /// Colour filters on `drawVertices` are ignored by Impeller (Android), so
+  /// the grade lives in the texture itself and looks the same everywhere.
+  static Image earthRoad(Image dirt) {
+    final cached = _earth;
+    if (cached != null && identical(_earthSource, dirt)) return cached;
+    final recorder = PictureRecorder();
+    Canvas(
+      recorder,
+    ).drawImage(dirt, Offset.zero, Paint()..colorFilter = _earthGrade);
+    final picture = recorder.endRecording();
+    final graded = picture.toImageSync(dirt.width, dirt.height);
+    picture.dispose();
+    _earth?.dispose();
+    _earthSource = dirt;
+    return _earth = graded;
+  }
 
   static Paint _roadPaint(EraType era, Image image) => switch (era) {
-    EraType.prehistoric => _dirtRoad.forImage(image)..colorFilter = _earthGrade,
+    EraType.prehistoric => _dirtRoad.forImage(earthRoad(image)),
     EraType.modern => _cityRoad.forImage(image),
     EraType.cyber => _cyberRoad.forImage(image),
   };

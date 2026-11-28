@@ -78,8 +78,18 @@ class MeshBuilder {
     quad(a, b, c, d);
   }
 
-  void draw(Canvas canvas, Paint paint, {BlendMode blend = BlendMode.dst}) {
+  /// Colour-only meshes draw their vertex colours (`BlendMode.dst`); textured
+  /// meshes draw the paint's shader (`BlendMode.srcOver`).
+  ///
+  /// Never pass `dst` for a textured mesh without vertex colours: Impeller,
+  /// the GPU renderer used on Android, aborts the process on that combination
+  /// (`bad_function_call`), while the software renderer in tests accepts it.
+  void draw(Canvas canvas, Paint paint) {
     if (_indexCount == 0) return;
+    final blend = blendFor(
+      hasColors: _hasColor,
+      hasShader: paint.shader != null,
+    );
     final vertices = Vertices.raw(
       VertexMode.triangles,
       Float32List.sublistView(_positions, 0, _vertexCount * 2),
@@ -94,6 +104,12 @@ class MeshBuilder {
     canvas.drawVertices(vertices, blend, paint);
     vertices.dispose();
   }
+
+  /// The only vertex blend modes this game uses on device.
+  static BlendMode blendFor({
+    required bool hasColors,
+    required bool hasShader,
+  }) => hasColors && !hasShader ? BlendMode.dst : BlendMode.srcOver;
 
   static Float32List _grow(Float32List list) =>
       Float32List(list.length * 2)..setAll(0, list);

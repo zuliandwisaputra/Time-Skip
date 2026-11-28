@@ -7,6 +7,7 @@ import 'rendering/phase_a_art.dart';
 import 'rendering/atmosphere_renderer.dart';
 import 'rendering/soft_sprites.dart';
 import 'rendering/world_art.dart';
+import 'rendering/world_ground_renderer.dart';
 import 'world/camera_rig.dart';
 import 'world/render_view.dart';
 import '../../config/game_balance.dart';
@@ -144,6 +145,7 @@ class TimeSkipGame extends FlameGame {
     if (PrehistoricHazardArt.atlas == null) await PrehistoricHazardArt.load();
     if (!WorldArt.ready) await WorldArt.load();
     SoftSprites.ensure();
+    if (PhaseAArt.dirt case final dirt?) WorldGroundRenderer.earthRoad(dirt);
 
     track = TrackComponent(movement, era: session.era, visuals: visuals);
     environment = EraEnvironmentLayer(
