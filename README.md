@@ -3,10 +3,10 @@
 **[Download APK untuk HP Android](https://github.com/zuliandwisaputra/Time-Skip/raw/refs/heads/downloads/Time-Skip-Realism-arm64.apk)**
 
 Branch ini khusus file unduhan. APK di sini dibangun dari branch
-`claude/lucid-keller-pbl2kq` commit `91fd46b`, yaitu versi dengan overhaul
+`claude/lucid-keller-pbl2kq` commit `a997829`, yaitu versi dengan overhaul
 realisme visual: jalan sampai cakrawala, pemandangan yang bergerak, kamera
-yang ikut berlari, dan animasi karakter baru. Commit sesudahnya di branch itu
-hanya menambah dokumentasi dan gambar, tanpa mengubah kode game.
+yang ikut berlari, dan animasi karakter baru, **termasuk perbaikan force close
+saat masuk game** pada APK sebelumnya.
 
 - File: `Time-Skip-Realism-arm64.apk` (menggantikan APK Final Candidate lama).
 - Ukuran: 50.711.467 byte / 48,4 MiB.
@@ -16,7 +16,7 @@ hanya menambah dokumentasi dan gambar, tanpa mengubah kode game.
 - Offline, tanpa login atau backend.
 - Ditandatangani dengan sertifikat **debug** baru untuk playtest (APK Signature
   Scheme v2, terverifikasi dengan `apksigner`).
-- SHA-256: `6202f2debab8342a9b30ec05d090de7117d61d7d0fd4e0d496d725c28ec983db`.
+- SHA-256: `b7d25758c9681e52ea10195d29747adb225dc1722e6979982499725ecbefaed1`.
 - [File checksum](Time-Skip-Realism-arm64.apk.sha256).
 
 ## Instalasi di HP
