@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'character_art.dart';
 import 'world_art.dart';
 
 /// Layout of `assets/art/world/runner_motion.png` (see tools/build_runner_atlas.py).
@@ -21,16 +22,22 @@ abstract final class RunnerMotionArt {
   static const centreX = 156.5;
   static const _slideGround = {'kai': 287.0, 'salsa': 291.0};
 
-  static bool supports(String id) => id == 'kai' || id == 'salsa';
+  /// Julian and Salsa live in the shared atlas; derived runners use their own.
+  static bool supports(String id) =>
+      id == 'kai' || id == 'salsa' || CharacterArt.motion(id) != null;
   static bool get ready => WorldArt.runners != null;
+
+  static Image? imageFor(String id) =>
+      CharacterArt.isDerived(id) ? CharacterArt.motion(id) : WorldArt.runners;
 
   static Rect source(String id, int frame) {
     final row = (id == 'salsa' ? rowsPerCharacter : 0) + frame ~/ columns;
     return Rect.fromLTWH((frame % columns) * cell, row * cell, cell, cell);
   }
 
-  static double groundLine(String id, int frame) =>
-      frame == slide ? _slideGround[id] ?? baseline : baseline;
+  static double groundLine(String id, int frame) => frame == slide
+      ? _slideGround[CharacterArt.seedOf(id)] ?? baseline
+      : baseline;
 
   /// Draws [frame] with its ground line at the canvas origin.
   static void draw(
@@ -40,7 +47,7 @@ abstract final class RunnerMotionArt {
     double scale,
     Paint paint,
   ) {
-    final image = WorldArt.runners;
+    final image = imageFor(id);
     if (image == null) return;
     final ground = groundLine(id, frame);
     canvas.drawImageRect(

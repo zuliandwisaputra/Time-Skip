@@ -43,7 +43,7 @@ Dibuat dengan Flutter dan Flame, berjalan sepenuhnya offline.
   ulang beberapa detik setelah tabrakan.
 - **Broken Timeline.** Mulai 5.000 m, rintangan dari ketiga era bercampur dalam
   satu jalan dengan bonus skor lebih besar.
-- **Progres jangka panjang.** Enam karakter kosmetik, 10 misi, 14 achievement,
+- **Progres jangka panjang.** Enam karakter kosmetik dengan desain lengkap, 10 misi, 14 achievement,
   dan statistik pemain yang tersimpan di perangkat.
 
 ## Dunia yang hidup
@@ -66,6 +66,22 @@ Julian dan Salsa memakai siklus lari 12 frame yang dibangun dari pose asli,
 versi cermin, dan frame sisipan optical flow. Semua pose memakai satu skala,
 dan di dalam game ditambah ayunan badan, squash saat mendarat, transisi slide,
 serta debu di setiap pijakan.
+
+## Enam pelari
+
+<p align="center">
+  <img src="docs/showcase/characters/roster.jpg" alt="Julian, Salsa, Nova, Zero, Rex dan Astra" width="100%">
+</p>
+
+Julian dan Salsa adalah desain dasar. NOVA, ZERO, REX dan ASTRA diturunkan dari
+keduanya lewat alur kerja `create-game-assets`: brief art direction, manifest aset
+dengan provenance, pewarnaan ulang per material yang mempertahankan shading asli,
+lalu pemeriksaan alpha dan ukuran otomatis. Keempatnya memakai seluruh 17 pose
+animasi yang sama di dalam game.
+
+| NOVA | ZERO | REX | ASTRA |
+|:-:|:-:|:-:|:-:|
+| <img src="docs/showcase/characters/nova-ingame.jpg" width="180" alt="Nova melompati lava"> | <img src="docs/showcase/characters/zero-ingame.jpg" width="180" alt="Zero meluncur di kota modern"> | <img src="docs/showcase/characters/rex-ingame.jpg" width="180" alt="Rex berlari di kota cyber"> | <img src="docs/showcase/characters/astra-ingame.jpg" width="180" alt="Astra melompati kerucut"> |
 
 ## Galeri
 
@@ -104,6 +120,10 @@ Semua gambar diambil langsung dari game yang berjalan pada resolusi ponsel
 - **Teruji.** Lebih dari 390 tes otomatis mencakup simulasi, collision, portal,
   power-up, progres, UI, dan sistem presentasi baru.
 - **Kualitas grafis Low/Medium/High** serta opsi untuk mengurangi gerakan kamera.
+- **Dikerjakan dengan gamedev agent skills.** `create-game-assets`, `game-feel`,
+  `game-ui-ux` dan `performance-optimization` dari
+  [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills);
+  catatan lengkap di [docs/skills-applied.md](docs/skills-applied.md).
 
 ## Menjalankan proyek
 

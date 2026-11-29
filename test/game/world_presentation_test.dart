@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:time_skip/features/game/models/era_type.dart';
 import 'package:time_skip/features/game/models/movement_config.dart';
+import 'package:time_skip/features/game/rendering/character_art.dart';
 import 'package:time_skip/features/game/rendering/mesh_builder.dart';
 import 'package:time_skip/features/game/rendering/runner_motion_art.dart';
 import 'package:time_skip/features/game/rendering/scenery_field.dart';
@@ -156,5 +157,46 @@ void main() {
       MeshBuilder.blendFor(hasColors: true, hasShader: false),
       BlendMode.dst,
     );
+  });
+
+  test(
+    'trauma shake stacks, decays to rest in real time, respects reduce motion',
+    () {
+      // game-feel skill check: fire twice 30 ms apart, then confirm it settles.
+      final rig = CameraRig()
+        ..addTrauma(FeelTier.medium.trauma)
+        ..settle(.03)
+        ..addTrauma(FeelTier.medium.trauma);
+      expect(rig.trauma, greaterThan(FeelTier.medium.trauma));
+      expect(rig.trauma, lessThanOrEqualTo(1));
+      rig.settle(.1);
+      expect(rig.shakeX.abs() + rig.shakeY.abs(), greaterThan(0));
+      for (var i = 0; i < 60; i++) {
+        rig.settle(1 / 60);
+      }
+      expect(rig.trauma, 0);
+      expect(rig.shakeX, 0);
+      expect(rig.shakeRoll, 0);
+      final calm = CameraRig(reducedMotion: true)
+        ..addTrauma(1)
+        ..settle(.05);
+      expect(calm.shakeX, 0);
+      expect(calm.shakeY, 0);
+    },
+  );
+
+  test('derived runners reuse their seed baselines', () {
+    for (final id in CharacterArt.seeds.keys) {
+      expect(
+        RunnerMotionArt.groundLine(id, RunnerMotionArt.slide),
+        RunnerMotionArt.groundLine(
+          CharacterArt.seedOf(id),
+          RunnerMotionArt.slide,
+        ),
+      );
+      expect(RunnerMotionArt.source(id, 13).top, 313 * 2);
+      expect(CharacterArt.frontSource(id), isNotNull);
+    }
+    expect(CharacterArt.frontSource('kai'), isNull);
   });
 }

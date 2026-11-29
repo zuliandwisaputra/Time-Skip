@@ -110,6 +110,7 @@ class AtmosphereRenderer {
 
   Size _vignetteFor = Size.zero;
   final _vignette = Paint();
+  Path _vignetteRing = Path();
   static final _ray = Paint()..filterQuality = FilterQuality.low;
   static final _streak = Paint()..strokeCap = StrokeCap.round;
 
@@ -178,13 +179,22 @@ class AtmosphereRenderer {
     }
     if (_vignetteFor != size) {
       _vignetteFor = size;
+      final centre = Offset(size.width / 2, size.height * .46);
+      final radius = size.longestSide * .68;
       _vignette.shader = Gradient.radial(
-        Offset(size.width / 2, size.height * .46),
-        size.longestSide * .68,
+        centre,
+        radius,
         const [Color(0x00000000), Color(0x00000000), Color(0x52000000)],
         const [0, .55, 1],
       );
+      // Measured as the single largest raster cost (performance-optimization
+      // skill): the gradient ran for every pixel although its inner 55 % is
+      // fully transparent. Fill only the ring where it is visible.
+      _vignetteRing = Path()
+        ..fillType = PathFillType.evenOdd
+        ..addRect(Offset.zero & size)
+        ..addOval(Rect.fromCircle(center: centre, radius: radius * .55));
     }
-    canvas.drawRect(Offset.zero & size, _vignette);
+    canvas.drawPath(_vignetteRing, _vignette);
   }
 }

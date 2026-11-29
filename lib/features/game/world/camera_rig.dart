@@ -3,8 +3,20 @@ import 'dart:math' as math;
 import '../models/run_state.dart';
 import '../systems/runner_movement.dart';
 
-/// Presentation camera: follows lane changes, banks into them and dips on
-/// landings. It never feeds back into simulation or collision.
+/// Presentation camera: follows lane changes, banks into them, dips on
+/// landings and shakes from decaying trauma (game-feel skill). It never feeds
+/// back into simulation or collision.
+
+/// Feedback tiers from the game-feel skill; the trauma each one adds.
+enum FeelTier {
+  small(.14),
+  medium(.38),
+  large(.75);
+
+  const FeelTier(this.trauma);
+  final double trauma;
+}
+
 class CameraRig {
   CameraRig({this.reducedMotion = false});
   final bool reducedMotion;
@@ -29,9 +41,35 @@ class CameraRig {
   /// Extra scale that keeps rolled corners covered.
   double get overscan => reducedMotion ? 1 : 1.03;
 
+  /// 0..1; hits add to it, it decays by [traumaDecay] per real second.
+  double trauma = 0;
+  static const traumaDecay = 1.6;
+  double _shakeClock = 0;
+
+  /// Shake is trauma squared, so light events barely move the view.
+  double get _shake => reducedMotion ? 0 : trauma * trauma;
+
+  /// Shake offset as fractions of the canvas width/height, and extra roll.
+  double get shakeX => _shake * .018 * math.sin(_shakeClock * 1.7);
+  double get shakeY => _shake * .010 * math.sin(_shakeClock * 2.3);
+  double get shakeRoll => _shake * .02 * math.sin(_shakeClock * 1.1);
+
+  void addTrauma(double amount) {
+    trauma = (trauma + amount).clamp(0.0, 1.0);
+  }
+
   void reset() {
     lane = roll = dip = _dipVelocity = _step = _bobWeight = 0;
+    trauma = 0;
     _lastState = MovementState.running;
+  }
+
+  /// Decays shake in real time, so it settles even while the run is frozen.
+  void settle(double realDt) {
+    if (!realDt.isFinite || realDt <= 0 || trauma <= 0) return;
+    trauma = math.max(0, trauma - traumaDecay * realDt);
+    // Summed sines at unrelated rates: smooth, never a per-frame buzz.
+    _shakeClock += realDt * 30;
   }
 
   void update(double dt, RunnerMovement movement) {
@@ -53,6 +91,7 @@ class CameraRig {
     _bobWeight += (grounded - _bobWeight) * (1 - math.exp(-dt * 8));
     if (_lastState == MovementState.jumping && state == MovementState.running) {
       _dipVelocity += .11; // landing compresses the camera mount
+      addTrauma(FeelTier.small.trauma * .6);
     }
     if (_lastState != MovementState.sliding && state == MovementState.sliding) {
       _dipVelocity += .05;

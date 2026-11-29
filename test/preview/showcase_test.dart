@@ -12,6 +12,8 @@ import 'package:time_skip/features/game/models/run_state.dart';
 import 'package:time_skip/features/game/models/runner_config.dart';
 import 'package:time_skip/features/game/presentation/game_screen.dart';
 import 'package:time_skip/features/game/time_skip_game.dart';
+import 'package:time_skip/features/characters/character_preview.dart';
+import 'package:time_skip/features/game/rendering/character_art.dart';
 import 'package:time_skip/models/character_config.dart';
 
 /// Developer-only, phone-resolution portfolio captures. Disabled unless run with
@@ -74,8 +76,53 @@ void main() {
     test('showcase capture disabled', () {});
     return;
   }
+  testWidgets('roster', (tester) async {
+    tester.view.devicePixelRatio = 2;
+    tester.view.physicalSize = const Size(900 * 2, 300 * 2);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: RepaintBoundary(
+          key: const ValueKey('showcase'),
+          child: ColoredBox(
+            color: const Color(0xFF17243A),
+            child: Row(
+              children: [
+                for (final c in CharacterCatalog.defaults)
+                  Expanded(
+                    child: CharacterPreview(
+                      character: c,
+                      height: 300,
+                      motion: false,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.runAsync(() async {
+      final boundary = tester.renderObject<RenderRepaintBoundary>(
+        find.byKey(const ValueKey('showcase')),
+      );
+      final image = await boundary.toImage(pixelRatio: 2);
+      final data = await image.toByteData(format: ui.ImageByteFormat.png);
+      await File('$_dir/roster.png').writeAsBytes(data!.buffer.asUint8List());
+      image.dispose();
+    });
+  });
   for (final era in EraType.values) {
-    for (final character in ['kai', 'salsa']) {
+    for (final character in const String.fromEnvironment(
+      'SHOWCASE_CHARACTERS',
+      defaultValue: 'kai,salsa',
+    ).split(',')) {
       testWidgets('showcase ${era.name} $character', (tester) async {
         final game = TimeSkipGame(
           initialEra: era,
@@ -84,6 +131,10 @@ void main() {
           ),
           runnerConfig: const RunnerConfig(initialGrace: 1.5),
           portalConfig: const PortalConfig(enabled: false),
+        );
+        // Decode outside the fake-async clock, like flutter_test_config does.
+        await tester.runAsync(
+          () => CharacterArt.loadMotion(character, evictOthers: false),
         );
         await _mount(tester, game);
         final counts = <String, int>{};

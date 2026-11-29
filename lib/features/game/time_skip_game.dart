@@ -6,6 +6,7 @@ import 'rendering/modern_city_art.dart';
 import 'rendering/phase_a_art.dart';
 import 'rendering/atmosphere_renderer.dart';
 import 'rendering/soft_sprites.dart';
+import 'rendering/character_art.dart';
 import 'rendering/world_art.dart';
 import 'rendering/world_ground_renderer.dart';
 import 'world/camera_rig.dart';
@@ -129,6 +130,29 @@ class TimeSkipGame extends FlameGame {
   late final PortalLayer portalLayer;
   late final EraTransitionEffectComponent transitionEffect;
   int _presentedEraRevision = 0;
+  int _feltShifts = 0, _feltPortals = 0, _feltRewinds = 0, _feltPowers = 0;
+
+  /// Fires the game-feel tier for each new event (camera only, never physics).
+  void _feel() {
+    final s = session;
+    if (s.totalTimeShifts > _feltShifts) {
+      cameraRig.addTrauma(FeelTier.medium.trauma);
+    }
+    if (s.portals.entries > _feltPortals) {
+      cameraRig.addTrauma(FeelTier.large.trauma);
+    }
+    if (s.rewind.revision > _feltRewinds) {
+      cameraRig.addTrauma(FeelTier.medium.trauma);
+    }
+    if (s.powerUps.activationRevision > _feltPowers) {
+      cameraRig.addTrauma(FeelTier.small.trauma);
+    }
+    _feltShifts = s.totalTimeShifts;
+    _feltPortals = s.portals.entries;
+    _feltRewinds = s.rewind.revision;
+    _feltPowers = s.powerUps.activationRevision;
+  }
+
   int _presentedPortalEntries = 0;
   late final PlayerComponent player;
   late final TrackComponent track;
@@ -144,6 +168,7 @@ class TimeSkipGame extends FlameGame {
     if (!CyberCityArt.ready) await CyberCityArt.load();
     if (PrehistoricHazardArt.atlas == null) await PrehistoricHazardArt.load();
     if (!WorldArt.ready) await WorldArt.load();
+    await CharacterArt.loadMotion(character.id);
     SoftSprites.ensure();
     if (PhaseAArt.dirt case final dirt?) WorldGroundRenderer.earthRoad(dirt);
 
@@ -256,6 +281,7 @@ class TimeSkipGame extends FlameGame {
     gameFeedback.sync();
     visualZoom = 1;
     cameraRig.reset();
+    _feltShifts = _feltPortals = _feltRewinds = _feltPowers = 0;
     atmosphere.reset();
     _presentedRewindRevision = 0;
     powerUpPickupLayer.clear();
@@ -339,6 +365,8 @@ class TimeSkipGame extends FlameGame {
     }
     session.update(dt);
     gameFeedback.sync();
+    _feel();
+    cameraRig.settle(dt);
     if (isLoaded) {
       if (_presentedRewindRevision != session.rewind.revision) {
         obstacleLayer.clear();
@@ -399,7 +427,8 @@ class TimeSkipGame extends FlameGame {
       pivot.dx,
       pivot.dy + (cameraRig.dip + cameraRig.bob) * size.y,
     );
-    canvas.rotate(cameraRig.roll);
+    canvas.translate(cameraRig.shakeX * size.x, cameraRig.shakeY * size.y);
+    canvas.rotate(cameraRig.roll + cameraRig.shakeRoll);
     canvas.scale(visualZoom * cameraRig.overscan);
     canvas.translate(-pivot.dx, -pivot.dy);
     RenderView.atmosphere = look;

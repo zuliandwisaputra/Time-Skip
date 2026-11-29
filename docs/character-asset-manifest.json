@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "art_direction_brief": "docs/art-direction-characters.md",
+  "assets": [
+    {
+      "id": "nova-motion",
+      "role": "NOVA gameplay runner (rear view)",
+      "path": "assets/art/characters/nova_motion.png",
+      "status": "shipped",
+      "technical": {
+        "dimensions": "1878x939",
+        "alpha": true,
+        "anchor": "bottom-center, ground y=306 (slide follows seed)",
+        "frames": 17,
+        "filtering": "linear + mipmaps"
+      },
+      "visual_locks": [
+        "silhouette",
+        "proportions",
+        "pose",
+        "facing",
+        "light-direction"
+      ],
+      "source": {
+        "kind": "derived-from-generated",
+        "url_or_tool": "tools/build_character_skins.py (gradient-map material recolour)",
+        "creator": "Claude Code session for the project owner",
+        "created_at": "2026-11-28",
+        "license": "Same as the seed artwork (project-owned generated art, see assets/art/phase_a/README.md)",
+        "attribution": "",
+        "prompt_or_source_record": "Seed: salsa poses in assets/art/world/runner_motion.png and assets/art/phase_a/runners.png; swatches in SKINS"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "pending user on-device check"
+      }
+    },
+    {
+      "id": "zero-motion",
+      "role": "ZERO gameplay runner (rear view)",
+      "path": "assets/art/characters/zero_motion.png",
+      "status": "shipped",
+      "technical": {
+        "dimensions": "1878x939",
+        "alpha": true,
+        "anchor": "bottom-center, ground y=306 (slide follows seed)",
+        "frames": 17,
+        "filtering": "linear + mipmaps"
+      },
+      "visual_locks": [
+        "silhouette",
+        "proportions",
+        "pose",
+        "facing",
+        "light-direction"
+      ],
+      "source": {
+        "kind": "derived-from-generated",
+        "url_or_tool": "tools/build_character_skins.py (gradient-map material recolour)",
+        "creator": "Claude Code session for the project owner",
+        "created_at": "2026-11-28",
+        "license": "Same as the seed artwork (project-owned generated art, see assets/art/phase_a/README.md)",
+        "attribution": "",
+        "prompt_or_source_record": "Seed: kai poses in assets/art/world/runner_motion.png and assets/art/phase_a/runners.png; swatches in SKINS"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "pending user on-device check"
+      }
+    },
+    {
+      "id": "rex-motion",
+      "role": "REX gameplay runner (rear view)",
+      "path": "assets/art/characters/rex_motion.png",
+      "status": "shipped",
+      "technical": {
+        "dimensions": "1878x939",
+        "alpha": true,
+        "anchor": "bottom-center, ground y=306 (slide follows seed)",
+        "frames": 17,
+        "filtering": "linear + mipmaps"
+      },
+      "visual_locks": [
+        "silhouette",
+        "proportions",
+        "pose",
+        "facing",
+        "light-direction"
+      ],
+      "source": {
+        "kind": "derived-from-generated",
+        "url_or_tool": "tools/build_character_skins.py (gradient-map material recolour)",
+        "creator": "Claude Code session for the project owner",
+        "created_at": "2026-11-28",
+        "license": "Same as the seed artwork (project-owned generated art, see assets/art/phase_a/README.md)",
+        "attribution": "",
+        "prompt_or_source_record": "Seed: kai poses in assets/art/world/runner_motion.png and assets/art/phase_a/runners.png; swatches in SKINS"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "pending user on-device check"
+      }
+    },
+    {
+      "id": "astra-motion",
+      "role": "ASTRA gameplay runner (rear view)",
+      "path": "assets/art/characters/astra_motion.png",
+      "status": "shipped",
+      "technical": {
+        "dimensions": "1878x939",
+        "alpha": true,
+        "anchor": "bottom-center, ground y=306 (slide follows seed)",
+        "frames": 17,
+        "filtering": "linear + mipmaps"
+      },
+      "visual_locks": [
+        "silhouette",
+        "proportions",
+        "pose",
+        "facing",
+        "light-direction"
+      ],
+      "source": {
+        "kind": "derived-from-generated",
+        "url_or_tool": "tools/build_character_skins.py (gradient-map material recolour)",
+        "creator": "Claude Code session for the project owner",
+        "created_at": "2026-11-28",
+        "license": "Same as the seed artwork (project-owned generated art, see assets/art/phase_a/README.md)",
+        "attribution": "",
+        "prompt_or_source_record": "Seed: salsa poses in assets/art/world/runner_motion.png and assets/art/phase_a/runners.png; swatches in SKINS"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "pending user on-device check"
+      }
+    },
+    {
+      "id": "derived-fronts",
+      "role": "NOVA, ZERO, REX, ASTRA menu poses",
+      "path": "assets/art/characters/fronts.png",
+      "status": "shipped",
+      "technical": {
+        "dimensions": "1252x313",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 4,
+        "filtering": "linear"
+      },
+      "visual_locks": [
+        "face",
+        "silhouette",
+        "proportions"
+      ],
+      "source": {
+        "kind": "derived-from-generated",
+        "url_or_tool": "tools/build_character_skins.py (gradient-map material recolour)",
+        "creator": "Claude Code session for the project owner",
+        "created_at": "2026-11-28",
+        "license": "Same as the seed artwork (project-owned generated art, see assets/art/phase_a/README.md)",
+        "attribution": "",
+        "prompt_or_source_record": "Seed: kai/salsa front poses in assets/art/world/runner_motion.png and assets/art/phase_a/runners.png; swatches in SKINS"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "pending user on-device check"
+      }
+    }
+  ]
+}

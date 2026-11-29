@@ -1,6 +1,7 @@
 import 'dart:ui' as ui;
 import 'package:flutter/services.dart';
 import 'package:flutter/painting.dart';
+import 'character_art.dart';
 import 'scenery_field.dart';
 
 /// Four bounded atlases shared by menu/game. Retained for the application lifetime.
@@ -85,6 +86,9 @@ abstract final class PhaseAArt {
         image.height / rows,
       );
   static final Paint _paint = Paint()..filterQuality = FilterQuality.medium;
+
+  /// Draws a menu or gameplay pose. Runners derived from a seed (NOVA, ZERO,
+  /// REX, ASTRA) reuse the seed's measured bounds inside their own front atlas.
   static void character(
     ui.Canvas canvas,
     Rect target,
@@ -92,9 +96,23 @@ abstract final class PhaseAArt {
     int frame, {
     double opacity = 1,
   }) {
-    final image = runners;
-    if (image == null || !ready) return;
-    final source = _runnerBounds[frame + (id == 'salsa' ? 8 : 0)];
+    if (!ready) return;
+    final seed = CharacterArt.seedOf(id);
+    final index = frame + (seed == 'salsa' ? 8 : 0);
+    var image = runners!;
+    var source = _runnerBounds[index];
+    if (CharacterArt.isDerived(id)) {
+      final fronts = CharacterArt.fronts;
+      final cell = CharacterArt.frontSource(id);
+      if (fronts == null || cell == null || frame != 7) return;
+      final pitch = image.width / 4;
+      final origin = Offset(
+        ((index % 4) * pitch).roundToDouble(),
+        ((index ~/ 4) * pitch).roundToDouble(),
+      );
+      image = fronts;
+      source = source.shift(cell.topLeft - origin);
+    }
     final fitted = applyBoxFit(
       BoxFit.contain,
       source.size,

@@ -87,14 +87,29 @@ class _GameScreenState extends State<GameScreen> {
                     builder: (context, _, _) => Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            _game.session.era.config.displayName,
-                            key: const ValueKey('hud-era'),
-                            style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700,
+                        // Dark backing keeps >= 4.5:1 contrast on light roads
+                        // and pavements (game-ui-ux accessibility minimum).
+                        DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: const Color(0xCC0E1A2B),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                _game.session.era.config.displayName,
+                                key: const ValueKey('hud-era'),
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                  color: Color(0xFFF3F6FF),
+                                ),
+                              ),
                             ),
                           ),
                         ),
@@ -144,6 +159,32 @@ class _GameScreenState extends State<GameScreen> {
                     title: 'PAUSED',
                     action: 'RESUME',
                     onAction: () => _game.setPaused(false),
+                  ),
+                ),
+              if (state == RunState.gameOver)
+                // Large-tier impact (game-feel skill): one short red flash,
+                // well under the three-flashes-per-second limit.
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: TweenAnimationBuilder<double>(
+                      key: const ValueKey('impact-flash'),
+                      tween: Tween(begin: 1, end: 0),
+                      duration: const Duration(milliseconds: 380),
+                      curve: Curves.easeOut,
+                      builder: (context, t, _) => t <= 0
+                          ? const SizedBox.shrink()
+                          : DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: RadialGradient(
+                                  radius: 1.1,
+                                  colors: [
+                                    Color.fromRGBO(255, 70, 60, .10 * t),
+                                    Color.fromRGBO(200, 20, 30, .42 * t),
+                                  ],
+                                ),
+                              ),
+                            ),
+                    ),
                   ),
                 ),
               if (state == RunState.gameOver)
