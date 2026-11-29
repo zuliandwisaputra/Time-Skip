@@ -30,3 +30,7 @@ android/app/release/
 *.pfx
 *.pem
 *.key
+
+# Python bytecode from tools/
+__pycache__/
+*.pyc
