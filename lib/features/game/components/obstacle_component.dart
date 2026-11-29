@@ -1,3 +1,4 @@
+import '../rendering/soft_sprites.dart';
 import '../rendering/prehistoric_hazard_art.dart';
 import '../rendering/prehistoric_obstacle_renderer.dart';
 import '../rendering/cyber_city_art.dart';
@@ -6,7 +7,11 @@ import '../rendering/modern_city_art.dart';
 import '../rendering/modern_obstacle_renderer.dart';
 import '../rendering/phase_a_art.dart';
 import '../models/era_type.dart';
+import 'dart:math' as math;
 import 'dart:ui';
+
+import '../models/cyber_hazard_motion.dart';
+import '../models/prehistoric_hazard_motion.dart';
 
 import 'package:flame/components.dart';
 
@@ -16,9 +21,11 @@ import '../models/obstacle_type.dart';
 import '../models/runner_config.dart';
 import '../world/runner_projection.dart';
 import 'obstacles/era_obstacle_painter.dart';
+import '../world/depth_presented.dart';
 
 /// A reusable presenter of world-space obstacle data, never a simulation owner.
-class ObstacleComponent extends PositionComponent with HasGameReference {
+class ObstacleComponent extends PositionComponent
+    with HasGameReference, DepthPresented {
   ObstacleComponent(this.data, this.config, this.movementConfig)
     : super(anchor: Anchor.bottomCenter);
   final ObstacleData data;
@@ -26,6 +33,11 @@ class ObstacleComponent extends PositionComponent with HasGameReference {
   final MovementConfig movementConfig;
   double _unit = 0;
   bool presented = true;
+
+  @override
+  double get presentedDistance => data.distanceAhead;
+  @override
+  double get spawnDistance => config.spawnDistance;
 
   Rect get localHitbox => Rect.fromLTWH(
     0,
@@ -40,10 +52,40 @@ class ObstacleComponent extends PositionComponent with HasGameReference {
     _sync(size);
   }
 
+  /// Presentation clock for idle motion (hover, stomp, sway); never collision.
+  double _life = 0;
+
   @override
   void update(double dt) {
     super.update(dt);
+    _life += dt;
     _sync(game.size);
+  }
+
+  /// Small idle motion so living or powered hazards never look frozen.
+  /// The amplitude stays a few centimetres; the hit box is untouched.
+  void _applyIdle(Canvas canvas) {
+    final phase = data.id * 1.7 + _life;
+    final cyber = data.definition?.cyberKind;
+    if (cyber != null) {
+      switch (cyber) {
+        case CyberObstacleKind.securityDrone:
+        case CyberObstacleKind.hoverTraffic:
+        case CyberObstacleKind.damagedHover:
+          canvas.translate(0, math.sin(phase * 4.2) * _unit * .05);
+        case CyberObstacleKind.guardRobot:
+        case CyberObstacleKind.patrolRobot:
+          canvas.translate(0, -math.sin(phase * 7).abs() * _unit * .025);
+        default:
+      }
+      return;
+    }
+    if (data.definition?.prehistoricKind == PrehistoricHazardKind.plant) {
+      final foot = Offset(size.x / 2, size.y);
+      canvas.translate(foot.dx, foot.dy);
+      canvas.rotate(math.sin(phase * 2.1) * .045);
+      canvas.translate(-foot.dx, -foot.dy);
+    }
   }
 
   void _sync(Vector2 canvasSize) {
@@ -66,6 +108,13 @@ class ObstacleComponent extends PositionComponent with HasGameReference {
   @override
   void render(Canvas canvas) {
     if (!data.active || !presented) return;
+    canvas.save();
+    _applyIdle(canvas);
+    _render(canvas);
+    canvas.restore();
+  }
+
+  void _render(Canvas canvas) {
     if (data.definition?.prehistoricKind != null &&
         PrehistoricHazardArt.atlas != null) {
       PrehistoricObstacleRenderer.paint(
@@ -162,10 +211,7 @@ class ObstacleComponent extends PositionComponent with HasGameReference {
   /// Artwork stays proportional; collision remains the world-space model.
   void _paintPrehistoric(Canvas canvas) {
     final foot = Offset(size.x / 2, size.y);
-    canvas.drawOval(
-      Rect.fromCenter(center: foot, width: size.x * 1.15, height: _unit * .16),
-      Paint()..color = const Color(0x66352C1B),
-    );
+    SoftSprites.contactShadow(canvas, foot, size.x * 1.15, _unit * .16);
     if (data.type == ObstacleType.lane) {
       // Tall, layered rock barricade: visibly too high for the 1.35-unit jump.
       final height = data.hitbox.top * _unit;

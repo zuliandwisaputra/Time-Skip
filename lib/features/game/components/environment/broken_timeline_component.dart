@@ -10,7 +10,7 @@ class BrokenTimelineComponent extends Component with HasGameReference {
     this.session, {
     required this.reducedMotion,
     this.visuals = const VisualQuality(),
-  }) : super(priority: -15);
+  }) : super(priority: -27);
   final RunnerSession session;
   final bool reducedMotion;
   final VisualQuality visuals;

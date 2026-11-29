@@ -1,3 +1,4 @@
+import '../game/rendering/character_art.dart';
 import '../game/rendering/phase_a_art.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
@@ -29,7 +30,7 @@ class CharacterPreview extends StatelessWidget {
               : 0,
         ),
         builder: (context, value, _) => FutureBuilder<void>(
-          future: PhaseAArt.load(),
+          future: _artReady,
           builder: (context, snapshot) =>
               CustomPaint(painter: _PreviewPainter(character, value)),
         ),
@@ -38,8 +39,21 @@ class CharacterPreview extends StatelessWidget {
   );
 }
 
+/// Seed atlas plus the shared front poses of the derived runners.
+final Future<void> _artReady = Future.wait([
+  PhaseAArt.load(),
+  CharacterArt.loadFronts(),
+]);
+
+bool _hasArt(String id) =>
+    PhaseAArt.ready &&
+    (id == 'kai' ||
+        id == 'salsa' ||
+        (CharacterArt.isDerived(id) && CharacterArt.fronts != null));
+
 class _PreviewPainter extends CustomPainter {
-  _PreviewPainter(this.character, this.phase) : artReady = PhaseAArt.ready;
+  _PreviewPainter(this.character, this.phase)
+    : artReady = _hasArt(character.id);
   final bool artReady;
   final CharacterConfig character;
   final double phase;
@@ -77,7 +91,7 @@ class _PreviewPainter extends CustomPainter {
     );
     canvas.save();
     canvas.translate(center.dx - size.height * .22, size.height * .08);
-    if (PhaseAArt.ready && (character.id == 'kai' || character.id == 'salsa')) {
+    if (_hasArt(character.id)) {
       canvas.translate(-size.height * .18, -size.height * .03);
       PhaseAArt.character(
         canvas,

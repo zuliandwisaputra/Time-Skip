@@ -10,9 +10,11 @@ import '../models/movement_config.dart';
 import '../models/runner_config.dart';
 import '../systems/collectible_manager.dart';
 import '../systems/era_manager.dart';
+import '../world/depth_presented.dart';
 import '../world/runner_projection.dart';
 
-class ChronoShardComponent extends PositionComponent with HasGameReference {
+class ChronoShardComponent extends PositionComponent
+    with HasGameReference, DepthPresented {
   ChronoShardComponent(this.data, this.runner, this.movement, {this.era})
     : super(anchor: Anchor.center);
   final CollectibleData data;
@@ -21,6 +23,10 @@ class ChronoShardComponent extends PositionComponent with HasGameReference {
   final MovementConfig movement;
   double _pulse = 0;
   bool _visible = false;
+  @override
+  double get presentedDistance => data.distanceAhead;
+  @override
+  bool get presentFog => false;
   Rect get localHitbox => Offset.zero & Size(size.x, size.y);
 
   @override
@@ -61,12 +67,17 @@ class ChronoShardComponent extends PositionComponent with HasGameReference {
       canvas.save();
       canvas.translate(size.x / 2, size.y / 2);
       canvas.scale(.85 + .15 * math.cos(_pulse), 1);
+      final fade = ((runner.spawnDistance - data.distanceAhead) / 8).clamp(
+        0.0,
+        1.0,
+      );
       PhaseAArt.prop(
         canvas,
         7,
         Offset(0, width * .8),
         width,
         height: width * 1.6,
+        opacity: fade,
       );
       canvas.restore();
       return;
@@ -115,9 +126,25 @@ class ShardPickupEffect extends PositionComponent {
     required this.radius,
     required this.duration,
     this.particleCount = 6,
+    this.depth = RunnerProjection.playerDepth,
+    this.viewportWidth = 0,
   }) : super(position: at, priority: 30);
   final int particleCount;
   final double radius, duration;
+
+  /// Depth and canvas width for the render-time camera parallax shift.
+  final double depth, viewportWidth;
+
+  @override
+  void renderTree(Canvas canvas) {
+    final shift = RunnerProjection(Size(viewportWidth, 1)).cameraShift(depth);
+    if (shift == 0) return super.renderTree(canvas);
+    canvas.save();
+    canvas.translate(shift, 0);
+    super.renderTree(canvas);
+    canvas.restore();
+  }
+
   double age = 0;
   bool active = true;
   @override
@@ -200,6 +227,8 @@ class CollectibleLayer {
         radius: data.halfExtent * unit,
         duration: manager.config.pickupDuration,
         particleCount: visuals.particles,
+        depth: depth,
+        viewportWidth: viewport.x,
       );
       _effects.add(effect);
       parent.add(effect);

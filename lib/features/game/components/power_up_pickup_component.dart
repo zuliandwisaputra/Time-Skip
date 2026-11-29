@@ -5,6 +5,7 @@ import '../models/power_up_pickup_data.dart';
 import '../models/power_up_type.dart';
 import '../models/movement_config.dart';
 import '../models/power_up_config.dart';
+import '../world/depth_presented.dart';
 import '../world/runner_projection.dart';
 
 Color powerUpColor(PowerUpType type) => switch (type) {
@@ -14,13 +15,18 @@ Color powerUpColor(PowerUpType type) => switch (type) {
 };
 
 /// Hexagonal badges with distinct symbols, separate from shard/orb/portal shapes.
-class PowerUpPickupComponent extends PositionComponent with HasGameReference {
+class PowerUpPickupComponent extends PositionComponent
+    with HasGameReference, DepthPresented {
   PowerUpPickupComponent(this.data, this.config, this.movement)
     : super(anchor: Anchor.center);
   final PowerUpPickupData data;
   final PowerUpConfig config;
   final MovementConfig movement;
   double phase = 0;
+  @override
+  double get presentedDistance => data.distanceAhead;
+  @override
+  double get spawnDistance => config.spawnDistance;
   @override
   void onGameResize(Vector2 size) {
     super.onGameResize(size);

@@ -1,3 +1,4 @@
+import 'soft_sprites.dart';
 import 'dart:math' as math;
 import 'dart:ui';
 import '../models/obstacle_data.dart';
@@ -10,13 +11,12 @@ abstract final class PrehistoricObstacleRenderer {
     final foot = Offset(size.width / 2, size.height),
         ground = foot + Offset(0, data.lift * unit);
     final motion = data.prehistoricMotion;
-    c.drawOval(
-      Rect.fromCenter(
-        center: ground,
-        width: size.width * 1.12,
-        height: unit * .18,
-      ),
-      Paint()..color = const Color(0x70352C1B),
+    SoftSprites.contactShadow(
+      c,
+      ground,
+      size.width * 1.12,
+      unit * .18,
+      opacity: .55,
     );
     if (motion != null && motion.progress < 1) {
       final target =

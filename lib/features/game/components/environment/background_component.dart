@@ -1,10 +1,7 @@
 import '../../rendering/cyber_city_art.dart';
-import '../../rendering/cyber_city_scenery.dart';
 import '../../rendering/modern_city_art.dart';
-import '../../rendering/modern_city_scenery.dart';
 import '../../rendering/phase_a_art.dart';
-import '../../rendering/prehistoric_scenery.dart';
-import '../../models/era_type.dart';
+import '../../rendering/sky_renderer.dart';
 import 'dart:math' as math;
 import 'dart:ui';
 
@@ -12,21 +9,20 @@ import '../../models/era_config.dart';
 import 'environment_component.dart';
 
 class BackgroundComponent extends EnvironmentComponent {
-  BackgroundComponent(super.era, super.timeline, {super.visuals})
+  BackgroundComponent(super.era, super.timeline, {super.visuals, super.scenery})
     : super(priority: -30);
   @override
   void render(Canvas canvas) {
     if (!enabled || viewport.isEmpty) return;
-    if (era.current == EraType.cyber && CyberCityArt.ready) {
-      CyberCityScenery.far(canvas, viewport, phase, palette.alternateDecor);
-      return;
-    }
-    if (era.current == EraType.modern && ModernCityArt.ready) {
-      ModernCityScenery.far(canvas, viewport, phase, palette.alternateDecor);
-      return;
-    }
-    if (era.current == EraType.prehistoric && PhaseAArt.ready) {
-      PrehistoricScenery.far(canvas, viewport, phase, palette.alternateDecor);
+    if (PhaseAArt.ready && ModernCityArt.ready && CyberCityArt.ready) {
+      SkyRenderer.paint(
+        canvas,
+        viewport,
+        era: era.current,
+        alternate: palette.alternateDecor,
+        clock: scenery.clock,
+        quality: visuals,
+      );
       return;
     }
     final s = viewport;

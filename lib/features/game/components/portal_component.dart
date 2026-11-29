@@ -7,9 +7,11 @@ import '../models/portal_config.dart';
 import '../models/portal_data.dart';
 import '../models/timeline_state.dart';
 import '../world/era/era_catalog.dart';
+import '../world/depth_presented.dart';
 import '../world/runner_projection.dart';
 
-class PortalComponent extends PositionComponent with HasGameReference {
+class PortalComponent extends PositionComponent
+    with HasGameReference, DepthPresented {
   PortalComponent(
     this.data,
     this.config,
@@ -21,6 +23,10 @@ class PortalComponent extends PositionComponent with HasGameReference {
   final VisualQuality visuals;
   final MovementConfig movement;
   double rotationPhase = 0;
+  @override
+  double get presentedDistance => data.distanceAhead;
+  @override
+  double get spawnDistance => config.spawnDistance;
   Rect get localTrigger => Offset.zero & Size(size.x, size.y);
   @override
   void onGameResize(Vector2 size) {

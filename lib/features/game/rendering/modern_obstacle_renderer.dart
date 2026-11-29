@@ -1,3 +1,4 @@
+import 'soft_sprites.dart';
 import 'dart:math' as math;
 import 'dart:ui';
 import '../models/obstacle_data.dart';
@@ -11,13 +12,12 @@ abstract final class ModernObstacleRenderer {
     final kind = data.definition?.cityKind ?? CityObstacleKind.parkedCar;
     final foot = Offset(size.width / 2, size.height);
     final ground = foot + Offset(0, data.lift * unit);
-    c.drawOval(
-      Rect.fromCenter(
-        center: ground,
-        width: size.width * 1.15,
-        height: unit * .18,
-      ),
-      Paint()..color = const Color(0x66303940),
+    SoftSprites.contactShadow(
+      c,
+      ground,
+      size.width * 1.15,
+      unit * .18,
+      opacity: .55,
     );
     final motion = data.motion;
     if (motion != null && !motion.settled) {
