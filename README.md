@@ -3,20 +3,20 @@
 **[Download APK untuk HP Android](https://github.com/zuliandwisaputra/Time-Skip/raw/refs/heads/downloads/Time-Skip-Realism-arm64.apk)**
 
 Branch ini khusus file unduhan. APK di sini dibangun dari branch
-`claude/lucid-keller-pbl2kq` commit `a997829`, yaitu versi dengan overhaul
+`claude/lucid-keller-pbl2kq` commit `851f392`, yaitu versi dengan overhaul
 realisme visual: jalan sampai cakrawala, pemandangan yang bergerak, kamera
-yang ikut berlari, dan animasi karakter baru, **termasuk perbaikan force close
-saat masuk game** pada APK sebelumnya.
+yang ikut berlari, animasi karakter baru, perbaikan force close saat masuk game,
+serta **desain lengkap untuk NOVA, ZERO, REX dan ASTRA**.
 
 - File: `Time-Skip-Realism-arm64.apk` (menggantikan APK Final Candidate lama).
-- Ukuran: 50.711.467 byte / 48,4 MiB.
+- Ukuran: 54.426.167 byte / 51,9 MiB.
 - Minimum Android 7.0 (API 24), khusus prosesor ARM64. Hampir semua HP Android
   dari beberapa tahun terakhir memakai ARM64.
 - Aplikasi: Time Skip, package `com.example.time_skip`, versi 1.0.0 (code 1).
 - Offline, tanpa login atau backend.
 - Ditandatangani dengan sertifikat **debug** baru untuk playtest (APK Signature
   Scheme v2, terverifikasi dengan `apksigner`).
-- SHA-256: `b7d25758c9681e52ea10195d29747adb225dc1722e6979982499725ecbefaed1`.
+- SHA-256: `7af084b1d7223577e0571b73cb3607d84a80e6c2524745763d774985d3021ea4`.
 - [File checksum](Time-Skip-Realism-arm64.apk.sha256).
 
 ## Instalasi di HP
